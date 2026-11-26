@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashford Capital — From market knowledge to clear execution</title>
+<meta name="description" content="Ashford Capital is a market decision institution. We develop judgment and executional clarity in traders who understand markets but struggle to act on that understanding consistently.">
+<meta name="theme-color" content="#680C20">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--c:#efeae3;--g:#d9d1c7;--gd:#b3a797;--m:#680C20;--x:#26040b;--f:'Inter Tight','Helvetica Neue',Arial,sans-serif;--pad:clamp(18px,3.4vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}ul,ol{list-style:none}img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--c);padding:8px 12px;z-index:99}
+.m{display:block;overflow:hidden;padding-bottom:.08em}.m>span{display:block}
+h1,h2{font-weight:800;line-height:.9;letter-spacing:-.06em}
+h2{font-size:clamp(44px,8.4vw,150px)}h2 em,h1 em{font-weight:500}
+h3{font-weight:700;font-size:clamp(22px,2.4vw,33px);line-height:1.1;letter-spacing:-.03em}
+.u{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sec{padding:clamp(80px,12vw,170px) var(--pad)}.dk{background:var(--m);color:var(--c)}.xx{background:var(--x);color:var(--c)}
+.lead{font-weight:500;font-size:19px;max-width:36ch;line-height:1.4}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:8px 22px;border-radius:4px;background:var(--x);color:var(--c);font-weight:700;font-size:14px;border:1px solid var(--x);transition:background .3s,color .3s,border-color .3s;cursor:pointer;font-family:var(--f)}
+.btn:hover{background:var(--m);border-color:var(--m)}.btn.o{background:transparent;color:inherit;border-color:currentColor}.btn.o:hover{background:var(--c);color:var(--m)}
+.dk .btn:not(.o){background:var(--c);color:var(--m);border-color:var(--c)}.dk .btn:not(.o):hover{background:var(--g)}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gd);transform:scaleX(0);transform-origin:0 50%;z-index:95}
+/* loader */
+#ld{position:fixed;inset:0;background:var(--x);color:var(--c);z-index:100;display:flex;align-items:flex-end;justify-content:space-between;padding:var(--pad)}
+#ld .dg{display:flex;font:800 clamp(100px,26vw,380px)/.78 var(--f);letter-spacing:-.07em;height:.78em;overflow:hidden}
+#ld .dg span{display:block;height:.78em;overflow:hidden}#ld .dg i{display:block;font-style:normal;will-change:transform}
+#ld .u{margin-bottom:10px;opacity:.7}
+/* top bar + nav */
+.top{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;padding:8px var(--pad);background:var(--x);color:var(--c)}.top span{opacity:.75}
+nav{position:fixed;top:32px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--c);transition:transform .5s,background .4s,color .4s}
+nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{transform:translateY(-140%)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.04em}.logo img{height:28px;width:auto}
+.links{display:flex;gap:30px;align-items:center;font-weight:700;font-size:14px}
+.links a:not(.btn){position:relative}.links a:not(.btn):after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}.links a:hover:after{transform:scaleX(1);transform-origin:left}
+.links .btn{height:38px;background:var(--c);color:var(--m);border-color:var(--c)}nav.s .links .btn{background:var(--m);color:var(--c);border-color:var(--m)}
+.menu{display:none;background:none;border:0;font:700 14px var(--f);color:inherit}
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;background:var(--x);color:var(--c);display:flex;flex-direction:column;justify-content:flex-end;padding:140px var(--pad) var(--pad);overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.hero:before{content:"";position:absolute;inset:0;background:var(--m);opacity:.55;mix-blend-mode:multiply;z-index:1}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero h1{position:relative;z-index:3;font-size:clamp(46px,10.4vw,190px);margin-left:-.03em;max-width:12.5em}
+.hero .row{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(239,234,227,.4)}
+.hero p{font-weight:500;font-size:clamp(18px,1.8vw,24px);max-width:26ch;line-height:1.25}.hero p b{font-weight:800}
+.sd{display:flex;align-items:center;gap:12px}.sd i{display:block;width:1px;height:46px;background:var(--c);transform-origin:top}
+/* marquee */
+.mq{background:var(--c);overflow:hidden;padding:clamp(30px,5vw,70px) 0;border-bottom:1px solid var(--g)}
+.mq div{display:flex;width:max-content;font-weight:800;font-size:clamp(50px,9vw,150px);letter-spacing:-.06em;line-height:1;white-space:nowrap}
+.mq span{padding-right:.5em}.mq em{font-weight:500;color:var(--m)}
+/* statement */
+.st{padding:clamp(90px,13vw,190px) var(--pad)}.st p{font-weight:800;font-size:clamp(30px,5.6vw,92px);line-height:1;letter-spacing:-.055em;max-width:16em}
+.st .w{opacity:.14;display:inline-block;margin-right:.2em}
+.st .ft{display:flex;justify-content:space-between;align-items:center;margin-top:50px;gap:20px;flex-wrap:wrap}
+/* reel */
+.reel{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;padding:0 var(--pad) clamp(70px,10vw,140px);align-items:center}
+.vt{position:relative;aspect-ratio:3/4;background:var(--m);border-radius:8px;overflow:hidden;color:var(--c)}.vt:nth-child(2){aspect-ratio:4/5}
+.vt video{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.vt .u{position:absolute;left:14px;bottom:14px;background:var(--x);padding:5px 10px;border-radius:99px;z-index:2}
+/* loop */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(36px,5vw,70px);border-bottom:1px solid currentColor;padding-bottom:26px}.head .lead{text-align:right;opacity:.8}
+.lp li{position:relative;display:grid;grid-template-columns:90px 1fr 1fr 40px;gap:20px;align-items:center;padding:clamp(22px,3vw,40px) 0;border-bottom:1px solid rgba(179,167,151,.45);transition:padding .5s cubic-bezier(.7,0,.2,1),background .4s,color .4s}
+.lp li:hover{padding-left:24px;padding-right:24px;background:var(--c);color:var(--m)}
+.lp .n{font-weight:700;font-size:14px;opacity:.7}.lp h3{font-size:clamp(46px,8vw,140px);font-weight:800;letter-spacing:-.065em;line-height:.9}.lp p{font-weight:500;font-size:19px}.lp i{font-style:normal;font-size:28px;transition:transform .4s}.lp li:hover i{transform:rotate(-45deg)}
+.lpf{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:20px;flex-wrap:wrap}
+/* pathways slider */
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font:700 14px var(--f);padding:8px 16px;border:1px solid var(--x);border-radius:99px;background:transparent;color:inherit;cursor:pointer;transition:background .3s,color .3s}.chips button:hover,.chips button.on{background:var(--m);color:var(--c);border-color:var(--m)}
+.ctl{display:flex;align-items:center;gap:14px;font-weight:700;font-size:14px}.ctl button{font:700 12px var(--f);letter-spacing:.08em;height:40px;padding:0 18px;border-radius:4px;border:1px solid var(--x);background:transparent;cursor:pointer;transition:background .3s,color .3s}.ctl button:hover{background:var(--x);color:var(--c)}
+.vp{overflow:hidden}.tr{display:flex;gap:12px;will-change:transform}
+.card{flex:0 0 min(560px,82vw);min-height:520px;border:1px solid var(--x);border-radius:8px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;transition:background .5s,color .5s}
+.card:hover{background:var(--m);color:var(--c);border-color:var(--m)}
+.card h3{font-size:clamp(40px,5vw,76px);font-weight:800;letter-spacing:-.06em;line-height:.92;margin:14px 0}.card .sub{font-weight:500;font-size:19px;margin-bottom:20px}
+.card li{padding:11px 0;border-top:1px solid currentColor;font-weight:600;opacity:.9}.card .go{display:flex;justify-content:space-between;margin-top:22px;font-weight:700}
+.card .tg{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;border:1px solid currentColor;padding:3px 10px;border-radius:99px}
+.note{margin-top:34px;font-weight:500}.note a{text-decoration:underline}
+/* proof */
+.pf{padding-bottom:30vh}.stack{position:relative}
+.q{position:sticky;top:calc(110px + var(--i)*26px);background:var(--c);color:var(--x);border-radius:8px;padding:clamp(26px,4vw,56px);margin-bottom:34vh;display:grid;grid-template-columns:120px 1fr;gap:34px;align-items:center;transform-origin:50% 0}
+.q:nth-child(2n){background:var(--g)}.q img{width:120px;height:120px;object-fit:cover;border-radius:4px;background:var(--m)}
+.q blockquote{font-weight:800;font-size:clamp(26px,3.8vw,58px);line-height:1;letter-spacing:-.05em}.q cite{display:block;margin-top:18px;font-style:normal;font-weight:500;font-size:15px}.q cite b{display:block}
+.q .u{position:absolute;right:20px;top:18px;opacity:.5}
+.pfn{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-weight:500}
+/* social */
+.so a{display:grid;grid-template-columns:1fr 1fr 50px;gap:20px;align-items:center;padding:clamp(24px,3vw,42px) 0;border-top:1px solid var(--gd);transition:padding .45s,background .45s,color .45s}.so li:last-child a{border-bottom:1px solid var(--gd)}
+.so a:hover{padding-left:24px;padding-right:24px;background:var(--x);color:var(--c)}.so h3{font-size:clamp(40px,7vw,120px);font-weight:800;letter-spacing:-.065em;line-height:.9}.so span{font-weight:500;opacity:.8}.so i{font-style:normal;font-size:28px;transition:transform .4s}.so a:hover i{transform:rotate(-45deg)}
+#pv{position:fixed;left:0;top:0;width:min(300px,26vw);aspect-ratio:4/3;border-radius:8px;overflow:hidden;z-index:80;pointer-events:none;opacity:0;background:var(--m)}#pv img{width:100%;height:100%;object-fit:cover}
+/* cta */
+.end{--r:160;border-radius:50% 50% 0 0/calc(var(--r)*1px) calc(var(--r)*1px) 0 0;padding:clamp(90px,12vw,190px) var(--pad) clamp(60px,8vw,110px)}
+.end h2{font-size:clamp(70px,17vw,310px);margin-bottom:46px}.end .wel{font-weight:500;margin-bottom:24px}
+.fm{display:flex;gap:10px;max-width:720px;flex-wrap:wrap}.fm input{flex:1;min-width:220px;height:56px;padding:0 18px;font:500 18px var(--f);background:transparent;color:var(--c);border:1px solid var(--c);border-radius:4px}.fm input::placeholder{color:var(--g);opacity:.7}.fm .btn{height:56px}
+.end small{display:block;margin-top:18px;opacity:.8;font-weight:500;font-size:15px}.end small a{text-decoration:underline}
+footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h5{font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
+.fb{display:flex;justify-content:space-between;align-items:center;margin:50px 0 0;padding-top:22px;border-top:1px solid rgba(179,167,151,.3);font-size:13px;flex-wrap:wrap;gap:10px}.fb a{font-weight:700}
+.fine{margin-top:20px;opacity:.55;font-size:13px;max-width:none}
+@media(max-width:900px){
+.menu{display:block}.links{position:fixed;inset:0;background:var(--x);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:800;letter-spacing:-.04em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px}
+.hero .row,.head,.ph{flex-direction:column;align-items:flex-start}.head .lead{text-align:left}.sd{display:none}
+.reel{grid-template-columns:1fr}.vt,.vt:nth-child(2){aspect-ratio:4/3}
+.lp li{grid-template-columns:44px 1fr 30px}.lp p{grid-column:2}.lp i{grid-row:1;grid-column:3}
+.q{grid-template-columns:1fr}.q img{width:80px;height:80px}.so a{grid-template-columns:1fr 36px}.so span{grid-column:1}.so i{grid-row:1;grid-column:2}#pv{display:none}.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><div id="bar"></div>
+<div id="ld" aria-hidden="true"><span class="u">Ashford Capital</span><div class="dg" id="dg"></div></div>
+<div class="top u"><span>A market decision institution</span><span id="clk">--:--:--</span></div>
+<nav id="nav">
+  <a class="logo" href="index.html"><img src="assets/img/ashford-logo.png" alt="" onerror="this.remove()">Ashford Capital</a>
+  <button class="menu" id="mb" aria-expanded="false">Menu</button>
+  <div class="links" id="lk"><a href="index.html">Home</a><a href="about.html">About</a><a href="method.html">Method</a><a href="pathways.html">Pathways</a><a href="intelligence.html">Intelligence</a><a class="btn" href="begin.html">Begin your journey</a></div>
+</nav>
+<main id="main">
+<header class="hero" id="top">
+  <video src="assets/video/ashford-1.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <h1 aria-label="From market knowledge to clear execution."><span class="m"><span>From market knowledge</span></span><span class="m"><span>to <em>clear execution.</em></span></span></h1>
+  <div class="row"><p class="rv">We turn what traders <b>know</b> into what they <b>do.</b></p><div class="sd u rv"><i></i>Scroll down</div></div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="m1"></div></div>
+
+<section class="st" id="about">
+  <p id="stm">Ashford is a market decision institution for traders who know more than they act on.</p>
+  <div class="ft"><span class="lead" style="font-weight:800;font-size:22px">Knowledge is not the gap. Execution is.</span><a class="btn" href="about.html">Our belief</a></div>
+</section>
+
+<div class="reel" id="reel"></div>
+
+<section class="sec dk" id="loop">
+  <div class="head"><h2><span class="m"><span>One loop.</span></span><span class="m"><span><em>Four moves.</em></span></span></h2><p class="lead">Every review sharpens the next read.</p></div>
+  <ol class="lp" id="lp"></ol>
+  <div class="lpf"><span class="u">Interpret · Decide · Execute · Review</span><a class="btn o" href="method.html">Explore the Method</a></div>
+</section>
+
+<section class="sec" id="pathways">
+  <div class="head"><h2><span class="m"><span>What we have</span></span><span class="m"><span><em>for you.</em></span></span></h2><p class="lead">Choose by the ability you need, not the title you want.</p></div>
+  <div class="ph"><div><p class="u" style="margin-bottom:12px">Where do you struggle most?</p><div class="chips" id="ch"></div></div>
+    <div class="ctl"><button id="pp" aria-label="Previous pathway">PREV</button><span id="ct">01 / 03</span><button id="pn" aria-label="Next pathway">NEXT</button></div></div>
+  <div class="vp"><div class="tr" id="tr"></div></div>
+  <p class="note">Not sure? <a href="begin.html">Take the assessment.</a> &nbsp; <a href="pathways.html">All pathways</a></p>
+</section>
+
+<section class="sec xx pf" id="proof">
+  <div class="head"><h2><span class="m"><span>Proof,</span></span><span class="m"><span><em>not promises.</em></span></span></h2><p class="lead">No profit screenshots. We show how we think.</p></div>
+  <div class="stack" id="stack"></div>
+  <div class="pfn"><span>Sample quotes. Real client words go here, shared with permission.</span><a class="btn o" href="intelligence.html">See the research</a></div>
+</section>
+
+<section class="sec" id="social">
+  <div class="head"><h2><span class="m"><span>Find us where</span></span><span class="m"><span><em>we think out loud.</em></span></span></h2><p class="lead">One idea at a time, in the open.</p></div>
+  <ul class="so" id="so"></ul>
+</section>
+
+<section class="dk end" id="next">
+  <p class="wel u">Welcome to Ashford Capital</p>
+  <h2><span class="m"><span>Oh, <em>hello.</em></span></span></h2>
+  <form class="fm" action="begin.html" method="get"><label class="skip" for="em">Your email</label><input id="em" name="email" type="email" placeholder="Your email" required><button class="btn" type="submit">Begin Your Journey</button></form>
+  <small>A person replies. Never a signal. Prefer questions first? <a href="begin.html">Take the short assessment.</a></small>
+</section>
+</main>
+
+<footer>
+  <div class="fg">
+    <div><a class="logo" href="index.html"><img src="assets/img/ashford-logo.png" alt="" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">A market decision institution. We develop judgment and executional clarity in serious traders.</p></div>
+    <div><h5>(Navigation)</h5><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="begin.html">Begin your journey</a></li></ul></div>
+    <div><h5>(Legal and support)</h5><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="risk.html">Risk Disclosure</a></li><li><a href="disclaimer.html">Educational Disclaimer</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="fb u"><span>© 2026 Ashford Capital</span><a href="#top" id="btt">Back to top</a></div>
+  <p class="fine">Ashford Capital provides market education and mentorship. We do not issue trading signals, tips or personal investment advice, and we do not guarantee any outcome. Trading in financial markets carries risk, including the loss of capital. <a href="risk.html" style="text-decoration:underline">Read the Risk Disclosure.</a></p>
+</footer>
+<div id="pv" aria-hidden="true"><img alt="" src=""></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=(a,f)=>a.map(f).join("");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* data */
+const MQ='<span>Knowledge is not the gap.</span><span><em>Execution is.</em></span>';$("#m1").innerHTML=MQ.repeat(6);
+$("#reel").innerHTML=H([[1,"Coming soon"],[2,"Coming soon"],[3,"Coming soon"]],(v)=>`<div class="vt"><video src="assets/video/ashford-${v[0]}.mp4" autoplay muted loop playsinline onerror="this.remove()"></video><span class="u">${v[1]}</span></div>`);
+$("#lp").innerHTML=H([["Interpret","Read what matters now."],["Decide","Commit to a thesis and its limit."],["Execute","Follow the plan, not the feeling."],["Review","Judge the process, not the result."]],(a,i)=>`<li><span class="n">0${i+1}</span><h3>${a[0]}</h3><p>${a[1]}</p><i aria-hidden="true">→</i></li>`);
+const PW=[["01","Market Readers","See","Build the ability to interpret.",["Organize knowledge","Prioritize what matters","Structure your reads"],"readers",""],["02","Market Operators","Act","Build the ability to decide and execute.",["Define risk first","Live execution","Performance review"],"operators","Risk defined first"],["03","Capital Thinkers","Allocate","Build the ability to allocate capital.",["Capital cycles","Portfolio thinking","Exposure and risk"],"thinkers",""]];
+$("#tr").innerHTML=H(PW,p=>`<article class="card"><div><span class="u">${p[0]} · ${p[2]}</span><h3>${p[1]}</h3>${p[6]?`<span class="tg">${p[6]}</span>`:""}<p class="sub" style="margin-top:16px">${p[3]}</p><ul>${H(p[4],x=>`<li>${x}</li>`)}</ul></div><a class="go" href="pathways.html#${p[5]}">In full <span>→</span></a></article>`);
+$("#ch").innerHTML=H(["Reading the market","Acting on decisions","Protecting capital"],(t,i)=>`<button data-i="${i}">${t}</button>`);
+$("#stack").innerHTML=H(["A genuine line from a client goes here, in their own words.","Shared with permission, never polished for effect.","Their experience, written the way they would say it.","One honest sentence about what changed for them."],(t,i)=>`<figure class="q" style="--i:${i}"><span class="u">Sample</span><img src="assets/img/voices/voice-${i+1}.svg" alt="Placeholder portrait of a client"><div><blockquote>“${t}”</blockquote><cite><b>Client name</b>Pathway, year</cite></div></figure>`);
+const SO=[["Instagram","@ashfordcapital_","https://www.instagram.com/ashfordcapital_/","assets/img/social-instagram.jpg"],["Substack","@ashfordcapital","https://substack.com/@ashfordcapital","assets/img/social-substack.png"],["LinkedIn","Ashford Capital","https://www.linkedin.com/search/results/companies/?keywords=Ashford%20Capital","assets/img/social-linkedin.png"]];
+$("#so").innerHTML=H(SO,s=>`<li><a href="${s[2]}" target="_blank" rel="noopener" data-img="${s[3]}"><h3>${s[0]}</h3><span>${s[1]}</span><i aria-hidden="true">→</i></a></li>`);
+const sm=$("#stm");sm.innerHTML=sm.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
+/* loader digits */
+const dg=$("#dg");dg.innerHTML=[0,1,2].map(()=>`<span><i>${[...Array(10).keys()].join("<br>")}</i></span>`).join("");
+/* clock */
+const tick=()=>{$("#clk").textContent=new Date().toLocaleTimeString("en-GB")};tick();setInterval(tick,1000);
+$("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
+$$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));if(t&&window.lenis){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));
+
+gsap.registerPlugin(ScrollTrigger);
+if(!RM){window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+const nav=$("#nav");let ly=0;
+ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>window.innerHeight*.8);nav.classList.toggle("h",y>ly&&y>500);ly=y;gsap.set("#bar",{scaleX:s.progress})}});
+
+/* pathways slider */
+let pi=0;const tr=$("#tr"),cards=$$(".card");
+const go=i=>{pi=(i+cards.length)%cards.length;const x=cards[pi].offsetLeft-cards[0].offsetLeft;gsap.to(tr,{x:-Math.min(x,Math.max(0,tr.scrollWidth-tr.parentElement.clientWidth)),duration:RM?0:1,ease:"power4.out"});$("#ct").textContent=`0${pi+1} / 0${cards.length}`;$$("#ch button").forEach((b,k)=>b.classList.toggle("on",k===pi&&b.dataset.on==="1"))};
+$("#pp").onclick=()=>{$$("#ch button").forEach(b=>b.dataset.on="");go(pi-1)};$("#pn").onclick=()=>{$$("#ch button").forEach(b=>b.dataset.on="");go(pi+1)};
+$$("#ch button").forEach(b=>b.onclick=()=>{$$("#ch button").forEach(x=>x.dataset.on="");b.dataset.on="1";go(+b.dataset.i)});
+
+/* 3D: a ring of points, the "loop", reacting to the pointer */
+const cv=$("#gl"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=8;
+const N=2600,pa=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,r=2.4+(Math.random()-.5)*.9,z=(Math.random()-.5)*.9;pa[i*3]=Math.cos(a)*r;pa[i*3+1]=Math.sin(a)*r;pa[i*3+2]=z}
+const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pa,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xefeae3,size:.028,transparent:true,opacity:.85}));
+const nd=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),new THREE.MeshBasicMaterial({color:0xefeae3}));
+const grp=new THREE.Group();grp.add(pts,nd);const tilt=new THREE.Group();tilt.add(grp);tilt.rotation.x=.9;sc.add(tilt);
+let on=true,mx=0,my=0;
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=innerWidth>900;tilt.position.set(d?w/h*1.5:0,d?.2:2.4,0);tilt.scale.setScalar(d?1:.6)};fit();addEventListener("resize",fit);
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ScrollTrigger.create({trigger:"#top",start:"top top",end:"bottom top",onToggle:s=>on=s.isActive});
+gsap.ticker.add(t=>{if(!on)return;grp.rotation.z=t*.12;tilt.rotation.x+=((.9+my*.5)-tilt.rotation.x)*.05;tilt.rotation.y+=((mx*.7)-tilt.rotation.y)*.05;nd.position.set(Math.cos(-t*.7)*2.4,Math.sin(-t*.7)*2.4,0);R.render(sc,cam)});
+
+if(!RM){
+ /* loader: digits roll to 100, curtain lifts, hero enters */
+ const cols=$$("#dg i"),o={v:0},tl=gsap.timeline(),h=()=>cols[0].parentElement.offsetHeight;
+ gsap.set(cols,{y:0});
+ tl.to(o,{v:100,duration:1.8,ease:"power2.inOut",onUpdate:()=>{const v=Math.round(o.v),d=[Math.floor(v/100),Math.floor(v/10)%10,v%10];cols.forEach((c,i)=>gsap.set(c,{y:-d[i]*h()}))}})
+   .to("#ld",{yPercent:-100,duration:.9,ease:"power4.inOut"},"+=.15").set("#ld",{display:"none"})
+   .from(".hero h1 .m>span",{yPercent:115,duration:1.2,stagger:.12,ease:"power4.out"},"-=.5")
+   .from(".rv",{opacity:0,y:20,duration:.9,stagger:.12,ease:"power3.out"},"-=.7").from("nav,.top",{yPercent:-100,duration:.7,ease:"power3.out"},"-=.8");
+ gsap.to(".sd i",{scaleY:.3,repeat:-1,yoyo:true,duration:1,ease:"sine.inOut"});
+ gsap.to(".hero video",{yPercent:12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ /* marquee driven by scroll velocity */
+ const m1=$("#m1"),loopX=gsap.to(m1,{xPercent:-50,duration:30,ease:"none",repeat:-1});
+ ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const v=s.getVelocity()/400;gsap.to(loopX,{timeScale:1+Math.abs(v),duration:.3,overwrite:true});gsap.to(loopX,{timeScale:1,duration:1,delay:.3})}});
+ /* statement fills word by word */
+ gsap.to(".st .w",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:".st p",start:"top 80%",end:"bottom 45%",scrub:true}});
+ /* reel: tiles rise at different speeds, videos drift inside */
+ $$(".vt").forEach((v,i)=>{gsap.fromTo(v,{yPercent:[10,-6,16][i],clipPath:"inset(18% 18% round 8px)"},{yPercent:[-10,4,-16][i],clipPath:"inset(0% 0% round 8px)",ease:"none",scrollTrigger:{trigger:"#reel",start:"top 95%",end:"center 40%",scrub:true}});gsap.to(v.querySelector("video"),{yPercent:-8,ease:"none",scrollTrigger:{trigger:v,start:"top bottom",end:"bottom top",scrub:true}})});
+ /* headings and rows */
+ $$(".sec h2,.end h2").forEach(h=>gsap.from(h.querySelectorAll(".m>span"),{yPercent:110,duration:1.1,stagger:.12,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 85%"}}));
+ $$(".head .lead").forEach(p=>gsap.from(p,{opacity:0,y:20,duration:1,delay:.3,scrollTrigger:{trigger:p,start:"top 92%"}}));
+ gsap.from("#lp li",{opacity:0,y:40,stagger:.12,duration:1,ease:"power3.out",scrollTrigger:{trigger:"#lp",start:"top 82%"}});
+ gsap.from(".card",{opacity:0,x:80,stagger:.12,duration:1,ease:"power3.out",scrollTrigger:{trigger:"#tr",start:"top 85%"}});
+ gsap.from("#so li",{opacity:0,y:30,stagger:.1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#so",start:"top 85%"}});
+ /* proof: cards stack and recede as the next one arrives */
+ $$(".q").forEach((q,i,a)=>{if(i<a.length-1)gsap.to(q,{scale:.92-.0*i,opacity:.55,ease:"none",scrollTrigger:{trigger:a[i+1],start:"top 80%",end:"top 25%",scrub:true}})});
+ /* closing block opens out as you arrive */
+ gsap.fromTo(".end",{"--r":160},{"--r":0,ease:"none",scrollTrigger:{trigger:".end",start:"top bottom",end:"top 25%",scrub:true}});
+ gsap.from(".fm,.end small,.end .wel",{opacity:0,y:24,stagger:.1,duration:.9,scrollTrigger:{trigger:".fm",start:"top 92%"}});
+ /* social hover preview follows the pointer */
+ const pv=$("#pv"),pi2=pv.querySelector("img"),qx=gsap.quickTo(pv,"x",{duration:.6,ease:"power3"}),qy=gsap.quickTo(pv,"y",{duration:.6,ease:"power3"});
+ addEventListener("mousemove",e=>{qx(e.clientX+30);qy(e.clientY-100)});
+ $$("#so a").forEach(a=>{a.addEventListener("mouseenter",()=>{pi2.src=a.dataset.img;gsap.to(pv,{opacity:1,scale:1,duration:.4,ease:"power3.out"})});a.addEventListener("mouseleave",()=>gsap.to(pv,{opacity:0,scale:.9,duration:.3}))});
+ /* magnetic buttons */
+ $$(".btn").forEach(b=>{const x=gsap.quickTo(b,"x",{duration:.5,ease:"power3"}),y=gsap.quickTo(b,"y",{duration:.5,ease:"power3"});b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.32)});b.addEventListener("mouseleave",()=>{x(0);y(0)})});
+}else{$("#ld").remove();gsap.set(".st .w",{opacity:1});gsap.set(".end",{"--r":0})}
+</script>
+</body>
+</html>
