@@ -1,0 +1,103 @@
+/* Ashford Capital — shared type system and phone-first rules for the main pages
+   (Home, About, Method, Pathways, Intelligence, Begin your journey).
+   Loaded after each page's own <style>, so it wins on equal specificity.
+   Rules: Montserrat everywhere, titles 600, body 400. Same layout on phone, tablet and laptop —
+   sections shrink and reflow, they never collapse into one-section-at-a-time. */
+
+@font-face{font-family:Montserrat;src:url(../fonts/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Montserrat;src:url(../fonts/montserrat-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+
+:root{
+  --f:'Montserrat','Helvetica Neue',Arial,sans-serif;
+  --w-title:600;--w-body:400;
+  --pad:clamp(16px,3.4vw,48px);
+  /* one scale for every page; edit here to resize the whole site */
+  --t-display:clamp(26px,4.4vw,60px);   /* section titles (h2) */
+  --t-row:clamp(24px,3.8vw,52px);       /* big list rows */
+  --t-card:clamp(20px,2.8vw,40px);      /* card / tile titles */
+  --t-lead:clamp(14px,1.5vw,19px);      /* lead paragraphs */
+}
+html{-webkit-text-size-adjust:100%}
+body,button,input,textarea,select{font-family:var(--f)}
+body{font-weight:400;font-size:clamp(14px,1.2vw + 8px,17px)}
+h1,h2,h3,h4,.logo,.btn,.u,.links,.menu,.chips button,.ctl button{font-family:var(--f)}
+
+/* titles: Montserrat 600, never italic, no squeezed tracking */
+h1,h2,h3,h4{font-weight:600}
+h1 em,h2 em,h3 em,.mq em,.vs__txt h3 em{font-style:normal;font-weight:600}
+h2{font-size:var(--t-display);line-height:1.08;letter-spacing:-.015em}
+.m{padding-bottom:.14em}
+.lead{font-size:var(--t-lead)}
+.u{font-size:clamp(10px,.9vw + 6px,12px);letter-spacing:.08em}
+.logo{font-weight:600;font-size:clamp(14px,1.2vw + 8px,18px);letter-spacing:0}
+.links{font-weight:500}
+.btn{font-weight:600}
+
+/* ── phone-first: keep the laptop structure, scale it down ─────────────────────── */
+@media(max-width:900px){
+  /* three-up groups stay three-up on a phone */
+  .reel{grid-template-columns:1fr 1.25fr 1fr!important;gap:8px}
+  .reel .vt,.reel .vt:nth-child(2){aspect-ratio:3/4}
+  .reel .vt .u{left:6px;bottom:6px;padding:3px 6px;font-size:8px}
+  .fx{grid-template-columns:repeat(3,1fr)!important}
+  .fx li{border-right:1px solid rgba(239,234,227,.2)!important;border-bottom:0!important;padding:16px 10px;gap:8px}
+  .fx li:last-child{border-right:0!important}
+  .fx .vi-disc{width:34px;height:34px;padding:8px}
+  .fx .t{font-size:13px}.fx li p:last-child{font-size:11px;line-height:1.35}
+  .stair{grid-template-columns:repeat(4,1fr)!important;gap:6px}
+  .stair__step{min-height:180px!important;padding:10px!important}
+  .stair__step h3{font-size:12px!important;line-height:1.15}.stair__step p{font-size:10px;line-height:1.3}
+  .stair__step .vi-disc{width:30px;height:30px;padding:7px}
+  .stair__step:after{right:8px;top:6px;font-size:9px}
+  .head{flex-direction:row!important;align-items:flex-end!important;gap:14px}
+  .head .lead{text-align:right!important;font-size:11px;max-width:15ch}
+  .sd{display:flex!important}
+  .sd i{height:28px}
+  .btn{height:40px;padding:6px 16px;font-size:12px}
+}
+/* the menu overlay still takes over on small screens */
+@media(max-width:900px){.links{font-size:24px;font-weight:600;letter-spacing:0}.links .btn{font-size:14px}}
+@media(max-width:480px){.sd{font-size:9px}}
+
+/* phone menu: hiding the nav with a transform would trap the fixed menu overlay inside it */
+@media(max-width:900px){
+  nav,nav.nv{transition:top .5s,background .4s,color .4s}
+  nav.h,nav.nv.h{transform:none!important;top:-140px!important}
+  .reel .vt .u{max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+.st .w{margin-right:0}
+
+/* ── shared scroll visuals (see assets/js/site.js) ─────────────────────────────────── */
+svg.chn,svg.hop{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.chn path{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+svg.hop{z-index:3;color:var(--x)}.dk svg.hop,.xx svg.hop{color:var(--c)}
+/* chained lists: title, then a short line under it, so the curved arrows have clear space on the right */
+.lp.ch li,.sess.ch li{grid-template-columns:clamp(34px,4.4vw,64px) 1fr;gap:4px 12px;padding:clamp(14px,2.2vw,28px) 0;align-items:center}
+.lp.ch .n,.sess.ch .vi-disc{grid-row:1/3}
+.lp.ch h3,.sess.ch h3{grid-column:2;font-size:var(--t-row);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.lp.ch p,.sess.ch p{grid-column:2;font-size:clamp(11px,1vw + 5px,15px);opacity:.75;font-weight:400;max-width:48ch}
+.lp.ch i,.sess.ch i{display:none}.lp.ch li>span:not(.n){display:none}
+.sess.ch .vi-disc{width:clamp(34px,4vw,48px);height:clamp(34px,4vw,48px);padding:9px}
+
+/* ── page-specific phone rules: keep each laptop layout, scaled down ───────────────── */
+@media(max-width:900px){
+  /* method: worked-example tabs */
+  .tab{min-width:0;padding:10px 12px!important;grid-template-columns:24px minmax(0,1fr)!important;gap:8px}
+  .tab,.tab span:not(.n){font-size:12px!important;letter-spacing:0}.tab .n{width:24px;height:24px;padding:5px}.tab .nm{font-size:13px!important;overflow-wrap:anywhere}
+  .rail{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .stage{min-width:0;padding:18px}
+  /* pathways: three roles side by side, compare table stays a table */
+  .trio{flex-direction:row!important;height:clamp(230px,62vw,320px)!important;gap:6px}
+  .trio li,.trio li:hover{flex:1!important;height:auto!important}
+  .trio .k{font-size:12px;white-space:normal;line-height:1.15}.trio .lk{font-size:9px;line-height:1.25}
+  .trio figcaption{left:8px;right:8px;bottom:8px}.trio .dev{left:6px;top:6px;font-size:7px;padding:3px 6px}
+  .pc{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px;margin-top:44px}
+  .pcard{padding:12px 10px;gap:8px}.pcard h3{font-size:13px}.pcard .tg{font-size:11px}.pcard .la{font-size:10px;gap:4px}.pcard .la svg{width:12px;height:12px}
+  .cmp{display:table!important}.cmp thead{display:table-header-group!important}.cmp tbody{display:table-row-group!important}.cmp tr{display:table-row!important;padding:0!important}
+  .cmp th,.cmp td{display:table-cell!important;width:auto!important;padding:10px 6px!important;font-size:11px!important;border-bottom:1px solid rgba(38,4,11,.25)!important}
+  .cmp thead th{font-size:12px!important}.cmp td:before{display:none!important}
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+}
+
+/* footer link groups are <nav> elements too: keep them out of the fixed top-bar rules */
+footer nav{position:static;top:auto;left:auto;right:auto;z-index:auto;display:block;padding:0;background:none;color:inherit;border:0;transform:none!important;transition:none;mix-blend-mode:normal}
