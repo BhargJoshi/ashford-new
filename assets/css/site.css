@@ -92,7 +92,8 @@ svg.hop{z-index:3;color:var(--x)}.dk svg.hop,.xx svg.hop{color:var(--c)}
   .trio .k{font-size:12px;white-space:normal;line-height:1.15}.trio .lk{font-size:9px;line-height:1.25}
   .trio figcaption{left:8px;right:8px;bottom:8px}.trio .dev{left:6px;top:6px;font-size:7px;padding:3px 6px}
   .pc{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px;margin-top:44px}
-  .pcard{padding:12px 10px;gap:8px}.pcard h3{font-size:13px}.pcard .tg{font-size:11px}.pcard .la{font-size:10px;gap:4px}.pcard .la svg{width:12px;height:12px}
+  .pcard{--pad2:8px;--pt:32px;--cut:14px;--rd:34px;min-height:0!important;gap:6px}.pcard[data-i="0"]{--pt:46px}.pcard h3{font-size:13px;margin-top:2px}.pcard .tg{font-size:11px}.pcard .pl,.pcard .pn{display:none}
+  .pcard .po{font-size:10px;gap:4px;padding-top:8px}.pcard .po i{width:22px;height:22px;font-size:11px}.pcard:hover,.pcard.on{transform:none!important}
   .cmp{display:table!important}.cmp thead{display:table-header-group!important}.cmp tbody{display:table-row-group!important}.cmp tr{display:table-row!important;padding:0!important}
   .cmp th,.cmp td{display:table-cell!important;width:auto!important;padding:10px 6px!important;font-size:11px!important;border-bottom:1px solid rgba(38,4,11,.25)!important}
   .cmp thead th{font-size:12px!important}.cmp td:before{display:none!important}

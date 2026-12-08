@@ -59,7 +59,13 @@ nav.nv.s{background:var(--c);border-bottom:1px solid var(--g)}nav.nv.h{transform
 .art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .art .ln{fill:none;stroke:var(--x);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.art .soft{opacity:.35}.art .dash{stroke-dasharray:4 7}
 .art .ring{fill:none;stroke:var(--m);stroke-width:2}.art .faint{opacity:.3}.art .dot{fill:var(--m)}
-.art .mk{stroke:var(--x);stroke-width:2;stroke-linecap:round}.art .mk.b{stroke:var(--m);stroke-width:3}.art .mk.c{stroke:var(--m);stroke-width:3}
+.art .orbit{fill:none;stroke:var(--x);stroke-width:1;opacity:.12;stroke-dasharray:2 6}.art .arw{stroke:var(--x)}.art .orb{fill:var(--m)}
+.art .dsc{fill:var(--c);stroke:var(--x);stroke-width:2;transition:fill .5s,stroke .5s}.art .ic{fill:none;stroke:var(--x);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.art .nd2.on .dsc{fill:var(--m);stroke:var(--m)}.art .nd2.on .ic{stroke:var(--c)}
+.art .ring.faint{animation:brth 4.2s ease-in-out infinite;transform-origin:280px 225px;transform-box:view-box}.art .ring.faint+.ring.faint{animation-delay:-2.1s}
+@keyframes brth{0%,100%{opacity:.18;transform:scale(1)}50%{opacity:.4;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.art .ring.faint{animation:none}}
+@media(max-width:700px){.art .lbl{font-size:10px;padding:4px 8px}}
 .art .lbl{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border:1px solid var(--x);border-radius:99px;background:var(--c);white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
 .art .lbl.on{background:var(--m);color:var(--c);border-color:var(--m)}
 .sd{position:absolute;left:var(--pad);bottom:var(--pad);display:none}
@@ -156,7 +162,7 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
 @media(max-width:900px){
 .menu{display:block}.links{position:fixed;inset:0;background:var(--x);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px;background:var(--c);color:var(--m)}
 nav.nv:has(.links.open){color:var(--c)}
-.hero{grid-template-columns:1fr;padding-top:130px;align-items:start}.art{order:2}
+.hero{grid-template-columns:1fr;padding-top:130px;align-items:start;align-content:start;min-height:auto;padding-bottom:clamp(40px,8vw,80px)}.art{order:2;margin-top:12px}
 .gl{min-height:0;padding-top:80px}.loop{grid-template-columns:1fr}.acc__btn{grid-template-columns:34px 1fr 20px}.acc__tag{display:none}.acc__p p{padding-left:48px}
 .el{grid-template-columns:1fr}.el__head{position:static}.tiles.t2,.tiles.t3{grid-template-columns:1fr}.lanes{grid-template-columns:1fr}
 .ap{grid-template-columns:1fr}.rail{grid-template-columns:1fr 1fr}.tab{grid-template-columns:30px 1fr}.tab .sh{display:none}.cols{grid-template-columns:1fr}.rec>div,.au>div{grid-template-columns:1fr}
@@ -169,7 +175,7 @@ nav.nv:has(.links.open){color:var(--c)}
 </head>
 <body class="page-method">
 <a class="skip" href="#main">Skip to content</a><div id="bar"></div>
-<div class="top u"><span>A market decision institution</span><span id="clk">--:--:--</span></div>
+<div class="top u"><span>A market decision institution</span></div>
 <nav class="nv" id="nav" aria-label="Primary">
   <a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a>
   <button class="menu" id="mb" type="button" aria-expanded="false" aria-controls="lk">Menu</button>
@@ -185,17 +191,20 @@ nav.nv:has(.links.open){color:var(--c)}
     <p class="lead rv">A visible account of how a decision is made before the outcome is known.</p>
   </div>
   <div class="art rv" id="art">
-    <svg viewBox="0 0 560 440" role="img" aria-label="Many inputs narrowing through a gate into one clear line that ends at a decision, with a return path for review." focusable="false">
-      <g id="mks"></g>
-      <path class="ln soft draw" pathLength="1" d="M208 96 300 205"/>
-      <path class="ln soft draw" pathLength="1" d="M208 332 300 224"/>
-      <path class="ln draw" pathLength="1" d="M300 214H462"/>
-      <g><circle class="ring faint" cx="492" cy="214" r="30"/><circle class="ring" cx="492" cy="214" r="15"/><circle class="dot" cx="492" cy="214" r="4.6" id="adot"/></g>
-      <path class="ln soft dash" id="ret" d="M492 252C492 392 96 396 92 344"/>
-      <path class="ln soft" d="m82 356 10-14 12 12"/>
-      <g id="cmk"></g>
+    <svg viewBox="0 0 560 440" role="img" aria-label="The Ashford Method as a loop: Interpret, Decide, Execute, Review, and back to Interpret." focusable="false">
+      <circle class="ring faint" cx="280" cy="225" r="58"/><circle class="ring faint" cx="280" cy="225" r="30"/><circle class="dot" cx="280" cy="225" r="7" id="adot"/>
+      <circle class="orbit" cx="280" cy="225" r="130"/>
+      <path class="ln draw" pathLength="1" d="M337.0 108.2A130 130 0 0 1 396.8 168.0"/><path class="ln arw" d="M398.8 156.0L396.8 168.0L386.2 162.1"/>
+      <path class="ln draw" pathLength="1" d="M396.8 282.0A130 130 0 0 1 337.0 341.8"/><path class="ln arw" d="M349.0 343.8L337.0 341.8L342.9 331.2"/>
+      <path class="ln draw" pathLength="1" d="M223.0 341.8A130 130 0 0 1 163.2 282.0"/><path class="ln arw" d="M161.2 294.0L163.2 282.0L173.8 287.9"/>
+      <path class="ln draw" pathLength="1" d="M163.2 168.0A130 130 0 0 1 223.0 108.2"/><path class="ln arw" d="M211.0 106.2L223.0 108.2L217.1 118.8"/>
+      <g id="orb"><circle class="orb" cx="280" cy="95" r="6"/></g>
+      <g class="nd2" data-i="0"><circle class="dsc" cx="280.0" cy="95.0" r="44"/><g class="ic" transform="translate(251.0 66.0) scale(1.21)"><path d="M24 8 42 17 24 26 6 17z"/><path d="m6 24 18 9 18-9"/><path d="m6 31 18 9 18-9"/></g></g>
+      <g class="nd2" data-i="1"><circle class="dsc" cx="410.0" cy="225.0" r="44"/><g class="ic" transform="translate(381.0 196.0) scale(1.21)"><circle cx="24" cy="26" r="15"/><circle cx="24" cy="26" r="8"/><path d="M42 6 25.5 22.5M35 6h7v7"/></g></g>
+      <g class="nd2" data-i="2"><circle class="dsc" cx="280.0" cy="355.0" r="44"/><g class="ic" transform="translate(251.0 326.0) scale(1.21)"><path d="M5 24h26m-9-9 9 9-9 9"/><circle cx="39" cy="24" r="4"/></g></g>
+      <g class="nd2" data-i="3"><circle class="dsc" cx="150.0" cy="225.0" r="44"/><g class="ic" transform="translate(121.0 196.0) scale(1.21)"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11"/><path d="m16 21 4 4 6-7"/></g></g>
     </svg>
-    <span class="lbl" style="left:17.9%;top:15.9%">Interpret</span><span class="lbl" style="left:48.2%;top:15.9%">Decide</span><span class="lbl" style="left:71.4%;top:40.5%">Execute</span><span class="lbl" style="left:51.8%;top:94.1%">Review</span>
+    <span class="lbl" style="left:50.0%;top:5.9%">Interpret</span><span class="lbl" style="left:91.8%;top:51.1%">Decide</span><span class="lbl" style="left:50.0%;top:95.5%">Execute</span><span class="lbl" style="left:8.2%;top:51.1%">Review</span>
   </div>
 </header>
 
@@ -407,26 +416,24 @@ const NS="http://www.w3.org/2000/svg";
 const swap=(el)=>{if(G&&!RM)gsap.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:"power3.out"})};
 
 $("#m1").innerHTML='<span>Interpret<b>·</b>Decide<b>·</b><em>Execute<b>·</b>Review</em><b>·</b></span>'.repeat(8);
-const tick=()=>{$("#clk").textContent=new Date().toLocaleTimeString("en-GB")};tick();setInterval(tick,1000);
 $("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
 $$("#lk a").forEach(a=>a.addEventListener("click",()=>{$("#lk").classList.remove("open");$("#mb").textContent="Menu";$("#mb").setAttribute("aria-expanded",false)}));
 
-/* hero diagram: many scattered inputs, aligned as they pass the gate */
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const mks=$("#mks"),mkl=[];
-for(let i=0;i<30;i++){const x=14+rnd()*150,y=120+rnd()*215,l=22+rnd()*8,g=document.createElementNS(NS,"line");g.setAttribute("x1",x);g.setAttribute("x2",x+l);g.setAttribute("y1",y);g.setAttribute("y2",y);g.setAttribute("class","mk"+(rnd()>.85?" b":""));g.dataset.cx=x+l/2;g.dataset.cy=y;mks.appendChild(g);mkl.push(g)}
-const cmk=$("#cmk");for(let i=0;i<5;i++){const g=document.createElementNS(NS,"line");g.setAttribute("x1",322+i*30);g.setAttribute("x2",342+i*30);g.setAttribute("y1",214);g.setAttribute("y2",214);g.setAttribute("class","mk c");cmk.appendChild(g)}
-const lbls=$$(".art .lbl");let li=0;const cyc=()=>{lbls.forEach((l,i)=>l.classList.toggle("on",i===li));li=(li+1)%lbls.length};cyc();setInterval(cyc,1900);
+/* hero diagram: the four-stage loop, one stage lit at a time */
+const lbls=$$(".art .lbl"),hnd=$$(".art .nd2");let li=0,turn=0;
+const cyc=()=>{lbls.forEach((l,i)=>l.classList.toggle("on",i===li));hnd.forEach((n,i)=>n.classList.toggle("on",i===li));
+ const a=turn*90;if(G&&!RM)gsap.to("#orb",{rotation:a,svgOrigin:"280 225",duration:1.1,ease:"power2.inOut"});else $("#orb").setAttribute("transform","rotate("+a+" 280 225)");
+ li=(li+1)%lbls.length;turn++};cyc();setInterval(cyc,2200);
 
 /* loop: ring + accordion */
 const items=$$("#acc .acc__item"),arcs=$$(".ring .arc"),nds=$$(".nd"),TT=["Market Intelligence","Decision Quality","Execution","Review & Refinement"];
 let cur=-1,pinST=null;
 const setA=i=>{if(i===cur)return;cur=i;
  items.forEach((it,k)=>{const o=k===i;it.classList.toggle("is-open",o);it.querySelector("button").setAttribute("aria-expanded",o)});
- arcs.forEach((a,k)=>{a.classList.toggle("on",k===i);a.classList.toggle("pa",k<i)});nds.forEach((n,k)=>n.classList.toggle("on",k===i));
+ arcs.forEach((a,k)=>{a.classList.toggle("on",k===i);a.classList.toggle("pa",k<i)});hnd.forEach((n,k)=>n.classList.toggle("on",k===i));
  $("#ct").textContent=TT[i];$("#cc").textContent=`0${i+1} / 04`;if(G&&!RM)gsap.fromTo("#ct",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power3.out"})};
 const pick=i=>{if(pinST&&pinST.isActive&&window.lenis){lenis.scrollTo(pinST.start+(i+.5)/4*(pinST.end-pinST.start),{duration:1.2})}else setA(i)};
-items.forEach((it,i)=>it.querySelector("button").addEventListener("click",()=>pick(i)));nds.forEach((n,i)=>n.addEventListener("click",()=>pick(i)));setA(0);
+items.forEach((it,i)=>it.querySelector("button").addEventListener("click",()=>pick(i)));hnd.forEach((n,i)=>n.addEventListener("click",()=>pick(i)));setA(0);
 
 /* prioritize demo */
 const PR=[["now","Matters now",["Rate expectations","Market breadth","Behaviour at the range high"]],["monitor","Monitor",["Policy event date","Sector rotation","Positioning data"]],["noise","Noise",["Social-media targets","Single-candle headlines"]]];
@@ -459,15 +466,14 @@ if(!G||RM){
  ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>innerHeight*.6);nav.classList.toggle("h",y>ly&&y>500);ly=y;gsap.set("#bar",{scaleX:s.progress})}});
 
  /* intro: line fills, wipe to the left, hero draws itself */
- gsap.set(".art .draw",{strokeDasharray:1,strokeDashoffset:1});gsap.set(mkl,{rotation:i=>(rnd()-.5)*160,svgOrigin:i=>mkl[i].dataset.cx+" "+mkl[i].dataset.cy,opacity:.0});gsap.set("#cmk line",{opacity:0,scaleX:0,transformOrigin:"0 50%"});gsap.set(".art .lbl,#ret",{opacity:0});
+ gsap.set(".art .draw",{strokeDasharray:1,strokeDashoffset:1});gsap.set(".art .lbl,.art .arw,#orb",{opacity:0});gsap.set(".art .nd2",{opacity:0,scale:.5,transformOrigin:"50% 50%"});
  const tl=gsap.timeline();
  tl.from(".hero h1 .m>span",{yPercent:115,duration:1.2,stagger:.12,ease:"power4.out"},0)
    .from(".rv:not(.art)",{opacity:0,y:20,duration:.9,ease:"power3.out"},"-=.8")
    .from("nav.nv,.top",{yPercent:-100,duration:.7,ease:"power3.out",clearProps:"transform"},"-=.9")
-   .to(mkl,{opacity:1,duration:.4,stagger:.02},"-=.9")
-   .to(mkl,{rotation:0,duration:1.4,stagger:.02,ease:"power3.inOut"},"-=.5")
-   .to(".art .draw",{strokeDashoffset:0,duration:1,stagger:.15,ease:"power2.out"},"-=.9")
-   .to("#cmk line",{opacity:1,scaleX:1,stagger:.1,duration:.4},"-=.4").to(".art .lbl",{opacity:1,stagger:.1,duration:.6},"-=.6").to("#ret",{opacity:.35,duration:.6},"<");
+   .to(".art .nd2",{opacity:1,scale:1,duration:.7,stagger:.14,ease:"back.out(1.6)"},"-=.7")
+   .to(".art .draw",{strokeDashoffset:0,duration:.9,stagger:.18,ease:"power2.out"},"-=.9")
+   .to(".art .arw,.art .lbl,#orb",{opacity:1,stagger:.05,duration:.6},"-=.5");
  gsap.to(".art",{yPercent:-8,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
 
  /* marquee runs right-to-left-reversed, speeds with scroll */
