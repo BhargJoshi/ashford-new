@@ -101,7 +101,7 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
 </head>
 <body class="page-intelligence">
 <a class="skip" href="#main">Skip to content</a><div id="bar"></div>
-<div class="top u"><span>A market decision institution</span><span id="clk">--:--:--</span></div>
+<div class="top u"><span>A market decision institution</span></div>
 <nav id="nav" aria-label="Primary">
   <a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a>
   <button class="menu" id="mb" type="button" aria-expanded="false" aria-controls="lk">Menu</button>
@@ -209,7 +209,6 @@ $$("#ch button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$("#ch button").forE
 $$(".lb").forEach(b=>b.onclick=()=>{const li=b.closest(".it"),o=li.classList.toggle("open");b.setAttribute("aria-expanded",o);rf()});
 filt();
 /* chrome */
-const tick=()=>{$("#clk").textContent=new Date().toLocaleTimeString("en-GB")};tick();setInterval(tick,1000);
 $("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));$("#lk").classList.remove("open");if(t&&window.lenis){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));
 if(!G){}else{

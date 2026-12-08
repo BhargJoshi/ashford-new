@@ -40,7 +40,8 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .hero{position:relative;height:100svh;min-height:560px;background:var(--x);color:var(--c);display:grid;grid-template-rows:1fr auto;padding:96px var(--pad) var(--pad);overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .hero:before{content:"";position:absolute;inset:0;background:var(--m);opacity:.55;mix-blend-mode:multiply;z-index:1}
-#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#logo3d{position:absolute;z-index:2;right:0;top:84px;height:calc(100% - 190px);width:min(60vw,860px);border:0;background:transparent;color-scheme:normal}
+@media(max-width:900px){#logo3d{left:0;right:0;width:100%;top:72px;bottom:auto;height:46svh}header.hero h1{align-self:end;padding-bottom:clamp(14px,3svh,32px)}}
 .hero h1{position:relative;z-index:3;align-self:center;font-size:var(--hero-title);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin-left:-.03em}
 .hero .row{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:18px;border-top:1px solid rgba(239,234,227,.4)}
 .hero p{font-weight:300;font-size:var(--hero-tag);max-width:20ch;line-height:1.2}.hero p b{font-weight:600}
@@ -90,6 +91,7 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .pfn{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-weight:400}
 /* social */
 .so a{display:grid;grid-template-columns:1fr 1fr 50px;gap:20px;align-items:center;padding:clamp(24px,3vw,42px) 0;border-top:1px solid var(--gd);transition:padding .45s,background .45s,color .45s}.so li:last-child a{border-bottom:1px solid var(--gd)}
+.so h3{display:flex;align-items:center;gap:.38em}.so .lg{width:.8em;height:.8em;flex:0 0 auto;border-radius:22%;transition:transform .5s cubic-bezier(.7,0,.2,1)}.so a:hover .lg{transform:rotate(-8deg) scale(1.12)}
 .so a:hover{padding-left:24px;padding-right:24px;background:var(--x);color:var(--c)}.so h3{font-size:clamp(25px,3.5vw,50px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.so span{font-weight:400;opacity:.8}.so i{font-style:normal;font-size:28px;transition:transform .4s}.so a:hover i{transform:rotate(-45deg)}
 #pv{position:fixed;left:0;top:0;width:min(340px,30vw);border-radius:8px;overflow:hidden;z-index:80;pointer-events:none;opacity:0;background:var(--m);aspect-ratio:2/1}
 #pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}#pv img.on{opacity:1}
@@ -119,7 +121,7 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><div id="bar"></div>
-<div class="top u"><span>A market decision institution</span><span id="clk">--:--:--</span></div>
+<div class="top u"><span>A market decision institution</span></div>
 <nav id="nav">
   <a class="logo" href="index.html"><img src="assets/img/ashford-logo.png" alt="" onerror="this.remove()">Ashford Capital</a>
   <button class="menu" id="mb" aria-expanded="false">Menu</button>
@@ -128,7 +130,7 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
 <main id="main">
 <header class="hero" id="top">
   <video src="assets/video/ashford-1.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
-  <canvas id="gl" aria-hidden="true"></canvas>
+  <iframe id="logo3d" src="ashford-logo-3d-transparent.html?ui=0" title="Ashford logo, interactive 3D" loading="eager" allowtransparency="true" tabindex="-1"></iframe>
   <h1 aria-label="Ashford Capital"><span class="m"><span>Ashford</span></span><span class="m"><span>Capital</span></span></h1>
   <div class="row"><p class="rv">We turn what traders <b>know</b> into what they <b>do.</b></p><div class="sd u rv"><i></i>Scroll down</div></div>
 </header>
@@ -197,7 +199,6 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=(a,f)=>a.map(f).join("");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -210,12 +211,14 @@ const PW=[["01","Market Readers","See","Build the ability to interpret.",["Organ
 $("#tr").innerHTML=H(PW,p=>`<article class="card"><div><span class="u">${p[0]} · ${p[2]}</span><h3>${p[1]}</h3>${p[6]?`<span class="tg">${p[6]}</span>`:""}<p class="sub" style="margin-top:16px">${p[3]}</p><ul>${H(p[4],x=>`<li>${x}</li>`)}</ul></div><a class="go" href="pathways.html#${p[5]}">In full <span>→</span></a></article>`);
 $("#ch").innerHTML=H(["Reading the market","Acting on decisions","Protecting capital"],(t,i)=>`<button data-i="${i}">${t}</button>`);
 $("#stack").innerHTML=H(["A genuine line from a client goes here, in their own words.","Shared with permission, never polished for effect.","Their experience, written the way they would say it.","One honest sentence about what changed for them."],(t,i)=>`<figure class="q" style="--i:${i}"><span class="u">Sample</span><img src="assets/img/voices/voice-${i+1}.svg" alt="Placeholder portrait of a client"><div><blockquote>“${t}”</blockquote><cite><b>Client name</b>Pathway, year</cite></div></figure>`);
+const LG=[
+'<svg class="lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".62" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32.2" cy="15.8" r="1.9" fill="#fff"/></svg>',
+'<svg class="lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#FF6719"/><path d="M12 12h24v4H12zM12 19h24v4H12zM12 26h24v11l-12-6.8L12 37z" fill="#fff"/></svg>',
+'<svg class="lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#0A66C2"/><rect x="11" y="19" width="5.6" height="18" fill="#fff"/><circle cx="13.8" cy="13.6" r="3.3" fill="#fff"/><path d="M21 19h5.4v2.5c1-1.8 3-3 5.6-3 4.8 0 5.9 3.100 5.9 7.200V37h-5.600v-9.500c0-2.200-.4-3.700-2.600-3.700-2.400 0-3.100 1.600-3.100 3.900V37H21z" fill="#fff"/></svg>'];
 const SO=[["Instagram","@ashfordcapital_","https://www.instagram.com/ashfordcapital_/","assets/img/social-instagram.jpg"],["Substack","@ashfordcapital","https://substack.com/@ashfordcapital","assets/img/social-substack.png"],["LinkedIn","Ashford Capital","https://www.linkedin.com/search/results/companies/?keywords=Ashford%20Capital","assets/img/social-linkedin.png"]];
-$("#so").innerHTML=H(SO,(s,i)=>`<li><a href="${s[2]}" target="_blank" rel="noopener" data-i="${i}"><h3>${s[0]}</h3><span>${s[1]}</span><img class="th" src="${s[3]}" alt="" loading="lazy"><i aria-hidden="true">→</i></a></li>`);
+$("#so").innerHTML=H(SO,(s,i)=>`<li><a href="${s[2]}" target="_blank" rel="noopener" data-i="${i}"><h3>${LG[i]}${s[0]}</h3><span>${s[1]}</span><img class="th" src="${s[3]}" alt="" loading="lazy"><i aria-hidden="true">→</i></a></li>`);
 $("#pv").innerHTML=H(SO,s=>`<img src="${s[3]}" alt="">`);
 const sm=$("#stm");sm.innerHTML=sm.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
-/* clock */
-const tick=()=>{$("#clk").textContent=new Date().toLocaleTimeString("en-GB")};tick();setInterval(tick,1000);
 $("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));if(t&&window.lenis){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));
 
@@ -229,20 +232,6 @@ let pi=0;const tr=$("#tr"),cards=$$(".card");
 const go=i=>{pi=(i+cards.length)%cards.length;const x=cards[pi].offsetLeft-cards[0].offsetLeft;gsap.to(tr,{x:-Math.min(x,Math.max(0,tr.scrollWidth-tr.parentElement.clientWidth)),duration:RM?0:1,ease:"power4.out"});$("#ct").textContent=`0${pi+1} / 0${cards.length}`;$$("#ch button").forEach((b,k)=>b.classList.toggle("on",k===pi&&b.dataset.on==="1"))};
 $("#pp").onclick=()=>{$$("#ch button").forEach(b=>b.dataset.on="");go(pi-1)};$("#pn").onclick=()=>{$$("#ch button").forEach(b=>b.dataset.on="");go(pi+1)};
 $$("#ch button").forEach(b=>b.onclick=()=>{$$("#ch button").forEach(x=>x.dataset.on="");b.dataset.on="1";go(+b.dataset.i)});
-
-/* 3D: a ring of points, the "loop", reacting to the pointer */
-const cv=$("#gl"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=8;
-const N=2600,pa=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,r=2.4+(Math.random()-.5)*.9,z=(Math.random()-.5)*.9;pa[i*3]=Math.cos(a)*r;pa[i*3+1]=Math.sin(a)*r;pa[i*3+2]=z}
-const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pa,3));
-const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xefeae3,size:.028,transparent:true,opacity:.85}));
-const nd=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),new THREE.MeshBasicMaterial({color:0xefeae3}));
-const grp=new THREE.Group();grp.add(pts,nd);const tilt=new THREE.Group();tilt.add(grp);tilt.rotation.x=.9;sc.add(tilt);
-let on=true,mx=0,my=0;
-const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=innerWidth>900;tilt.position.set(d?w/h*1.5:0,d?.2:2.4,0);tilt.scale.setScalar(d?1:.6)};fit();addEventListener("resize",fit);
-addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-ScrollTrigger.create({trigger:"#top",start:"top top",end:"bottom top",onToggle:s=>on=s.isActive});
-gsap.ticker.add(t=>{if(!on)return;grp.rotation.z=t*.12;tilt.rotation.x+=((.9+my*.5)-tilt.rotation.x)*.05;tilt.rotation.y+=((mx*.7)-tilt.rotation.y)*.05;nd.position.set(Math.cos(-t*.7)*2.4,Math.sin(-t*.7)*2.4,0);R.render(sc,cam)});
 
 /* statement figure: the "knowing" figure sits at the end of the sentence, the path hops across, the "acting" figure arrives */
 const act=$("#act"),stw=$(".stw");
