@@ -28,7 +28,7 @@ h3{font-weight:600;font-size:clamp(22px,2.4vw,33px);line-height:1.1;letter-spaci
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gd);transform:scaleX(0);transform-origin:0 50%;z-index:95}
 /* top bar + nav */
 .top{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;padding:8px var(--pad);background:var(--m);color:var(--c)}.top span{opacity:.75}
-nav{position:fixed;top:32px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--c);transition:transform .5s,background .4s,color .4s}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--c);transition:transform .5s,background .4s,color .4s}
 nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{transform:translateY(-140%)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.015em}.logo img{height:28px;width:auto}
 .links{display:flex;gap:30px;align-items:center;font-weight:600;font-size:14px}
@@ -37,7 +37,7 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .menu{display:none;background:none;border:0;font:600 14px var(--f);color:inherit}
 /* hero */
 :root{--hero-title:clamp(44px,11vw,70px);--hero-tag:clamp(25px,3vw,30px)}
-.hero{position:relative;height:100svh;min-height:560px;background:var(--m);color:var(--c);display:grid;grid-template-rows:1fr auto;padding:96px var(--pad) var(--pad);overflow:hidden}
+.hero{position:relative;height:100svh;min-height:560px;background:var(--m);color:var(--c);display:grid;grid-template-rows:1fr auto;padding:72px var(--pad) var(--pad);overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.1),rgba(18,6,10,.55));z-index:1}
 #logo3d{position:absolute;z-index:2;right:0;top:84px;height:calc(100% - 190px);width:min(60vw,860px);border:0;background:transparent;color-scheme:normal}
@@ -148,13 +148,17 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* commit sheet band */
-.cs{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,80px);align-items:center}
-.cs .lead{max-width:34em;margin-top:18px}.cs .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.cs .sheet{position:relative;background:#fff;border:1px solid var(--m);border-radius:10px;padding:clamp(18px,2.4vw,30px);box-shadow:0 24px 60px rgba(104,12,32,.18);transform:rotate(1.2deg)}
-.cs .sheet h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}.cs .sheet h3 span{opacity:.6}
-.cs .sheet div{border-top:1px solid var(--g);padding:12px 0;display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:14px;line-height:1.35}.cs .sheet b{color:var(--m);font-weight:600}
-.cs .sheet small{display:block;margin-top:6px;font-size:11px;opacity:.6}
-@media(max-width:900px){.cs{grid-template-columns:1fr;gap:22px}.cs .sheet{transform:none}.cs .sheet div{grid-template-columns:78px 1fr;font-size:12.5px}}
+#commit{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+.cs{border:1px solid var(--m);border-radius:12px;background:#fff;overflow:hidden}
+.cs__h{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:clamp(18px,2.2vw,28px) clamp(18px,2.6vw,36px);background:var(--m);color:var(--c)}
+.cs__h .u{opacity:.75;margin-bottom:6px}.cs__h h2{font-size:clamp(22px,2.6vw,36px);line-height:1.1}.cs__h .btn{background:var(--c);color:var(--m);border-color:var(--c);height:42px;white-space:nowrap}.cs__h .btn:hover{background:var(--x);color:var(--c);border-color:var(--x)}
+.cs__g{display:grid;grid-template-columns:1fr 1fr}
+.cs__c{padding:clamp(18px,2.4vw,32px) clamp(18px,2.6vw,36px)}.cs__c+.cs__c{border-left:1px solid var(--g)}
+.cs__c h3{display:flex;align-items:center;gap:12px;font-size:clamp(18px,1.7vw,22px);margin-bottom:4px}.cs__c h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--m);color:var(--c);font-size:13px}
+.cs__c>p{font-size:14px;opacity:.75;margin-bottom:10px}
+.cs__c li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--g);font-size:14px;line-height:1.35}.cs__c li b{color:var(--m);font-weight:600}
+.cs__f{padding:12px clamp(18px,2.6vw,36px);background:var(--g);font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.cs__f a{text-decoration:underline}
+@media(max-width:900px){.cs__g{grid-template-columns:1fr}.cs__c+.cs__c{border-left:0;border-top:1px solid var(--g)}.cs__c li{grid-template-columns:92px 1fr;font-size:13px}}
 /* founder */
 .fd{display:grid;grid-template-columns:clamp(96px,14vw,170px) 1fr;gap:clamp(18px,3vw,44px);align-items:center;margin-top:clamp(10px,2vw,28px);padding-top:clamp(22px,3vw,40px);border-top:1px solid rgba(242,235,222,.35)}
 .fd img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--m);border:2px solid var(--c)}
@@ -167,7 +171,6 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><div id="bar"></div>
-<div class="top u"><span>A market decision firm</span></div>
 <nav id="nav">
   <a class="logo" href="index.html"><img src="assets/img/ashford-logo.png" alt="" onerror="this.remove()">Ashford Capital</a>
   <button class="menu" id="mb" aria-expanded="false">Menu</button>
@@ -210,11 +213,15 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
   <p class="note">Not sure? <a href="begin.html">Take the assessment.</a> &nbsp; <a href="pathways.html">All pathways</a></p>
 </section>
 
-<section class="sec" id="commit" aria-label="The Commit Sheet">
-  <div class="cs"><div><p class="u" style="margin-bottom:14px">Our signature practice</p><h2><span class="m"><span>Decide first.</span></span><span class="m"><span><em>Review honestly.</em></span></span></h2>
-  <p class="lead">Before every decision, a Commit Sheet fixes your thesis, your trigger and your invalidation. Afterwards, a Decision Review grades the process, not the outcome, so you learn to tell skill from luck.</p>
-  <div class="row"><a class="btn" href="assets/docs/ashford-commit-sheet-sample.pdf" download>Download the sample sheet</a><a class="btn o" href="method.html">See the method</a></div></div>
-  <div class="sheet" aria-label="Example Commit Sheet"><h3>Commit Sheet<span>Sample</span></h3><div><b>Thesis</b><span>Why you expect the market to move, in one sentence.</span></div><div><b>Trigger</b><span>The exact condition that makes you act.</span></div><div><b>Invalidation</b><span>The exact condition that proves you wrong, and the risk you accept.</span></div><small>Written before the order. Never edited afterwards.</small></div></div>
+<section class="sec" id="commit" aria-label="The Commit Sheet and Decision Review">
+  <div class="cs">
+    <div class="cs__h"><div><p class="u">Our signature practice</p><h2>Decide first. Review honestly.</h2></div><a class="btn" href="assets/docs/ashford-commit-sheet-sample.pdf" download>Download the sample sheet</a></div>
+    <div class="cs__g">
+      <div class="cs__c"><h3><i>1</i>Commit Sheet</h3><p>Written before you act.</p><ul><li><b>Thesis</b><span>Why you expect the move.</span></li><li><b>Trigger</b><span>The condition that makes you act.</span></li><li><b>Invalidation</b><span>What proves you wrong, and the risk you accept.</span></li></ul></div>
+      <div class="cs__c"><h3><i>2</i>Decision Review</h3><p>Run afterwards, Cold Case style.</p><ul><li><b>Process</b><span>Did you follow your own sheet?</span></li><li><b>Luck</b><span>What the thesis could not have known.</span></li><li><b>One change</b><span>The single fix for next time.</span></li></ul></div>
+    </div>
+    <div class="cs__f"><span>Graded on process, never on outcome.</span><a href="method.html">See the method</a></div>
+  </div>
 </section>
 
 <section class="sec xx pf" id="proof">
