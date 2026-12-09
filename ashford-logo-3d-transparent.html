@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ashford 3D Logo (transparent)</title>
+<title>Ashford 3D Logo (ceramic, transparent)</title>
 <style>
   html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
   body{background:transparent}
@@ -26,9 +26,9 @@ let mode = 'none';
 let auto = Q.get('auto') !== '0' && !reduce;
 // URL options:  gap, round (geometry) | opacity (glass body, default .88) | gloss (edge shine, default 1) | glow, shadow, sweep (0 = off) | auto=0
 const num=(k,d,lo,hi)=>{ const v=parseFloat(Q.get(k)); return isNaN(v)?d:Math.min(hi,Math.max(lo,v)); };
-const GAP=num('gap',0.008,0,0.03), ROUND=num('round',0.016,0.004,0.025);
+const GAP=num('gap',0.008,0,0.03), ROUND=num('round',0.05,0.008,0.1);
 const BR=num('bright',1,0.6,1.3), METAL=num('metal',1,0.4,1.4);
-const GLOW=num('glow',1,0,2), SHADOW=num('shadow',1,0,2), SWEEP=reduce?0:num('sweep',1,0,2);
+const GLOW=num('glow',0,0,2), SHADOW=num('shadow',1,0,2), SWEEP=reduce?0:num('sweep',1,0,2);
 
 const CX = 541, CY = 491, S = 100, MX = 1082;
 // Exact outlines extracted from the original logo PNG (1080x1080 source pixels)
@@ -55,23 +55,19 @@ const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
 // ---- Studio environment: neutral-cool soft boxes (platinum reflections)
 (function(){
   const env = new THREE.Scene();
-  env.add(new THREE.Mesh(new THREE.BoxGeometry(40,40,40), new THREE.MeshBasicMaterial({color:0x4b4e53, side:THREE.BackSide})));
+  env.add(new THREE.Mesh(new THREE.BoxGeometry(40,40,40), new THREE.MeshBasicMaterial({color:0x65635f, side:THREE.BackSide})));
   const box=(w,h,x,y,z,c,i)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i), side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); };
-  box(24,8,0,13,7,0xf7f9ff,7);
-  box(5,22,-14,2,5,0xffffff,4.4);
-  box(4,18,14,0,2,0xe4ecff,3.6);
-  box(20,3,0,-12,6,0xffffff,1.2);
+  box(30,12,0,13,7,0xfffaf2,3.2);
+  box(9,26,-14,2,5,0xffffff,2.4);
+  box(8,22,14,0,2,0xf1f4ff,1.9);
+  box(26,5,0,-12,6,0xffffff,1.3);
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(env, 0.035).texture;
 })();
 
 // ---- Platinum finish: fine brushed grain, satin metal, soft clearcoat. Face colour stays #f1ede5
-const tint = new THREE.Color('#f1ede5').convertSRGBToLinear();
-const OPA = num('opacity',0.88,0.3,1), GLOSS = num('gloss',1,0,2.5);
-const bodyMat=(c,o)=>new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, side:THREE.FrontSide, depthWrite:false, vertexColors:true});
-const glossMat=(k=1)=>new THREE.MeshPhysicalMaterial({color:0x000000, roughness:0.04, metalness:0, clearcoat:1, clearcoatRoughness:0.03, envMapIntensity:0.3*k*GLOSS, transparent:true, blending:THREE.CustomBlending, blendSrc:THREE.OneFactor, blendDst:THREE.OneFactor, blendSrcAlpha:THREE.ZeroFactor, blendDstAlpha:THREE.OneFactor, depthWrite:false});
-const bodyMats=[bodyMat(tint,OPA), bodyMat(new THREE.Color('#cfc8ba').convertSRGBToLinear(), Math.min(1,OPA+0.1))];
-const glossMats=[glossMat(),glossMat(0.4)];
+const SOFT = num('soft',1,0.5,1.5), SHINE = num('shine',1,0,1.6);
+const clay = new THREE.MeshPhysicalMaterial({color:new THREE.Color('#f1ede5').convertSRGBToLinear().multiplyScalar(0.93), roughness:0.34, metalness:0, clearcoat:0.55*SHINE, clearcoatRoughness:0.2, envMapIntensity:0.3, vertexColors:true});
 const group = new THREE.Group(); scene.add(group);
 
 function creased(g, deg){
@@ -104,20 +100,65 @@ function inset(P, d){
     const t=((B.x-A.x)*B.dy-(B.y-A.y)*B.dx)/c; return [A.x+t*A.dx, A.y+t*A.dy]; });
 }
 const YMIN=257, YMAX=727;
-function addShape(sd){
-  const mp=p=>new THREE.Vector2((p[0]-CX)/S, -(p[1]-CY)/S);
-  const sh=new THREE.Shape(sd.p.map(mp));
-  sd.h.forEach(h=>sh.holes.push(new THREE.Path(h.map(mp))));
-  let cx=0; sd.p.forEach(p=>cx+=p[0]); cx/=sd.p.length;
-  const depth = 0.28 - 0.17*Math.min(1, Math.abs(cx-CX)/260);   // stepped depth: centre forward, outside recessed
-  const g=new THREE.ExtrudeGeometry(sh,{depth, bevelEnabled:true, bevelThickness:ROUND*1.5, bevelSize:ROUND, bevelOffset:-ROUND, bevelSegments:7, curveSegments:1});
-  g.translate(0,0,-depth/2); creased(g,38); g.computeBoundingBox();
-  const pos=g.attributes.position, col=new Float32Array(pos.count*3);   // soft top-to-bottom tonal gradient in the glass
-  for(let i=0;i<pos.count;i++){ const t=Math.min(1,Math.max(0,((CY-S*pos.getY(i))-YMIN)/(YMAX-YMIN))); const k=1-0.13*t; col[i*3]=col[i*3+1]=col[i*3+2]=k; }
-  g.setAttribute('color', new THREE.BufferAttribute(col,3));
-  const mb=new THREE.Mesh(g, bodyMats); mb.renderOrder=1; const mg=new THREE.Mesh(g, glossMats); mg.renderOrder=2; group.add(mb); group.add(mg);
+// Each piece is a soft-edged slab. The surface is a height-field over a fine grid; its edge profile comes from the distance
+// to the true outline, so the rounding shrinks by itself wherever a piece tapers. The exact silhouette is cut in the shader.
+function patchCut(sh){
+  sh.vertexShader = sh.vertexShader.replace('#include <common>','#include <common>\nattribute float sd;\nvarying float vSD;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSD = sd;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vSD;').replace('void main() {','void main() {\n  if (vSD < 0.0) discard;');
 }
-SHAPES.forEach(addShape);
+clay.onBeforeCompile = patchCut;
+const depthMat = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}); depthMat.onBeforeCompile = patchCut;
+function pillow(sd){
+  const mp=p=>[(p[0]-CX)/S, -(p[1]-CY)/S], poly=sd.p.map(mp), n=poly.length;
+  let cx=0; sd.p.forEach(p=>cx+=p[0]); cx/=n;
+  const depth=0.30-0.16*Math.min(1,Math.abs(cx-CX)/260), T=depth/2, r=Math.min(ROUND,T*0.85), W=T-r, GH=0.012;
+  let ar=0; for(let i=0;i<n;i++){ const a=poly[i], b=poly[(i+1)%n]; ar+=a[0]*b[1]-b[0]*a[1]; }
+  const sg=ar>0?1:-1;
+  const info=(x,y)=>{ let best=1e9,bx=0,by=0;
+    for(let i=0;i<n;i++){ const a=poly[i], b=poly[(i+1)%n], dx=b[0]-a[0], dy=b[1]-a[1];
+      let t=((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy); t=t<0?0:t>1?1:t;
+      const qx=a[0]+t*dx, qy=a[1]+t*dy, d2=(x-qx)*(x-qx)+(y-qy)*(y-qy); if(d2<best){best=d2;bx=qx;by=qy;} }
+    const d=Math.sqrt(best); return d>1e-9 ? [d,(x-bx)/d,(y-by)/d] : [0,0,0]; };
+  const inside=(x,y)=>{ let c=false; for(let i=0,j=n-1;i<n;j=i++){ const a=poly[i], b=poly[j];
+    if(((a[1]>y)!==(b[1]>y)) && (x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])) c=!c; } return c; };
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9; poly.forEach(p=>{minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);});
+  const x0=minX-2*GH, y0=minY-2*GH, nx=Math.ceil((maxX-x0)/GH)+3, ny=Math.ceil((maxY-y0)/GH)+3;
+  const SD=new Float32Array(nx*ny), GX=new Float32Array(nx*ny), GY=new Float32Array(nx*ny);
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const x=x0+i*GH, y=y0+j*GH, f=info(x,y), ins=inside(x,y), k=j*nx+i;
+    SD[k]=ins?f[0]:-f[0]; GX[k]=ins?f[1]:-f[1]; GY[k]=ins?f[2]:-f[2]; }
+  const H=d=>d>=r?T:W+Math.sqrt(Math.max(0,r*r-(r-d)*(r-d)));
+  const DH=d=>d>=r?0:(r-d)/Math.max(1e-3,Math.sqrt(Math.max(0,r*r-(r-d)*(r-d))));
+  const P=[],N=[],C=[],SDA=[];
+  const out=(x,y,z,nx_,ny_,nz_,s)=>{ const k=1-0.10*Math.min(1,Math.max(0,((CY-S*y)-YMIN)/(YMAX-YMIN))); P.push(x,y,z); N.push(nx_,ny_,nz_); C.push(k,k,k); SDA.push(s); return P.length/3-1; };
+  const top=new Int32Array(nx*ny).fill(-1), bot=new Int32Array(nx*ny).fill(-1), idx=[];
+  const node=(i,j)=>{ const k=j*nx+i; if(top[k]>=0) return k;
+    const d=Math.max(0,SD[k]), z=H(d), s2=DH(d); let X=-s2*GX[k], Y=-s2*GY[k], Z=1; const l=Math.hypot(X,Y,Z); X/=l; Y/=l; Z/=l;
+    const x=x0+i*GH, y=y0+j*GH; top[k]=out(x,y,z,X,Y,Z,SD[k]); bot[k]=out(x,y,-z,X,Y,-Z,SD[k]); return k; };
+  for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){
+    const k00=j*nx+i, k10=k00+1, k01=k00+nx, k11=k01+1;
+    if(Math.max(SD[k00],SD[k10],SD[k01],SD[k11])<=0) continue;
+    node(i,j); node(i+1,j); node(i,j+1); node(i+1,j+1);
+    idx.push(top[k00],top[k10],top[k11],  top[k00],top[k11],top[k01]);
+    idx.push(bot[k00],bot[k11],bot[k10],  bot[k00],bot[k01],bot[k11]);
+  }
+  if (W>0.002){   // straight side wall between the two rounded faces
+    const bp=[]; for(let i=0;i<n;i++){ const a=poly[i], b=poly[(i+1)%n], m=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/0.02));
+      for(let k=0;k<m;k++) bp.push([a[0]+(b[0]-a[0])*k/m, a[1]+(b[1]-a[1])*k/m]); }
+    const nb=bp.length, sn=i=>{ const a=bp[i], b=bp[(i+1)%nb], dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy)||1; return [sg*dy/l,-sg*dx/l]; };
+    const wt=[], wb=[]; for(let i=0;i<nb;i++){ const a=sn((i-1+nb)%nb), b=sn(i); let X=a[0]+b[0], Y=a[1]+b[1]; const l=Math.hypot(X,Y)||1; X/=l; Y/=l;
+      wt.push(out(bp[i][0],bp[i][1],W,X,Y,0,1)); wb.push(out(bp[i][0],bp[i][1],-W,X,Y,0,1)); }
+    for(let i=0;i<nb;i++){ const j=(i+1)%nb;
+      const q=[[wt[i],wb[i],wb[j]],[wt[i],wb[j],wt[j]]];
+      q.forEach(([a,b,c])=>{ const ax=P[a*3],ay=P[a*3+1],az=P[a*3+2], ux=P[b*3]-ax,uy=P[b*3+1]-ay,uz=P[b*3+2]-az, vx=P[c*3]-ax,vy=P[c*3+1]-ay,vz=P[c*3+2]-az;
+        const fx=uy*vz-uz*vy, fy=uz*vx-ux*vz; const dd=fx*N[a*3]+fy*N[a*3+1]; if(dd>=0) idx.push(a,b,c); else idx.push(a,c,b); }); }
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); g.setAttribute('sd',new THREE.Float32BufferAttribute(SDA,1));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(idx),1)); g.computeBoundingBox();
+  const mb=new THREE.Mesh(g, clay); mb.customDepthMaterial=depthMat; mb.castShadow=mb.receiveShadow=true; group.add(mb);
+}
+const T_BUILD=performance.now(); SHAPES.forEach(pillow); if(Q.get('debug')) console.log('mesh build ms', Math.round(performance.now()-T_BUILD), 'tris', group.children.reduce((a,m)=>a+m.geometry.index.count/3,0));
 
 const BOX = new THREE.Box3().setFromObject(group);
 const CEN = BOX.getCenter(new THREE.Vector3()), SIZE = BOX.getSize(new THREE.Vector3());
@@ -140,13 +181,13 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(SIZE.x*0.85,0.34), new THRE
 floor.position.set(0,floorY,-0.4); floor.renderOrder=-1; floor.visible=SHADOW>0; scene.add(floor);
 
 // ---- Lights
-scene.add(new THREE.AmbientLight(0xfff8f0, 0.28));
-const key = new THREE.DirectionalLight(0xfff8f0, 0.95); key.position.set(-3.5,5.5,8); key.castShadow = false;
+scene.add(new THREE.AmbientLight(0xfff8f0, 0.15));
+const key = new THREE.DirectionalLight(0xfff8f0, 0.56); key.position.set(-3.5,5.5,8); key.castShadow = true;
 key.shadow.mapSize.set(2048,2048); key.shadow.radius = 5; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
 Object.assign(key.shadow.camera, {left:-4,right:4,top:4,bottom:-4,near:1,far:30});
 scene.add(key);
-const rim = new THREE.DirectionalLight(0xd8e4ff, 0.75); rim.position.set(6,2,-4); scene.add(rim);
-const fill = new THREE.DirectionalLight(0xffffff, 0.16); fill.position.set(5,-3,5); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xe6edff, 0.22); rim.position.set(6,2,-4); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffffff, 0.08); fill.position.set(5,-3,5); scene.add(fill);
 const sweep = new THREE.PointLight(0xffffff, 0, 10, 2); sweep.position.set(-5,0.5,2.6); scene.add(sweep);
 
 function applyBg(){
@@ -200,7 +241,7 @@ function loop(t){
   group.rotation.set(rx, ry, 0);
   // light sweep: first one right after assembly, then every ~9s
   const ph = ((el-2300) % 9000)/1900;
-  if (SWEEP>0 && el>2300 && ph>=0 && ph<1){ const e2=ph*ph*(3-2*ph); sweep.position.x=-5+10*e2; sweep.intensity=SWEEP*5*Math.pow(Math.sin(Math.PI*ph),1.4); } else sweep.intensity=0;
+  if (SWEEP>0 && el>2300 && ph>=0 && ph<1){ const e2=ph*ph*(3-2*ph); sweep.position.x=-5+10*e2; sweep.intensity=SWEEP*2*Math.pow(Math.sin(Math.PI*ph),1.4); } else sweep.intensity=0;
   renderer.render(scene,camera);
 }
 
