@@ -147,18 +147,23 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 #pv{display:none}.fg{grid-template-columns:1.4fr 1fr 1fr;gap:16px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* commit sheet band */
-#commit{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
-.cs{border:1px solid var(--m);border-radius:12px;background:#fff;overflow:hidden}
-.cs__h{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:clamp(18px,2.2vw,28px) clamp(18px,2.6vw,36px);background:var(--m);color:var(--c)}
-.cs__h .u{opacity:.75;margin-bottom:6px}.cs__h h2{font-size:clamp(22px,2.6vw,36px);line-height:1.1}.cs__h .btn{background:var(--c);color:var(--m);border-color:var(--c);height:42px;white-space:nowrap}.cs__h .btn:hover{background:var(--x);color:var(--c);border-color:var(--x)}
-.cs__g{display:grid;grid-template-columns:1fr 1fr}
-.cs__c{padding:clamp(18px,2.4vw,32px) clamp(18px,2.6vw,36px)}.cs__c+.cs__c{border-left:1px solid var(--g)}
-.cs__c h3{display:flex;align-items:center;gap:12px;font-size:clamp(18px,1.7vw,22px);margin-bottom:4px}.cs__c h3 i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--m);color:var(--c);font-size:13px}
-.cs__c>p{font-size:14px;opacity:.75;margin-bottom:10px}
-.cs__c li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--g);font-size:14px;line-height:1.35}.cs__c li b{color:var(--m);font-weight:600}
-.cs__f{padding:12px clamp(18px,2.6vw,36px);background:var(--g);font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.cs__f a{text-decoration:underline}
-@media(max-width:900px){.cs__g{grid-template-columns:1fr}.cs__c+.cs__c{border-left:0;border-top:1px solid var(--g)}.cs__c li{grid-template-columns:92px 1fr;font-size:13px}}
+/* teaching method flow */
+#commit{padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}
+.th{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,48px)}
+.th h2{font-size:var(--t-display);line-height:1.02}.th p.l{max-width:26em;font-size:clamp(16px,1.5vw,19px);opacity:.8}
+.ts{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,22px);position:relative;counter-reset:s}
+.ts:before{content:"";position:absolute;left:5%;right:5%;top:22px;height:2px;background:linear-gradient(90deg,var(--g),var(--m))}
+.ts li{position:relative;display:flex;flex-direction:column;gap:8px}
+.ts .n{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--c);border:2px solid var(--m);color:var(--m);font-weight:600;font-size:17px}
+.ts li.me .n{background:var(--m);color:var(--c)}
+.ts h3{font-size:clamp(18px,1.7vw,24px);margin-top:6px}.ts p{font-size:14px;line-height:1.4;opacity:.8;max-width:19em}
+.sg{display:flex;gap:4px;margin-top:6px}.sg i{flex:1;height:10px;border-radius:3px;background:var(--m)}.sg i.o{background:transparent;border:2px solid var(--m)}.sg i.d{background:var(--g)}.sg i.p{background:transparent;border:2px solid var(--m);animation:sgp 1.6s ease-in-out infinite}
+@keyframes sgp{50%{background:var(--m)}}
+.tk{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:clamp(24px,3vw,40px);padding-top:18px;border-top:1px solid var(--g);font-size:14px}
+.tk .lg2{display:flex;gap:18px;align-items:center;font-weight:600}.tk .lg2 span{display:flex;gap:8px;align-items:center}.tk .lg2 i{width:22px;height:10px;border-radius:3px;background:var(--m)}.tk .lg2 i.o{background:transparent;border:2px solid var(--m)}
+.tk .row{display:flex;gap:12px;flex-wrap:wrap}.tk .btn{height:42px}
+@media(max-width:900px){.ts{grid-template-columns:1fr;gap:0}.ts:before{left:22px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,var(--g),var(--m))}
+ .ts li{display:grid;grid-template-columns:46px 1fr 74px;gap:2px 14px;align-items:center;padding:12px 0}.ts .n{grid-row:1/3}.ts h3{margin:0}.ts p{grid-column:2;max-width:none;font-size:13px}.ts .sg{grid-column:3;grid-row:1/3;margin:0}}
 /* founder */
 .fd{display:grid;grid-template-columns:clamp(96px,14vw,170px) 1fr;gap:clamp(18px,3vw,44px);align-items:center;margin-top:clamp(10px,2vw,28px);padding-top:clamp(22px,3vw,40px);border-top:1px solid rgba(242,235,222,.35)}
 .fd img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--m);border:2px solid var(--c)}
@@ -213,15 +218,16 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
   <p class="note">Not sure? <a href="begin.html">Take the assessment.</a> &nbsp; <a href="pathways.html">All pathways</a></p>
 </section>
 
-<section class="sec" id="commit" aria-label="The Commit Sheet and Decision Review">
-  <div class="cs">
-    <div class="cs__h"><div><p class="u">Our signature practice</p><h2>Decide first. Review honestly.</h2></div><a class="btn" href="assets/docs/ashford-commit-sheet-sample.pdf" download>Download the sample sheet</a></div>
-    <div class="cs__g">
-      <div class="cs__c"><h3><i>1</i>Commit Sheet</h3><p>Written before you act.</p><ul><li><b>Thesis</b><span>Why you expect the move.</span></li><li><b>Trigger</b><span>The condition that makes you act.</span></li><li><b>Invalidation</b><span>What proves you wrong, and the risk you accept.</span></li></ul></div>
-      <div class="cs__c"><h3><i>2</i>Decision Review</h3><p>Run afterwards, Cold Case style.</p><ul><li><b>Process</b><span>Did you follow your own sheet?</span></li><li><b>Luck</b><span>What the thesis could not have known.</span></li><li><b>One change</b><span>The single fix for next time.</span></li></ul></div>
-    </div>
-    <div class="cs__f"><span>Graded on process, never on outcome.</span><a href="method.html">See the method</a></div>
-  </div>
+<section class="sec" id="commit" aria-label="How Ashford teaches">
+  <div class="th"><div><p class="u" style="margin-bottom:12px">How we teach</p><h2><span class="m"><span>From watching,</span></span><span class="m"><span><em>to doing.</em></span></span></h2></div><p class="l">Every pathway hands the work over to you, one case at a time.</p></div>
+  <ol class="ts" style="list-style:none;padding:0">
+    <li><span class="n">1</span><h3>Cold Case</h3><p>A real past decision is opened. Facts only.</p><span class="sg" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></span></li>
+    <li><span class="n">2</span><h3>Explanation</h3><p>We walk through why it was decided that way.</p><span class="sg" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+    <li><span class="n">3</span><h3>I solve one</h3><p>A new case, solved live, start to finish.</p><span class="sg" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+    <li><span class="n">4</span><h3>You guess the end</h3><p>I solve the next one. You call the final step.</p><span class="sg" aria-hidden="true"><i></i><i></i><i></i><i class="p"></i></span></li>
+    <li class="me"><span class="n">5</span><h3>You solve one</h3><p>A full case on your own Commit Sheet.</p><span class="sg" aria-hidden="true"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></span></li>
+  </ol>
+  <div class="tk"><div class="lg2"><span><i></i>Ashford solves</span><span><i class="o"></i>You solve</span></div><div class="row"><a class="btn" href="assets/docs/ashford-commit-sheet-sample.pdf" download>Download the sample sheet</a><a class="btn o" href="method.html">See the method</a></div></div>
 </section>
 
 <section class="sec xx pf" id="proof">
@@ -292,6 +298,8 @@ ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.clas
 
 /* clicking a pathway card opens the popup (the link stays as a fallback) */
 $$(".pc").forEach((c,i)=>c.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const a=c.querySelector(".go");if(window.Ashford&&Ashford.openPathway&&Ashford.openPathway(i,a))e.preventDefault()}));
+
+if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion:reduce)").matches){gsap.from(".ts li",{y:30,opacity:0,stagger:.14,duration:.8,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:{trigger:".ts",start:"top 82%",once:true}});gsap.from(".ts .sg i",{scaleX:0,transformOrigin:"left",stagger:.04,duration:.5,delay:.3,ease:"power2.out",clearProps:"transform",scrollTrigger:{trigger:".ts",start:"top 82%",once:true}})}
 /* pathways: all three stay on screen; chips light one, pointer glow follows, figures move */
 const cards=$$(".pc"),PA=[];
 const chs=$$("#ch button");
