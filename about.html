@@ -39,7 +39,7 @@ h3{font-weight:600;font-size:clamp(22px,2.4vw,33px);line-height:1.1;letter-spaci
 .vi-disc{display:inline-grid;place-items:center;width:58px;height:58px;padding:14px;border:1px solid currentColor;border-radius:50%;transition:background .4s,color .4s,transform .6s cubic-bezier(.7,0,.2,1)}
 /* top bar + nav */
 .top{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;padding:8px var(--pad);background:var(--m);color:var(--c)}.top span{opacity:.75}
-nav.nv{position:fixed;top:32px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--c);transition:transform .5s,background .4s,color .4s}
+nav.nv{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--c);transition:transform .5s,background .4s,color .4s}
 nav.nv.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.nv.h{transform:translateY(-140%)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.015em}.logo img{height:28px;width:auto}
 .links{display:flex;gap:30px;align-items:center;font-weight:600;font-size:14px}
@@ -47,7 +47,7 @@ nav.nv.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav
 .links .btn{height:38px;background:var(--c);color:var(--m);border-color:var(--c)}nav.nv.s .links .btn{background:var(--m);color:var(--c);border-color:var(--m)}
 .menu{display:none;background:none;border:0;font:600 14px var(--f);color:inherit;cursor:pointer}
 /* hero: crimson, arch window with a turning badge */
-.hero{position:relative;min-height:100svh;background:var(--m);color:var(--c);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,70px);align-items:end;padding:150px var(--pad) clamp(90px,9vw,130px);overflow:hidden}
+.hero{position:relative;min-height:100svh;background:var(--m);color:var(--c);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,70px);align-items:end;padding:126px var(--pad) clamp(90px,9vw,130px);overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(55% 80% at 82% 55%,rgba(18,6,10,.6),transparent 72%);z-index:0}
 .hero>*{position:relative;z-index:2}
 .hero h1{font-size:clamp(29px,5.2vw,80px);margin-left:-.03em}
@@ -165,7 +165,6 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 </head>
 <body class="page-about">
 <a class="skip" href="#main">Skip to content</a><div id="bar"></div>
-<div class="top u"><span>A market decision firm</span></div>
 <nav class="nv" id="nav" aria-label="Primary">
   <a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a>
   <button class="menu" id="mb" type="button" aria-expanded="false" aria-controls="lk">Menu</button>
