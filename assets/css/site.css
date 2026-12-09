@@ -40,7 +40,7 @@ h2{font-size:var(--t-display);line-height:1.08;letter-spacing:-.015em}
   .reel .vt,.reel .vt:nth-child(2){aspect-ratio:3/4}
   .reel .vt .u{left:6px;bottom:6px;padding:3px 6px;font-size:8px}
   .fx{grid-template-columns:repeat(3,1fr)!important}
-  .fx li{border-right:1px solid rgba(239,234,227,.2)!important;border-bottom:0!important;padding:16px 10px;gap:8px}
+  .fx li{border-right:1px solid rgba(242,235,222,.2)!important;border-bottom:0!important;padding:16px 10px;gap:8px}
   .fx li:last-child{border-right:0!important}
   .fx .vi-disc{width:34px;height:34px;padding:8px}
   .fx .t{font-size:13px}.fx li p:last-child{font-size:11px;line-height:1.35}
@@ -95,10 +95,40 @@ svg.hop{z-index:3;color:var(--x)}.dk svg.hop,.xx svg.hop{color:var(--c)}
   .pcard{--pad2:8px;--pt:32px;--cut:14px;--rd:34px;min-height:0!important;gap:6px}.pcard[data-i="0"]{--pt:46px}.pcard h3{font-size:13px;margin-top:2px}.pcard .tg{font-size:11px}.pcard .pl,.pcard .pn{display:none}
   .pcard .po{font-size:10px;gap:4px;padding-top:8px}.pcard .po i{width:22px;height:22px;font-size:11px}.pcard:hover,.pcard.on{transform:none!important}
   .cmp{display:table!important}.cmp thead{display:table-header-group!important}.cmp tbody{display:table-row-group!important}.cmp tr{display:table-row!important;padding:0!important}
-  .cmp th,.cmp td{display:table-cell!important;width:auto!important;padding:10px 6px!important;font-size:11px!important;border-bottom:1px solid rgba(38,4,11,.25)!important}
+  .cmp th,.cmp td{display:table-cell!important;width:auto!important;padding:10px 6px!important;font-size:11px!important;border-bottom:1px solid rgba(18,6,10,.25)!important}
   .cmp thead th{font-size:12px!important}.cmp td:before{display:none!important}
   .tl{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 }
 
 /* footer link groups are <nav> elements too: keep them out of the fixed top-bar rules */
 footer nav{position:static;top:auto;left:auto;right:auto;z-index:auto;display:block;padding:0;background:none;color:inherit;border:0;transform:none!important;transition:none;mix-blend-mode:normal}
+
+/* ── shared pathway popup (Home) + "Why Ashford, not a course" comparison ───────── */
+.pmx{margin:auto;border:0;padding:0;background:var(--c);color:var(--x);border-radius:10px;width:min(1080px,calc(100vw - 32px));max-width:none;max-height:none;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.pmx::backdrop{background:rgba(24,2,7,.78);backdrop-filter:blur(5px)}
+.pmx[open]{animation:pmxIn .55s cubic-bezier(.2,.8,.2,1)}@keyframes pmxIn{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+.pmx__in{display:grid;grid-template-columns:5fr 7fr;height:min(88svh,820px)}
+.pmx__vis{background:var(--m);color:var(--c);display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(24px,3vw,44px);min-height:0}
+.pmx__vis>svg{width:100%;flex:1;min-height:0;overflow:visible}
+.pmx__vis>svg .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.pmx__vis>svg .soft{opacity:.4}.pmx__vis>svg .dash{stroke-dasharray:4 7}.pmx__vis>svg .rg{fill:none;stroke:currentColor;stroke-width:2}.pmx__vis>svg .faint{opacity:.3}.pmx__vis>svg .dot{fill:currentColor}
+.pmx__vis .ins{font-size:clamp(18px,1.7vw,24px);line-height:1.15;font-weight:600}
+.pmx__body{overflow:auto;padding:clamp(26px,3.4vw,52px);display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);overscroll-behavior:contain}
+.pmx__k{opacity:.6}.pmx__body h2{font-size:clamp(28px,3.4vw,46px);line-height:1.05}.pmx__tg{font-size:clamp(18px,1.7vw,22px);line-height:1.25;margin-top:-6px}
+.pmx__who{font-size:15px;line-height:1.45}.pmx__who b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--m)}
+.pmx__body h3{font-size:clamp(17px,1.5vw,20px);margin-bottom:8px}
+.pmx__cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pmx__cols>div{padding:clamp(16px,1.8vw,22px);background:var(--g);border-radius:8px}.pmx__cols>.b{background:var(--m);color:var(--c)}
+.pmx__cols li{padding:6px 0 6px 20px;position:relative;font-size:14.5px;font-weight:500}.pmx__cols li:before{content:"";position:absolute;left:2px;top:12px;width:9px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.pmx__tags{display:flex;flex-wrap:wrap;gap:8px}.pmx__tags li{border:1px solid var(--x);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600}
+.pmx__cta,.pm__cta{display:flex;gap:10px;flex-wrap:wrap}
+.pmx__x{position:absolute;top:14px;right:14px;z-index:3;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--x);background:var(--c);color:var(--x);font:400 26px/1 var(--f);cursor:pointer;transition:background .3s,color .3s,transform .5s cubic-bezier(.7,0,.2,1)}
+.pmx__x:hover{background:var(--m);color:var(--c);border-color:var(--m);transform:rotate(90deg)}
+html.pm-open{overflow:hidden}
+.vsc{border:1px solid var(--m);border-radius:10px;overflow:hidden;background:#fff}
+.vsc h3{margin:0;padding:14px 18px;background:var(--m);color:var(--c);font-size:clamp(16px,1.5vw,19px)}
+.vsc__h{display:grid;grid-template-columns:.8fr 1fr 1fr;padding:8px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--g)}.vsc__h span:last-child{color:var(--m)}
+.vsc ul{margin:0;padding:0;list-style:none}.vsc li{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:14px;padding:12px 18px;border-bottom:1px solid var(--g);font-size:13.5px;line-height:1.35;align-items:start}.vsc li:last-child{border-bottom:0}
+.vsc li b{font-weight:600}.vsc li span{opacity:.7}.vsc li .a{opacity:1;font-weight:600;color:var(--m)}.vsc__l{display:none;font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+@media(max-width:900px){.pmx{width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0}.pmx__in{display:block;height:auto;max-height:92svh;overflow:auto;overscroll-behavior:contain}.pmx__vis{padding:22px 22px 18px;gap:12px}.pmx__vis>svg{flex:none;height:clamp(120px,34vw,170px)}.pmx__body{overflow:visible;padding:24px 22px 34px}.pmx__x{top:10px;right:10px}
+ .vsc__h{display:none}.vsc li{grid-template-columns:1fr 1fr;gap:6px 12px}.vsc li b{grid-column:1/-1}.vsc__l{display:block}}
+.pmx__body>*,.pm__body>*{flex:none}
+.pm{margin:auto}
