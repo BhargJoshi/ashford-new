@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 <style>
-:root{--c:#efeae3;--g:#d9d1c7;--gd:#b3a797;--m:#680C20;--x:#26040b;--f:'Montserrat','Helvetica Neue',Arial,sans-serif;--pad:clamp(18px,3.4vw,48px)}
+:root{--c:#F2EBDE;--g:#E3D8C4;--gd:#B8A98F;--m:#680C20;--x:#12060a;--f:'Montserrat','Helvetica Neue',Arial,sans-serif;--pad:clamp(18px,3.4vw,48px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 html{scroll-behavior:smooth}html.lenis{scroll-behavior:auto}
@@ -28,7 +28,7 @@ h1,h2{font-weight:600;line-height:1.1;letter-spacing:-.015em}
 h2{font-size:clamp(25px,3.7vw,55px)}h2 em,h1 em{font-weight:400}
 h3{font-weight:600;font-size:clamp(22px,2.4vw,33px);line-height:1.1;letter-spacing:-.015em}
 .u{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.sec{padding:clamp(80px,11vw,160px) var(--pad)}.dk{background:var(--m);color:var(--c)}.xx{background:var(--x);color:var(--c)}
+.sec{padding:clamp(80px,11vw,160px) var(--pad)}.dk{background:var(--m);color:var(--c)}.xx{background:var(--m);color:var(--c)}
 .lead{font-weight:400;font-size:19px;max-width:36ch;line-height:1.4}
 .btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:8px 22px;border-radius:4px;background:var(--x);color:var(--c);font-weight:600;font-size:14px;border:1px solid var(--x);transition:background .3s,color .3s,border-color .3s;cursor:pointer;font-family:var(--f)}
 .btn:hover{background:var(--m);border-color:var(--m)}.btn.o{background:transparent;color:inherit;border-color:currentColor}.btn.o:hover{background:var(--c);color:var(--m)}
@@ -37,7 +37,7 @@ h3{font-weight:600;font-size:clamp(22px,2.4vw,33px);line-height:1.1;letter-spaci
 .vi{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.vi .a{stroke:var(--gd)}
 .vi-disc{display:inline-grid;place-items:center;width:58px;height:58px;padding:14px;border:1px solid currentColor;border-radius:50%;flex:0 0 auto}
 /* top + nav */
-.top{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;padding:8px var(--pad);background:var(--x);color:var(--c)}.top span{opacity:.75}
+.top{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;padding:8px var(--pad);background:var(--m);color:var(--c)}.top span{opacity:.75}
 nav.nv{position:fixed;top:32px;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--c);transition:transform .5s,background .4s,color .4s}
 nav.nv.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.nv.h{transform:translateY(-140%)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.015em}.logo img{height:28px;width:auto}
@@ -46,7 +46,7 @@ nav.nv.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav
 .links .btn{height:38px;background:var(--c);color:var(--m);border-color:var(--c)}nav.nv.s .links .btn{background:var(--m);color:var(--c);border-color:var(--m)}
 .menu{display:none;background:none;border:0;font:600 14px var(--f);color:inherit;cursor:pointer}
 /* hero */
-.hero{position:relative;min-height:100svh;background:var(--x);color:var(--c);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(24px,4vw,50px);padding:150px var(--pad) var(--pad);overflow:hidden}
+.hero{position:relative;min-height:100svh;background:var(--m);color:var(--c);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(24px,4vw,50px);padding:150px var(--pad) var(--pad);overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 15% 20%,rgba(104,12,32,.85),transparent 70%)}
 .hd{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
 .hd h1{font-size:clamp(27px,4.0vw,62px);margin-left:-.03em}.hd .lead{max-width:28ch;font-size:clamp(17px,1.6vw,22px);line-height:1.25}
@@ -55,7 +55,7 @@ nav.nv.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav
 .trio:hover li,.trio:focus-within li{flex:.7}.trio li:hover,.trio li:focus-within{flex:1.7}
 .trio img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;filter:saturate(.5);transition:filter .6s}
 .trio li:hover img{filter:none}
-.trio li:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(38,4,11,.9),rgba(38,4,11,0) 60%);pointer-events:none}
+.trio li:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,6,10,.9),rgba(18,6,10,0) 60%);pointer-events:none}
 .trio .dev{position:absolute;left:14px;top:14px;z-index:2;background:var(--x);padding:5px 10px;border-radius:99px}
 .trio figcaption{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:grid;gap:2px}
 .trio .k{font-weight:600;font-size:clamp(22px,2.6vw,40px);letter-spacing:-.015em;line-height:1;white-space:nowrap}.trio .lk{font-weight:400;opacity:.85;font-size:15px}
@@ -91,9 +91,9 @@ nav.nv.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav
 .pv .arc{stroke:var(--m);stroke-width:5}.pcard:hover .arc,.pcard.on .arc,.pcard:focus-within .arc{stroke:var(--c)}
 .pcard h3{font-size:clamp(22px,1.8vw,24px);font-weight:600;letter-spacing:-.015em;line-height:1.1;margin-top:6px}
 .pcard .tg{font-weight:400;font-size:19px}
-.pl li{padding:9px 0 9px 24px;border-top:1px solid rgba(38,4,11,.22);position:relative;font-weight:600;font-size:15px;transition:border-color .5s}
+.pl li{padding:9px 0 9px 24px;border-top:1px solid rgba(18,6,10,.22);position:relative;font-weight:600;font-size:15px;transition:border-color .5s}
 .pl li:before{content:"";position:absolute;left:3px;top:15px;width:11px;height:6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
-.pcard:hover .pl li,.pcard.on .pl li,.pcard:focus-within .pl li{border-color:rgba(239,234,227,.35)}
+.pcard:hover .pl li,.pcard.on .pl li,.pcard:focus-within .pl li{border-color:rgba(242,235,222,.35)}
 .po{position:static;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:600 16px var(--f);padding:14px 0 0;border:0;border-top:1px solid currentColor;background:none;color:inherit;cursor:pointer;text-align:left}
 .po:after{content:"";position:absolute;inset:0;z-index:2}
 .po:focus-visible{outline:0}.po:focus-visible:after{outline:2px solid var(--m);outline-offset:-8px}.pcard:hover .po:focus-visible:after,.pcard.on .po:focus-visible:after,.pcard:focus-within .po:focus-visible:after{outline-color:var(--c)}
@@ -123,7 +123,7 @@ html.pm-open{overflow:hidden}
 .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:clamp(30px,4vw,60px)}
 .tab{display:flex;align-items:center;gap:14px;padding:18px 22px;border:1px solid var(--x);border-radius:8px;font-weight:600;font-size:clamp(20px,2.4vw,34px);letter-spacing:-.015em;transition:background .4s,color .4s,padding .5s cubic-bezier(.7,0,.2,1)}
 .tab .n{width:42px;height:42px;padding:9px;border:1px solid currentColor;border-radius:50%;flex:0 0 auto}
-.tab:hover{background:rgba(38,4,11,.08)}.tab[aria-selected=true]{background:var(--m);color:var(--c);border-color:var(--m);padding-left:32px}
+.tab:hover{background:rgba(18,6,10,.08)}.tab[aria-selected=true]{background:var(--m);color:var(--c);border-color:var(--m);padding-left:32px}
 .js .pathway[hidden]{display:none}
 .pathway{display:grid;gap:clamp(30px,4vw,60px)}
 .ph{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,60px);align-items:end}
@@ -135,7 +135,7 @@ html.pm-open{overflow:hidden}
 .col{background:var(--c);border-radius:8px;padding:clamp(20px,2.4vw,32px)}.col.b{background:var(--m);color:var(--c)}
 .col h3{display:flex;align-items:center;gap:12px;margin-bottom:14px}.col h3 .ic{width:34px;height:34px;padding:6px;border:1px solid currentColor;border-radius:50%}
 .ticks li{padding:10px 0 10px 28px;border-top:1px solid currentColor;position:relative;font-weight:600}.ticks li:before{content:"";position:absolute;left:4px;top:18px;width:12px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
-.col:not(.b) .ticks li{border-color:rgba(38,4,11,.25)}.col.b .ticks li{border-color:rgba(239,234,227,.35)}
+.col:not(.b) .ticks li{border-color:rgba(18,6,10,.25)}.col.b .ticks li{border-color:rgba(242,235,222,.35)}
 .pf{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-top:24px;border-top:2px solid var(--x)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}.tags li{font-weight:600;font-size:14px;padding:7px 15px;border:1px solid var(--x);border-radius:99px;transition:background .3s,color .3s}.tags li:hover{background:var(--x);color:var(--c)}
 .pf h3{display:flex;align-items:center;gap:12px;margin-bottom:12px}.pf h3 .ic{width:34px;height:34px;padding:6px;border:1px solid currentColor;border-radius:50%}
@@ -145,7 +145,7 @@ html.pm-open{overflow:hidden}
 .pcta{grid-column:1/-1}
 /* compare */
 .cmp{width:100%;border-collapse:collapse}
-.cmp th,.cmp td{text-align:left;padding:clamp(16px,2.2vw,30px) 14px;border-bottom:1px solid rgba(38,4,11,.25);vertical-align:top;transition:background .35s,color .35s}
+.cmp th,.cmp td{text-align:left;padding:clamp(16px,2.2vw,30px) 14px;border-bottom:1px solid rgba(18,6,10,.25);vertical-align:top;transition:background .35s,color .35s}
 .cmp thead th{font-weight:600;font-size:clamp(22px,1.7vw,24px);letter-spacing:-.015em;line-height:1;padding-top:0;border-bottom:2px solid var(--x)}
 .cmp tbody th{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;width:16%;opacity:.7}
 .cmp td{font-weight:600;font-size:clamp(18px,2vw,30px);letter-spacing:-.015em;line-height:1.15}
@@ -156,17 +156,17 @@ html.pm-open{overflow:hidden}
 .guard{padding:0 var(--pad) clamp(60px,8vw,110px)}
 .gd{background:var(--m);color:var(--c);border-radius:8px;padding:clamp(30px,5vw,80px);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,80px);align-items:end;transform-origin:50% 100%}
 .gd h2{font-size:clamp(24px,3.0vw,44px)}
-.gd li{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(239,234,227,.35);font-weight:600;font-size:19px}.gd li svg{width:30px;height:30px;flex:0 0 auto}
+.gd li{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(242,235,222,.35);font-weight:600;font-size:19px}.gd li svg{width:30px;height:30px;flex:0 0 auto}
 .gd .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
+footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h2{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
 .fb{display:flex;justify-content:space-between;align-items:center;margin:50px 0 0;padding-top:22px;border-top:1px solid rgba(179,167,151,.3);font-size:13px;flex-wrap:wrap;gap:10px}.fb a{font-weight:600}
 .fine{margin-top:20px;opacity:.55;font-size:13px}.fine a{text-decoration:underline}
 @media(max-width:900px){
-.menu{display:block}.links{position:fixed;inset:0;background:var(--x);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px}
+.menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px}
 .hd,.head{flex-direction:column;align-items:flex-start}.trio{flex-direction:column;height:auto}.trio li,.trio li:hover{flex:none;height:200px}.trio:hover li{flex:none}
 .tl{grid-template-columns:1fr}.ph,.pb,.cols,.gd{grid-template-columns:1fr}
-.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}.cmp tbody th{width:100%;padding-bottom:0;border:0}.cmp td{border:0;padding:6px 14px}.cmp td:before{content:attr(data-label)": ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;display:block}.cmp tr{border-bottom:1px solid rgba(38,4,11,.25);padding:14px 0}
+.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}.cmp tbody th{width:100%;padding-bottom:0;border:0}.cmp td{border:0;padding:6px 14px}.cmp td:before{content:attr(data-label)": ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;display:block}.cmp tr{border-bottom:1px solid rgba(18,6,10,.25);padding:14px 0}
 .fg{grid-template-columns:1fr}}
 @media(max-width:900px){.pm{width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0}.pm__in{display:block;height:auto;max-height:92svh;overflow:auto;overscroll-behavior:contain}.pm__vis{padding:22px 22px 18px;gap:12px}.pm__vis>svg{flex:none;height:clamp(120px,34vw,170px)}.pm__body{overflow:visible;padding:24px 22px 34px}.pm__body .cols{grid-template-columns:1fr}.pm__x{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -177,11 +177,11 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
 </head>
 <body class="page-pathways">
 <a class="skip" href="#main">Skip to content</a><div id="bar"></div>
-<div class="top u"><span>A market decision institution</span></div>
+<div class="top u"><span>A market decision firm</span></div>
 <nav class="nv" id="nav" aria-label="Primary">
   <a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a>
   <button class="menu" id="mb" type="button" aria-expanded="false" aria-controls="lk">Menu</button>
-  <div class="links" id="lk"><a href="index.html">Home</a><a href="about.html">About</a><a href="method.html">Method</a><a href="pathways.html" aria-current="page">Pathways</a><a href="intelligence.html">Intelligence</a><a class="btn" href="begin.html">Begin Your Journey</a></div>
+  <div class="links" id="lk"><a href="index.html">Home</a><a href="about.html">About</a><a href="method.html">Method</a><a href="pathways.html" aria-current="page">Pathways</a><a href="intelligence.html">Intelligence</a><a class="btn" href="begin.html">Take a Look Inside</a></div>
 </nav>
 
 <main id="main" tabindex="-1">
@@ -235,7 +235,7 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
       </div>
       <div class="pf"><div><h3><span class="ic"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 12c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V8c-7 0-13 1-17 4z"/><path d="M24 12v28"/></svg></span>Included</h3><ul class="tags"><li>Live learning</li><li>Guided practice</li><li>Concept material</li><li>Assessments</li><li>Feedback</li></ul></div>
         <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Independent reading, less reliance on outside opinions.</span></p></div>
-      <div class="pcta"><a class="btn" href="begin.html?pathway=readers#assessment">Apply or enquire →</a></div>
+      <div class="pcta"><a class="btn" href="begin.html?pathway=readers#assessment">Take a look inside →</a></div>
     </div>
   </div>
 
@@ -249,21 +249,21 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
       </div>
       <div class="pf"><div><h3><span class="ic"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 12c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V8c-7 0-13 1-17 4z"/><path d="M24 12v28"/></svg></span>Included</h3><ul class="tags"><li>Daily live execution</li><li>Real-time trading</li><li>Risk guidance</li><li>Performance review</li></ul></div>
         <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Process-driven behaviour, with risk set before entry.</span></p></div>
-      <div class="pcta"><a class="btn" href="begin.html?pathway=operators#assessment">Apply or enquire →</a></div>
+      <div class="pcta"><a class="btn" href="begin.html?pathway=operators#assessment">Take a look inside →</a></div>
     </div>
   </div>
 
   <div class="pathway" role="tabpanel" id="thinkers" aria-labelledby="pt-thinkers">
     <header class="ph"><div><h2>Capital Thinkers</h2><p class="tg">Build the ability to allocate and preserve capital.</p></div><figure class="pimg"><img src="assets/img/art/thinkers.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A trader with a tablet and a pair of dice, with no consistent system behind his results." onerror="this.remove()"></figure></header>
     <div class="pb">
-      <div class="who"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="15" r="7"/><g class="a"><path d="M9 41c0-9 6-14 15-14s15 5 15 14"/></g></svg></span><h3>Who it is for</h3><p>Experienced participants moving from trades to portfolio-level judgment. Elite pathway, confirmed by assessment and conversation.</p></div>
+      <div class="who"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="15" r="7"/><g class="a"><path d="M9 41c0-9 6-14 15-14s15 5 15 14"/></g></svg></span><h3>Who it is for</h3><p>Experienced participants moving from trades to portfolio-level judgment. The most advanced pathway, confirmed by assessment and conversation.</p></div>
       <div class="cols">
         <div class="col"><h3><span class="ic"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 34h13M30 34h13"/><path d="M18 34v6M30 34v6" opacity=".5"/><path d="M11 29C16 10 32 10 37 29M37 29l-1.2-8M37 29l-7.6-3.4"/></svg></span>Problems</h3><ul class="ticks"><li>Activity over longevity</li><li>No portfolio context</li><li>Short-horizon reviews</li></ul></div>
         <div class="col b"><h3><span class="ic"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="9" y="6" width="30" height="36" rx="3"/><path d="M16 16h16M16 24h16M16 32h9"/></svg></span>Builds</h3><ul class="ticks"><li>Capital cycles and regimes</li><li>Portfolio-level thinking</li><li>Risk, exposure, allocation</li></ul></div>
       </div>
       <div class="pf"><div><h3><span class="ic"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 12c-4-3-10-4-17-4v28c7 0 13 1 17 4 4-3 10-4 17-4V8c-7 0-13 1-17 4z"/><path d="M24 12v28"/></svg></span>Included</h3><ul class="tags"><li>Strategic discussions</li><li>Regime intelligence</li><li>Portfolio systems</li><li>Capital reviews</li></ul></div>
         <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Deliberate allocation, aimed at preservation and longevity.</span></p></div>
-      <div class="pcta"><a class="btn" href="begin.html?pathway=thinkers#assessment">Apply or enquire →</a></div>
+      <div class="pcta"><a class="btn" href="begin.html?pathway=thinkers#assessment">Take a look inside →</a></div>
     </div>
   </div>
 </section>
@@ -299,8 +299,8 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
 </main>
 <footer class="site-footer">
   <div class="fg">
-    <div><a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">A market decision institution. We develop judgment and executional clarity in serious traders.</p></div>
-    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="begin.html">Begin Your Journey</a></li></ul></nav>
+    <div><a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">A market decision firm. We develop judgment and executional clarity in serious traders.</p></div>
+    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="begin.html">Take a Look Inside</a></li></ul></nav>
     <nav aria-label="Legal and support"><h2>Legal &amp; support</h2><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="risk.html">Risk Disclosure</a></li><li><a href="disclaimer.html">Educational Disclaimer</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
   </div>
   <div class="fb u"><span>&copy; 2026 Ashford Capital. All rights reserved.</span><a href="#top" id="btt">Back to top</a></div>
@@ -317,6 +317,7 @@ footer{background:var(--x);color:var(--c);padding:70px var(--pad) 30px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/pm.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,G=!!window.gsap&&!!window.ScrollTrigger,A=G&&!RM;
@@ -375,8 +376,8 @@ function openPM(i,from){const p=$$(".pathway")[i],k=["readers","operators","thin
  pmBody.innerHTML='<p class="u pm__k">Pathway 0'+(i+1)+'</p><h2 id="pm-t"></h2><p class="pm__tg"></p>';
  $("#pm-t").textContent=name;pmBody.querySelector(".pm__tg").textContent=tag;
  pmBody.appendChild(p.querySelector(".who").cloneNode(true));pmBody.appendChild(p.querySelector(".cols").cloneNode(true));
- const pf=p.querySelector(".pf").cloneNode(true);pf.querySelector(".ins").remove();pmBody.appendChild(pf);
- const cta=document.createElement("div");cta.className="pm__cta";cta.innerHTML='<a class="btn" href="begin.html?pathway='+k+'#assessment">Apply or enquire →</a><a class="btn o" href="#'+k+'" data-pathlink="'+i+'">Read the full pathway</a>';pmBody.appendChild(cta);
+ const pf=p.querySelector(".pf").cloneNode(true);pf.querySelector(".ins").remove();pmBody.appendChild(pf);if(window.Ashford&&Ashford.vsHTML){const v=document.createElement('div');v.innerHTML=Ashford.vsHTML();pmBody.appendChild(v.firstChild)}
+ const cta=document.createElement("div");cta.className="pm__cta";cta.innerHTML='<a class="btn" href="begin.html?pathway='+k+'#assessment">Take a look inside →</a><a class="btn o" href="#'+k+'" data-pathlink="'+i+'">Read the full pathway</a>';pmBody.appendChild(cta);
  pmBody.scrollTop=0;pm.scrollTop=0;$(".pm__in").scrollTop=0;
  pm.showModal();document.documentElement.classList.add("pm-open");if(window.lenis)lenis.stop();
  [...pm.querySelectorAll("[data-pathlink]")].forEach(a=>a.addEventListener("click",e=>{e.preventDefault();closePM();const t=$("#pathway-detail");sel(i);history.replaceState(null,"","#"+k);setTimeout(()=>window.lenis?lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView({behavior:"smooth"}),60)}));
