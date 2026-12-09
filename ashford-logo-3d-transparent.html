@@ -26,7 +26,7 @@ let mode = 'none';
 let auto = Q.get('auto') !== '0' && !reduce;
 // URL options:  gap, round (geometry) | opacity (glass body, default .88) | gloss (edge shine, default 1) | glow, shadow, sweep (0 = off) | auto=0
 const num=(k,d,lo,hi)=>{ const v=parseFloat(Q.get(k)); return isNaN(v)?d:Math.min(hi,Math.max(lo,v)); };
-const GAP=num('gap',0.008,0,0.03), ROUND=num('round',0.05,0.008,0.1);
+const GAP=num('gap',0.008,0,0.03), ROUND=num('round',0.065,0.008,0.11);
 const BR=num('bright',1,0.6,1.3), METAL=num('metal',1,0.4,1.4);
 const GLOW=num('glow',0,0,2), SHADOW=num('shadow',1,0,2), SWEEP=reduce?0:num('sweep',1,0,2);
 
@@ -102,16 +102,21 @@ function inset(P, d){
 const YMIN=257, YMAX=727;
 // Each piece is a soft-edged slab. The surface is a height-field over a fine grid; its edge profile comes from the distance
 // to the true outline, so the rounding shrinks by itself wherever a piece tapers. The exact silhouette is cut in the shader.
-function patchCut(sh){
+function patchCut(sh, soft){
   sh.vertexShader = sh.vertexShader.replace('#include <common>','#include <common>\nattribute float sd;\nvarying float vSD;').replace('#include <begin_vertex>','#include <begin_vertex>\nvSD = sd;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vSD;').replace('void main() {','void main() {\n  if (vSD < 0.0) discard;');
+  // soft: anti-aliased edge (fade across ~1px) instead of a hard per-pixel cut, so diagonals stay smooth
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vSD;')
+    .replace('void main() {', soft ? 'void main() {\n  float aaw = max(fwidth(vSD), 1e-6);\n  if (vSD < -aaw) discard;' : 'void main() {\n  if (vSD < 0.0) discard;');
+  if (soft) sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n  gl_FragColor.a *= smoothstep(-0.5*aaw, 0.5*aaw, vSD);');
 }
-clay.onBeforeCompile = patchCut;
-const depthMat = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}); depthMat.onBeforeCompile = patchCut;
+clay.transparent = false;
+clay.alphaToCoverage = true;   // multisample edge smoothing: no blending, so no seams or ordering artifacts
+clay.onBeforeCompile = sh => patchCut(sh, true);
+const depthMat = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}); depthMat.onBeforeCompile = sh => patchCut(sh, false);
 function pillow(sd){
   const mp=p=>[(p[0]-CX)/S, -(p[1]-CY)/S], poly=sd.p.map(mp), n=poly.length;
   let cx=0; sd.p.forEach(p=>cx+=p[0]); cx/=n;
-  const depth=0.30-0.16*Math.min(1,Math.abs(cx-CX)/260), T=depth/2, r=Math.min(ROUND,T*0.85), W=T-r, GH=0.012;
+  const depth=0.30-0.16*Math.min(1,Math.abs(cx-CX)/260), T=depth/2, r=Math.min(ROUND,T*0.92), W=T-r, GH=0.012, S0=4, U0=r*S0/Math.sqrt(1+S0*S0), D0=r-U0;
   let ar=0; for(let i=0;i<n;i++){ const a=poly[i], b=poly[(i+1)%n]; ar+=a[0]*b[1]-b[0]*a[1]; }
   const sg=ar>0?1:-1;
   const info=(x,y)=>{ let best=1e9,bx=0,by=0;
@@ -126,13 +131,16 @@ function pillow(sd){
   const SD=new Float32Array(nx*ny), GX=new Float32Array(nx*ny), GY=new Float32Array(nx*ny);
   for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const x=x0+i*GH, y=y0+j*GH, f=info(x,y), ins=inside(x,y), k=j*nx+i;
     SD[k]=ins?f[0]:-f[0]; GX[k]=ins?f[1]:-f[1]; GY[k]=ins?f[2]:-f[2]; }
-  const H=d=>d>=r?T:W+Math.sqrt(Math.max(0,r*r-(r-d)*(r-d)));
-  const DH=d=>d>=r?0:(r-d)/Math.max(1e-3,Math.sqrt(Math.max(0,r*r-(r-d)*(r-d))));
+  // edge profile: rounded fillet that starts at a finite slope (S0) and continues linearly past the outline,
+  // so the surface meets the side wall exactly (no hairline gap) and the wall flows out of the rounding
+  const H=d=>{ const e=d+D0; return e>=r?T:W+Math.sqrt(Math.max(0,r*r-(r-e)*(r-e))); };
+  const DH=d=>{ const e=d+D0; return e>=r?0:Math.min(S0,(r-e)/Math.max(1e-3,Math.sqrt(Math.max(0,r*r-(r-e)*(r-e))))); };
+  const WH=H(0);
   const P=[],N=[],C=[],SDA=[];
   const out=(x,y,z,nx_,ny_,nz_,s)=>{ const k=1-0.10*Math.min(1,Math.max(0,((CY-S*y)-YMIN)/(YMAX-YMIN))); P.push(x,y,z); N.push(nx_,ny_,nz_); C.push(k,k,k); SDA.push(s); return P.length/3-1; };
   const top=new Int32Array(nx*ny).fill(-1), bot=new Int32Array(nx*ny).fill(-1), idx=[];
   const node=(i,j)=>{ const k=j*nx+i; if(top[k]>=0) return k;
-    const d=Math.max(0,SD[k]), z=H(d), s2=DH(d); let X=-s2*GX[k], Y=-s2*GY[k], Z=1; const l=Math.hypot(X,Y,Z); X/=l; Y/=l; Z/=l;
+    const sv=SD[k], z=sv>=0?H(sv):WH+S0*sv, s2=sv>=0?DH(sv):S0; let X=-s2*GX[k], Y=-s2*GY[k], Z=1; const l=Math.hypot(X,Y,Z); X/=l; Y/=l; Z/=l;
     const x=x0+i*GH, y=y0+j*GH; top[k]=out(x,y,z,X,Y,Z,SD[k]); bot[k]=out(x,y,-z,X,Y,-Z,SD[k]); return k; };
   for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){
     const k00=j*nx+i, k10=k00+1, k01=k00+nx, k11=k01+1;
@@ -141,12 +149,12 @@ function pillow(sd){
     idx.push(top[k00],top[k10],top[k11],  top[k00],top[k11],top[k01]);
     idx.push(bot[k00],bot[k11],bot[k10],  bot[k00],bot[k01],bot[k11]);
   }
-  if (W>0.002){   // straight side wall between the two rounded faces
+  if (WH>0.002){   // short straight side wall between the two rounded faces
     const bp=[]; for(let i=0;i<n;i++){ const a=poly[i], b=poly[(i+1)%n], m=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/0.02));
       for(let k=0;k<m;k++) bp.push([a[0]+(b[0]-a[0])*k/m, a[1]+(b[1]-a[1])*k/m]); }
     const nb=bp.length, sn=i=>{ const a=bp[i], b=bp[(i+1)%nb], dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy)||1; return [sg*dy/l,-sg*dx/l]; };
-    const wt=[], wb=[]; for(let i=0;i<nb;i++){ const a=sn((i-1+nb)%nb), b=sn(i); let X=a[0]+b[0], Y=a[1]+b[1]; const l=Math.hypot(X,Y)||1; X/=l; Y/=l;
-      wt.push(out(bp[i][0],bp[i][1],W,X,Y,0,1)); wb.push(out(bp[i][0],bp[i][1],-W,X,Y,0,1)); }
+    const wt=[], wb=[];   /* wall rises a hair past the seam so it overlaps it */ for(let i=0;i<nb;i++){ const a=sn((i-1+nb)%nb), b=sn(i); let X=a[0]+b[0], Y=a[1]+b[1]; const l=Math.hypot(X,Y)||1; X/=l; Y/=l;
+      wt.push(out(bp[i][0],bp[i][1],WH+0.007,X,Y,0,1)); wb.push(out(bp[i][0],bp[i][1],-WH-0.007,X,Y,0,1)); }
     for(let i=0;i<nb;i++){ const j=(i+1)%nb;
       const q=[[wt[i],wb[i],wb[j]],[wt[i],wb[j],wt[j]]];
       q.forEach(([a,b,c])=>{ const ax=P[a*3],ay=P[a*3+1],az=P[a*3+2], ux=P[b*3]-ax,uy=P[b*3+1]-ay,uz=P[b*3+2]-az, vx=P[c*3]-ax,vy=P[c*3+1]-ay,vz=P[c*3+2]-az;
@@ -201,7 +209,7 @@ function fit(){
   camera.lookAt(0,camera.position.y,0);
 }
 function resize(){
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setPixelRatio(Math.min(2,Math.max(1.5,devicePixelRatio)));   // render a bit above 1x on standard screens for smoother edges
   const w=canvas.clientWidth||innerWidth, h=canvas.clientHeight||innerHeight;
   renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); fit();
 }
