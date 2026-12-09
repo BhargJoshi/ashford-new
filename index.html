@@ -147,23 +147,42 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 #pv{display:none}.fg{grid-template-columns:1.4fr 1fr 1fr;gap:16px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* teaching method flow */
+@property --p{syntax:"<percentage>";inherits:true;initial-value:0%}
+/* teaching handover */
 #commit{padding-top:clamp(44px,6vw,84px);padding-bottom:clamp(44px,6vw,84px)}
-.th{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,48px)}
-.th h2{font-size:var(--t-display);line-height:1.02}.th p.l{max-width:26em;font-size:clamp(16px,1.5vw,19px);opacity:.8}
-.ts{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.6vw,22px);position:relative;counter-reset:s}
-.ts:before{content:"";position:absolute;left:5%;right:5%;top:22px;height:2px;background:linear-gradient(90deg,var(--g),var(--m))}
-.ts li{position:relative;display:flex;flex-direction:column;gap:8px}
-.ts .n{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--c);border:2px solid var(--m);color:var(--m);font-weight:600;font-size:17px}
-.ts li.me .n{background:var(--m);color:var(--c)}
-.ts h3{font-size:clamp(18px,1.7vw,24px);margin-top:6px}.ts p{font-size:14px;line-height:1.4;opacity:.8;max-width:19em}
-.sg{display:flex;gap:4px;margin-top:6px}.sg i{flex:1;height:10px;border-radius:3px;background:var(--m)}.sg i.o{background:transparent;border:2px solid var(--m)}.sg i.d{background:var(--g)}.sg i.p{background:transparent;border:2px solid var(--m);animation:sgp 1.6s ease-in-out infinite}
-@keyframes sgp{50%{background:var(--m)}}
-.tk{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:clamp(24px,3vw,40px);padding-top:18px;border-top:1px solid var(--g);font-size:14px}
-.tk .lg2{display:flex;gap:18px;align-items:center;font-weight:600}.tk .lg2 span{display:flex;gap:8px;align-items:center}.tk .lg2 i{width:22px;height:10px;border-radius:3px;background:var(--m)}.tk .lg2 i.o{background:transparent;border:2px solid var(--m)}
-.tk .row{display:flex;gap:12px;flex-wrap:wrap}.tk .btn{height:42px}
-@media(max-width:900px){.ts{grid-template-columns:1fr;gap:0}.ts:before{left:22px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:linear-gradient(180deg,var(--g),var(--m))}
- .ts li{display:grid;grid-template-columns:46px 1fr 74px;gap:2px 14px;align-items:center;padding:12px 0}.ts .n{grid-row:1/3}.ts h3{margin:0}.ts p{grid-column:2;max-width:none;font-size:13px}.ts .sg{grid-column:3;grid-row:1/3;margin:0}}
+.hv{display:grid;grid-template-columns:1fr 1.05fr;grid-template-areas:"l r" "f r";gap:clamp(18px,3vw,36px) clamp(30px,6vw,96px);align-items:center}
+.hv__l{grid-area:l;align-self:end}.hv__r{grid-area:r}.hv__f{grid-area:f;align-self:start}
+.hv__t{font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.025em;margin:14px 0 14px;min-height:2em}
+.hv__t span{display:block;animation:hvIn .7s cubic-bezier(.2,.8,.2,1) both}.hv__t em{color:var(--m);font-style:normal}
+.hv__c{font-size:clamp(16px,1.5vw,20px);opacity:.85;max-width:20em;animation:hvIn .7s .08s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hvIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hv__m{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:6px 0 18px}
+.hv__m .trk{position:relative;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--m) 0 var(--p,0%),var(--g) var(--p,0%))}
+.hv__m .trk i{position:absolute;top:50%;left:var(--p,0%);width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--c);border:3px solid var(--m);box-shadow:0 0 0 6px rgba(104,12,32,.12);transition:left .9s cubic-bezier(.65,0,.2,1)}
+.hv__m .trk{transition:--p .9s cubic-bezier(.65,0,.2,1)}.hv__m span:first-child{color:var(--m)}
+.hv__d{display:flex;gap:10px;list-style:none;padding:0;margin:0 0 20px}
+.hv__d li{flex:1}.hv__d button{position:relative;width:100%;height:44px;border-radius:99px;border:2px solid var(--m);background:transparent;color:var(--m);font:600 15px var(--f);cursor:pointer;overflow:hidden;transition:background .3s,color .3s}
+.hv__d button:after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--m)}
+.hv__d button[aria-selected=true]{background:var(--m);color:var(--c)}.hv__d button[aria-selected=true]:after{background:var(--c);animation:hvp var(--dur,4200ms) linear forwards}
+.hv.pz .hv__d button:after{animation:none}
+@keyframes hvp{to{width:100%}}
+.hv__a{display:flex;gap:12px;flex-wrap:wrap}.hv__a .btn{height:42px}
+.cf{background:var(--m);color:var(--c);border-radius:14px;padding:clamp(16px,2vw,26px);box-shadow:0 30px 70px rgba(104,12,32,.25)}
+.cf__h{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:14px;opacity:.85}
+.cf__s{display:flex;flex-direction:column;gap:10px;position:relative}
+.cf__s:before{content:"";position:absolute;left:23px;top:20px;bottom:20px;width:2px;background:rgba(242,235,222,.3)}
+.sl{position:relative;display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;background:rgba(242,235,222,.08);border:2px solid rgba(242,235,222,.25);border-radius:10px;padding:14px 16px 14px 0;transition:background .6s,border-color .6s,color .6s;transition-delay:calc(var(--i)*.18s)}
+.sl .no{position:relative;z-index:1;margin-left:2px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;background:var(--m);font-weight:600;font-size:14px;transition:inherit}
+.sl b{display:block;font-weight:600;font-size:clamp(15px,1.4vw,18px);margin-bottom:8px}
+.sl .bar{display:block;height:6px;border-radius:9px;background:rgba(242,235,222,.18);position:relative;overflow:hidden}.sl .bar:after{content:"";position:absolute;inset:0;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.65,0,.2,1);transition-delay:calc(var(--i)*.18s + .25s)}
+.sl .tg{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.sl[data-st=fact] .bar:after{transform:scaleX(.55);opacity:.5}
+.sl[data-st=ash]{background:rgba(242,235,222,.16);border-color:var(--c)}.sl[data-st=ash] .bar:after{transform:none}
+.sl[data-st=ask]{background:transparent;border:2px dashed var(--c);animation:slAsk 1.4s ease-in-out infinite}.sl[data-st=ask] .tg{background:var(--c);color:var(--m)}
+@keyframes slAsk{50%{background:rgba(242,235,222,.2)}}
+.sl[data-st=you]{background:var(--c);color:var(--m);border-color:var(--c)}.sl[data-st=you] .no{background:var(--c)}.sl[data-st=you] .bar{background:rgba(104,12,32,.15)}.sl[data-st=you] .bar:after{transform:none}.sl[data-st=you] .tg{background:var(--m);color:var(--c);border-color:var(--m)}
+@media(max-width:900px){.hv{grid-template-columns:1fr;grid-template-areas:"l" "r" "f"}.hv__t{min-height:0;font-size:clamp(36px,11vw,52px);margin:10px 0}.hv__c{max-width:none}.sl{padding:11px 12px 11px 0;gap:10px;grid-template-columns:42px 1fr auto}.sl .no{width:36px;height:36px}.cf__s:before{left:21px}.hv__d button{height:46px}}
+@media(prefers-reduced-motion:reduce){.hv__t span,.hv__c,.sl[data-st=ask]{animation:none}.sl,.sl .bar:after,.hv__m .trk i{transition:none}}
 /* founder */
 .fd{display:grid;grid-template-columns:clamp(96px,14vw,170px) 1fr;gap:clamp(18px,3vw,44px);align-items:center;margin-top:clamp(10px,2vw,28px);padding-top:clamp(22px,3vw,40px);border-top:1px solid rgba(242,235,222,.35)}
 .fd img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--m);border:2px solid var(--c)}
@@ -219,15 +238,18 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 </section>
 
 <section class="sec" id="commit" aria-label="How Ashford teaches">
-  <div class="th"><div><p class="u" style="margin-bottom:12px">How we teach</p><h2><span class="m"><span>From watching,</span></span><span class="m"><span><em>to doing.</em></span></span></h2></div><p class="l">Every pathway hands the work over to you, one case at a time.</p></div>
-  <ol class="ts" style="list-style:none;padding:0">
-    <li><span class="n">1</span><h3>Cold Case</h3><p>A real past decision is opened. Facts only.</p><span class="sg" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i></span></li>
-    <li><span class="n">2</span><h3>Explanation</h3><p>We walk through why it was decided that way.</p><span class="sg" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
-    <li><span class="n">3</span><h3>I solve one</h3><p>A new case, solved live, start to finish.</p><span class="sg" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
-    <li><span class="n">4</span><h3>You guess the end</h3><p>I solve the next one. You call the final step.</p><span class="sg" aria-hidden="true"><i></i><i></i><i></i><i class="p"></i></span></li>
-    <li class="me"><span class="n">5</span><h3>You solve one</h3><p>A full case on your own Commit Sheet.</p><span class="sg" aria-hidden="true"><i class="o"></i><i class="o"></i><i class="o"></i><i class="o"></i></span></li>
-  </ol>
-  <div class="tk"><div class="lg2"><span><i></i>Ashford solves</span><span><i class="o"></i>You solve</span></div><div class="row"><a class="btn" href="assets/docs/ashford-commit-sheet-sample.pdf" download>Download the sample sheet</a><a class="btn o" href="method.html">See the method</a></div></div>
+  <div class="hv" id="hv" data-s="0">
+    <div class="hv__l"><p class="u">How we teach</p><h2 class="hv__t" id="hvT" aria-live="polite"></h2><p class="hv__c" id="hvC"></p></div>
+    <div class="hv__r"><div class="cf"><div class="cf__h"><span>Case file</span><span id="hvN"></span></div><div class="cf__s" id="hvS">
+      <div class="sl" style="--i:0"><span class="no">1</span><div><b>Interpret</b><span class="bar"></span></div><span class="tg"></span></div>
+      <div class="sl" style="--i:1"><span class="no">2</span><div><b>Decide</b><span class="bar"></span></div><span class="tg"></span></div>
+      <div class="sl" style="--i:2"><span class="no">3</span><div><b>Execute</b><span class="bar"></span></div><span class="tg"></span></div>
+      <div class="sl" style="--i:3"><span class="no">4</span><div><b>Review</b><span class="bar"></span></div><span class="tg"></span></div>
+    </div></div></div>
+    <div class="hv__f"><div class="hv__m" aria-hidden="true"><span>Ashford</span><div class="trk" id="hvK"><i></i></div><span>You</span></div>
+      <ol class="hv__d" role="tablist" aria-label="Teaching steps"><li><button role="tab" aria-selected="true" aria-label="Step 1, Cold Case">1</button></li><li><button role="tab" aria-selected="false" aria-label="Step 2, Explanation">2</button></li><li><button role="tab" aria-selected="false" aria-label="Step 3, I solve one">3</button></li><li><button role="tab" aria-selected="false" aria-label="Step 4, You guess the end">4</button></li><li><button role="tab" aria-selected="false" aria-label="Step 5, You solve one">5</button></li></ol>
+      <div class="hv__a"><a class="btn" href="assets/docs/ashford-commit-sheet-sample.pdf" download>Download the sample sheet</a><a class="btn o" href="method.html">See the method</a></div></div>
+  </div>
 </section>
 
 <section class="sec xx pf" id="proof">
@@ -299,7 +321,20 @@ ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.clas
 /* clicking a pathway card opens the popup (the link stays as a fallback) */
 $$(".pc").forEach((c,i)=>c.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const a=c.querySelector(".go");if(window.Ashford&&Ashford.openPathway&&Ashford.openPathway(i,a))e.preventDefault()}));
 
-if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion:reduce)").matches){gsap.from(".ts li",{y:30,opacity:0,stagger:.14,duration:.8,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:{trigger:".ts",start:"top 82%",once:true}});gsap.from(".ts .sg i",{scaleX:0,transformOrigin:"left",stagger:.04,duration:.5,delay:.3,ease:"power2.out",clearProps:"transform",scrollTrigger:{trigger:".ts",start:"top 82%",once:true}})}
+/* teaching handover: control passes from Ashford to the learner, one step at a time */
+(()=>{const hv=document.getElementById("hv");if(!hv)return;
+const ST=[["Cold <em>Case</em>","A real past decision. Facts only.","Past case","fact","Facts"],["<em>Explanation</em>","We walk through why each move was made.","Past case","ash","Why"],["I solve <em>one</em>","A new case, solved live, start to finish.","Case A","ash","Solved"],["You guess <em>the end</em>","I solve it. You call the final step.","Case B","ash","Solved"],["You solve <em>one</em>","Start to finish, on your own Commit Sheet.","Your case","you","You"]];
+const sl=[...hv.querySelectorAll(".sl")],bt=[...hv.querySelectorAll(".hv__d button")],T=document.getElementById("hvT"),C=document.getElementById("hvC"),N=document.getElementById("hvN"),K=document.getElementById("hvK");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,DUR=4200;let cur=-1,tm=0,auto=!RM,vis=false;
+function go(i,u){if(i===cur)return;cur=i;const d=ST[i];
+ T.innerHTML="<span>"+d[0]+"</span>";C.textContent=d[1];C.style.animation="none";C.offsetHeight;C.style.animation="";N.textContent=d[2];
+ sl.forEach((e,k)=>{let st=d[3];if(i===3&&k===3)st="ask";if(i===4)st="you";if(i===3&&k===3)e.querySelector(".tg").textContent="Your call";else e.querySelector(".tg").textContent=d[4];e.dataset.st=st});
+ K.style.setProperty("--p",i*25+"%");bt.forEach((b,k)=>b.setAttribute("aria-selected",k===i));
+ hv.style.setProperty("--dur",DUR+"ms");clearTimeout(tm);if(auto&&vis)tm=setTimeout(()=>go((cur+1)%5),DUR)}
+bt.forEach((b,k)=>b.addEventListener("click",()=>{auto=false;hv.classList.add("pz");go(k)}));
+if("IntersectionObserver" in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;clearTimeout(tm);if(vis&&auto){const c=cur;cur=-1;go(c<0?0:c)}},{threshold:.35}).observe(hv);else vis=true;
+go(0)})();
+
 /* pathways: all three stay on screen; chips light one, pointer glow follows, figures move */
 const cards=$$(".pc"),PA=[];
 const chs=$$("#ch button");
