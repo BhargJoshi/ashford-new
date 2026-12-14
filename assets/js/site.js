@@ -72,7 +72,7 @@
   }
 
   var t;function all(){jobs.forEach(function(j){j.build()});if(window.ScrollTrigger)ScrollTrigger.refresh()}
-  addEventListener("resize",function(){clearTimeout(t);t=setTimeout(all,200)});
+  var lw=innerWidth;addEventListener("resize",function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(t);t=setTimeout(all,200)});
   addEventListener("load",all);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
   window.Ashford=window.Ashford||{};window.Ashford.chain=chain;window.Ashford.hops=hops;window.Ashford.rebuild=all;
 })();
