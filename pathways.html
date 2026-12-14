@@ -69,6 +69,8 @@ nav.nv.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{font:600 15px var(--f);padding:10px 20px;border:1px solid var(--x);border-radius:99px;background:transparent;cursor:pointer;transition:background .3s,color .3s}
 .chip:hover,.chip[aria-pressed=true]{background:var(--m);color:var(--c);border-color:var(--m)}
 .fr{font-weight:400;font-size:19px;min-height:30px}.fr a{text-decoration:underline}.fr b{font-weight:600}
+.pk{font-weight:400;font-size:19px;max-width:34ch;margin-bottom:clamp(18px,3vw,36px)}
+.fr{margin-top:clamp(18px,3vw,32px)}
 /* pathway cards: three shapes, three motions, one popup each */
 .pc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:stretch}
 .pcard{--pad2:clamp(22px,2.6vw,36px);--pt:var(--pad2);--cut:clamp(16px,3vw,44px);--rd:clamp(30px,8vw,110px);position:relative;display:flex;flex-direction:column;gap:12px;min-height:clamp(470px,40vw,600px);padding:var(--pt) var(--pad2) var(--pad2);background:var(--g);color:var(--x);overflow:hidden;isolation:isolate;transition:background .5s,color .5s,transform .7s cubic-bezier(.7,0,.2,1)}
@@ -144,12 +146,6 @@ html.pm-open{overflow:hidden}
 @keyframes pl{50%{transform:scale(1.5)}}
 .pcta{grid-column:1/-1}
 /* compare */
-.cmp{width:100%;border-collapse:collapse}
-.cmp th,.cmp td{text-align:left;padding:clamp(16px,2.2vw,30px) 14px;border-bottom:1px solid rgba(18,6,10,.25);vertical-align:top;transition:background .35s,color .35s}
-.cmp thead th{font-weight:600;font-size:clamp(22px,1.7vw,24px);letter-spacing:-.015em;line-height:1;padding-top:0;border-bottom:2px solid var(--x)}
-.cmp tbody th{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;width:16%;opacity:.7}
-.cmp td{font-weight:600;font-size:clamp(18px,2vw,30px);letter-spacing:-.015em;line-height:1.15}
-.cmp .hl{background:var(--m);color:var(--c)}.cmp tbody th.hl{opacity:1;background:transparent;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ins2{display:flex;align-items:center;gap:20px;margin-top:clamp(30px,4vw,56px);font-weight:600;font-size:clamp(22px,2.8vw,42px);letter-spacing:-.015em;line-height:1}.ins2 svg{width:clamp(36px,4vw,60px);height:auto;flex:0 0 auto}.ins2 .rg{fill:none;stroke:currentColor;stroke-width:1.5}.ins2 .faint{opacity:.3}.ins2 .dot{fill:currentColor;transform-origin:24px 24px;animation:pl 2.4s ease-in-out infinite}
 /* guard */
@@ -164,9 +160,8 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .fine{margin-top:20px;opacity:.55;font-size:13px}.fine a{text-decoration:underline}
 @media(max-width:900px){
 .menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px}
-.hd,.head{flex-direction:column;align-items:flex-start}.trio{flex-direction:column;height:auto}.trio li,.trio li:hover{flex:none;height:200px}.trio:hover li{flex:none}
+.hero{min-height:0;justify-content:flex-start;gap:22px;padding:92px var(--pad) 26px}.hd{gap:14px}.hd .lead{max-width:none}.sec{padding-top:clamp(36px,10vw,52px);padding-bottom:clamp(40px,11vw,60px)}.head{margin-bottom:18px;padding-bottom:16px;border:0}.pk{font-size:17px;margin-bottom:0}.mq{padding:16px 0}.guard{padding-bottom:clamp(36px,10vw,56px)}.hd,.head{flex-direction:column;align-items:flex-start}.trio{flex-direction:column;height:auto}.trio li,.trio li:hover{flex:none;height:200px}.trio:hover li{flex:none}
 .tl{grid-template-columns:1fr}.ph,.pb,.cols,.gd{grid-template-columns:1fr}
-.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}.cmp tbody th{width:100%;padding-bottom:0;border:0}.cmp td{border:0;padding:6px 14px}.cmp td:before{content:attr(data-label)": ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;display:block}.cmp tr{border-bottom:1px solid rgba(18,6,10,.25);padding:14px 0}
 .fg{grid-template-columns:1fr}}
 @media(max-width:900px){.pm{width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0}.pm__in{display:block;height:auto;max-height:92svh;overflow:auto;overscroll-behavior:contain}.pm__vis{padding:22px 22px 18px;gap:12px}.pm__vis>svg{flex:none;height:clamp(120px,34vw,170px)}.pm__body{overflow:visible;padding:24px 22px 34px}.pm__body .cols{grid-template-columns:1fr}.pm__x{top:10px;right:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -201,30 +196,17 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 
 <section class="sec" id="overview" aria-labelledby="overview-title">
   <div class="head"><h2 id="overview-title"><span class="m"><span>Pick the one</span></span><span class="m"><span><em>that sounds like you.</em></span></span></h2></div>
-  <div class="finder">
-    <p class="fq" id="finder-q">Where do you struggle most?</p>
-    <div class="chips" role="group" aria-labelledby="finder-q">
-      <button class="chip" type="button" data-path="0" aria-pressed="false">I get lost reading charts</button>
-      <button class="chip" type="button" data-path="1" aria-pressed="false">I freeze on live trades</button>
-      <button class="chip" type="button" data-path="2" aria-pressed="false">I am unsure how to protect my money</button>
-    </div>
-    <p class="fr" id="fr" aria-live="polite">Not sure? <a href="begin.html">Answer a few questions.</a></p>
-  </div>
+  <p class="fq pk" id="finder-q">Pick the phase that best fits your current trading focus:</p>
   <div class="pc" id="pc">
     <article class="pcard" data-i="0"><span class="pn" aria-hidden="true">01</span><div class="pv"><svg viewBox="0 0 200 120" aria-hidden="true" focusable="false"><rect class="scan" x="22" y="51" width="156" height="22" rx="11"/><line class="mk" x1="33" x2="55" y1="36" y2="36"/><line class="mk" x1="69" x2="91" y1="36" y2="36"/><line class="mk" x1="105" x2="127" y1="36" y2="36"/><line class="mk" x1="141" x2="163" y1="36" y2="36"/><line class="mk c" x1="33" x2="55" y1="62" y2="62"/><line class="mk c" x1="69" x2="91" y1="62" y2="62"/><line class="mk c" x1="105" x2="127" y1="62" y2="62"/><line class="mk c" x1="141" x2="163" y1="62" y2="62"/><line class="mk" x1="33" x2="55" y1="88" y2="88"/><line class="mk" x1="69" x2="91" y1="88" y2="88"/><line class="mk" x1="105" x2="127" y1="88" y2="88"/><line class="mk" x1="141" x2="163" y1="88" y2="88"/></svg></div><h3>Market Readers</h3><p class="tg">Read the chart.</p><ul class="pl"><li>Knowledge in the right order</li><li>Know what matters most</li><li>Your own view of the chart</li></ul><button class="po" type="button" data-open="0" aria-haspopup="dialog"><span>In full<span class="sr"> — Market Readers</span></span><i aria-hidden="true">→</i></button></article>
     <article class="pcard" data-i="1"><span class="pn" aria-hidden="true">02</span><div class="pv"><svg viewBox="0 0 200 120" aria-hidden="true" focusable="false"><path class="ln soft dash" d="M16 100H184"/><path class="ln soft" d="M66 38v48M74 38v48M110 38v48M118 38v48"/><path class="ln dr" pathLength="1" d="M22 62H146"/><circle class="trav" cx="22" cy="62" r="5.5"/><g class="tgt"><circle class="rg faint" cx="168" cy="62" r="20"/><circle class="rg" cx="168" cy="62" r="10"/><circle class="dot" cx="168" cy="62" r="3.6"/></g></svg></div><h3>Market Operators</h3><p class="tg">Take the trade.</p><ul class="pl"><li>Turn analysis into a decision</li><li>Risk fixed before you enter</li><li>Calm when you are unsure</li></ul><button class="po" type="button" data-open="1" aria-haspopup="dialog"><span>In full<span class="sr"> — Market Operators</span></span><i aria-hidden="true">→</i></button></article>
     <article class="pcard" data-i="2"><span class="pn" aria-hidden="true">03</span><div class="pv"><svg viewBox="0 0 200 120" aria-hidden="true" focusable="false"><circle class="rg faint" cx="100" cy="60" r="54"/><circle class="rg" style="opacity:.4" cx="100" cy="60" r="38"/><circle class="rg" cx="100" cy="60" r="20"/><g class="o1"><circle class="dot" cx="154" cy="60" r="4"/></g><g class="o2"><circle class="rg arc" cx="100" cy="60" r="38" pathLength="100" style="stroke-dasharray:34 66" transform="rotate(-70 100 60)"/><circle class="dot" style="opacity:.5" cx="62" cy="60" r="3.4"/></g><g class="o3"><circle class="dot" cx="120" cy="60" r="3.4"/></g><circle class="dot" cx="100" cy="60" r="5"/></svg></div><h3>Capital Thinkers</h3><p class="tg">Protect your money.</p><ul class="pl"><li>When money flows in and out</li><li>Think about your whole portfolio</li><li>Never too much on one idea</li></ul><button class="po" type="button" data-open="2" aria-haspopup="dialog"><span>In full<span class="sr"> — Capital Thinkers</span></span><i aria-hidden="true">→</i></button></article>
   </div>
+  <p class="fr" id="fr">Not sure? <a href="begin.html">Answer a few questions.</a></p>
 </section>
 
-<section class="sec pt" id="pathway-detail" aria-label="Pathway details">
-  <div class="tl" role="tablist" aria-label="Choose a pathway" id="tl">
-    <a class="tab" role="tab" id="pt-readers" href="#readers" aria-selected="true" aria-controls="readers"><span class="n"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M3 24c6-10 12-14 21-14s15 4 21 14c-6 10-12 14-21 14S9 34 3 24z"/><g class="a"><circle cx="24" cy="24" r="6"/></g><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/></svg></span>Readers</a>
-    <a class="tab" role="tab" id="pt-operators" href="#operators" aria-selected="false" aria-controls="operators" tabindex="-1"><span class="n"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="16"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/><g class="a"><circle cx="24" cy="24" r="4.5"/></g></svg></span>Operators</a>
-    <a class="tab" role="tab" id="pt-thinkers" href="#thinkers" aria-selected="false" aria-controls="thinkers" tabindex="-1"><span class="n"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><g class="a"><circle cx="24" cy="24" r="3.4"/></g><circle cx="39" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg></span>Thinkers</a>
-  </div>
-
-  <div class="pathway" role="tabpanel" id="readers" aria-labelledby="pt-readers">
+<div id="pathway-data" hidden>
+<div class="pathway" id="readers">
     <header class="ph"><div><h2>Market Readers</h2><p class="tg">Learn to read the market on your own.</p></div><figure class="pimg"><img src="assets/img/art/readers.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A trader on a laptop scratches his head over a chart he cannot read." onerror="this.remove()"></figure></header>
     <div class="pb">
       <div class="who"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="15" r="7"/><g class="a"><path d="M9 41c0-9 6-14 15-14s15 5 15 14"/></g></svg></span><h3>Who it is for</h3><p>You know the terms, but they do not join up when you open a chart. We check this with a short set of questions.</p></div>
@@ -238,7 +220,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
     </div>
   </div>
 
-  <div class="pathway" role="tabpanel" id="operators" aria-labelledby="pt-operators">
+  <div class="pathway" id="operators">
     <header class="ph"><div><h2>Market Operators</h2><p class="tg">Learn to take the trade without freezing.</p></div><figure class="pimg"><img src="assets/img/art/operators.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A trader at a desktop PC hovers over the buy button and cannot act." onerror="this.remove()"></figure></header>
     <div class="pb">
       <div class="who"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="15" r="7"/><g class="a"><path d="M9 41c0-9 6-14 15-14s15 5 15 14"/></g></svg></span><h3>Who it is for</h3><p>You understand the market, but your hand stops when real money is at stake. We check this with a short set of questions.</p></div>
@@ -252,7 +234,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
     </div>
   </div>
 
-  <div class="pathway" role="tabpanel" id="thinkers" aria-labelledby="pt-thinkers">
+  <div class="pathway" id="thinkers">
     <header class="ph"><div><h2>Capital Thinkers</h2><p class="tg">Learn to look after your money.</p></div><figure class="pimg"><img src="assets/img/art/thinkers.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A trader with a tablet and a pair of dice, with no consistent system behind his results." onerror="this.remove()"></figure></header>
     <div class="pb">
       <div class="who"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="15" r="7"/><g class="a"><path d="M9 41c0-9 6-14 15-14s15 5 15 14"/></g></svg></span><h3>Who it is for</h3><p>You trade well enough, and now want to manage your whole money, not just single trades. This is our most advanced path. We check it with questions and a chat.</p></div>
@@ -265,21 +247,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
       <div class="pcta"><a class="btn" href="begin.html?pathway=thinkers#assessment">Take a look inside →</a></div>
     </div>
   </div>
-</section>
-
-<section class="sec" id="compare" aria-labelledby="compare-title">
-  <div class="head"><h2 id="compare-title"><span class="m"><span>Side by</span></span><span class="m"><span><em>side.</em></span></span></h2></div>
-  <table class="cmp" id="cmp">
-    <thead><tr><th scope="col"><span class="sr">Attribute</span></th><th scope="col">Readers</th><th scope="col">Operators</th><th scope="col">Thinkers</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Learn to</th><td data-label="Readers">Read</td><td data-label="Operators">Act</td><td data-label="Thinkers">Protect</td></tr>
-      <tr><th scope="row">You learn to</th><td data-label="Readers">Read the chart</td><td data-label="Operators">Take the trade</td><td data-label="Thinkers">Look after your money</td></tr>
-      <tr><th scope="row">So that</th><td data-label="Readers">You trust your own read</td><td data-label="Operators">You act the same way every time</td><td data-label="Thinkers">Your money lasts</td></tr>
-      <tr><th scope="row">Format</th><td data-label="Readers">Live classes and practice</td><td data-label="Operators">Daily live sessions</td><td data-label="Thinkers">Money plans and reviews</td></tr>
-    </tbody>
-  </table>
-  <p class="ins2"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Same method. A different problem solved each time.</span></p>
-</section>
+</div>
 
 <section class="guard" aria-labelledby="guard-title">
   <div class="gd" id="gd">
@@ -376,33 +344,19 @@ function openPM(i,from){const p=$$(".pathway")[i],k=["readers","operators","thin
  $("#pm-t").textContent=name;pmBody.querySelector(".pm__tg").textContent=tag;
  pmBody.appendChild(p.querySelector(".who").cloneNode(true));pmBody.appendChild(p.querySelector(".cols").cloneNode(true));
  const pf=p.querySelector(".pf").cloneNode(true);pf.querySelector(".ins").remove();pmBody.appendChild(pf);if(window.Ashford&&Ashford.vsHTML){const v=document.createElement('div');v.innerHTML=Ashford.vsHTML();pmBody.appendChild(v.firstChild)}
- const cta=document.createElement("div");cta.className="pm__cta";cta.innerHTML='<a class="btn" href="begin.html?pathway='+k+'#assessment">Take a look inside →</a><a class="btn o" href="#'+k+'" data-pathlink="'+i+'">Read the full pathway</a>';pmBody.appendChild(cta);
+ const cta=document.createElement("div");cta.className="pm__cta";cta.innerHTML='<a class="btn" href="begin.html?pathway='+k+'#assessment">Take a look inside →</a><a class="btn o" href="begin.html">Take the assessment</a>';pmBody.appendChild(cta);
  pmBody.scrollTop=0;pm.scrollTop=0;$(".pm__in").scrollTop=0;
- pm.showModal();document.documentElement.classList.add("pm-open");if(window.lenis)lenis.stop();
- [...pm.querySelectorAll("[data-pathlink]")].forEach(a=>a.addEventListener("click",e=>{e.preventDefault();closePM();const t=$("#pathway-detail");sel(i);history.replaceState(null,"","#"+k);setTimeout(()=>window.lenis?lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView({behavior:"smooth"}),60)}));
- if(A){gsap.from(pmBody.children,{y:26,opacity:0,stagger:.07,duration:.7,delay:.15,ease:"power3.out",clearProps:"transform,opacity"});PV[i].play(pmVis)}}
+ pm.showModal();document.documentElement.classList.add("pm-open");if(window.lenis)lenis.stop(); if(A){gsap.from(pmBody.children,{y:26,opacity:0,stagger:.07,duration:.7,delay:.15,ease:"power3.out",clearProps:"transform,opacity"});PV[i].play(pmVis)}}
 function closePM(){if(pm.open)pm.close()}
 pm.addEventListener("close",()=>{document.documentElement.classList.remove("pm-open");if(window.lenis)lenis.start();window.gsap&&gsap.killTweensOf(pmVis.querySelectorAll("*"));if(pmFrom)pmFrom.focus({preventScroll:true})});
 pm.addEventListener("click",e=>{if(e.target===pm)closePM()});
 $("#pm-x").addEventListener("click",closePM);
 $$(".po").forEach(b=>b.addEventListener("click",()=>openPM(+b.dataset.open,b)));
 
-/* finder */
-const PN=["Market Readers","Market Operators","Capital Thinkers"],PD=["Start by learning to interpret.","Start by learning to decide and execute.","Start by learning to allocate and preserve capital."];
-$$(".chip").forEach(c=>c.addEventListener("click",()=>{const i=+c.dataset.path;$$(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));cards.forEach((k,n)=>k.classList.toggle("on",n===i));
- $("#fr").innerHTML=`<b>${PN[i]}.</b> ${PD[i]} <a href="#${["readers","operators","thinkers"][i]}" data-pathlink="${i}">See details</a>`;bindLinks();playFig(i);if(A)gsap.fromTo("#fr",{opacity:0,y:10},{opacity:1,y:0,duration:.5})}));
+/* a link like pathways.html#operators opens that pathway */
+const IDS=["readers","operators","thinkers"];
+const hi=IDS.indexOf(location.hash.slice(1));if(hi>=0)setTimeout(()=>openPM(hi),600);
 
-/* tabs */
-const tabs=$$(".tab"),pans=$$(".pathway"),IDS=["readers","operators","thinkers"];let ci=0;
-const sel=(i,focus)=>{ci=i;tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);t.tabIndex=k===i?0:-1});pans.forEach((p,k)=>p.hidden=k!==i);if(focus)tabs[i].focus();
- if(A){gsap.fromTo(pans[i],{clipPath:"inset(0 0 100% 0)"},{clipPath:"inset(0 0 0% 0)",duration:.9,ease:"power4.inOut",clearProps:"clipPath"});gsap.from(pans[i].querySelectorAll(".ph h2,.ph .tg,.pimg,.who,.col,.pf,.pcta"),{y:40,opacity:0,stagger:.06,duration:.8,delay:.25,ease:"power3.out"});ScrollTrigger.refresh()}};
-tabs.forEach((t,i)=>{t.addEventListener("click",e=>{e.preventDefault();sel(i);history.replaceState(null,"","#"+IDS[i])});t.addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();sel((i+k+3)%3,true)}})});
-function bindLinks(){$$("[data-pathlink]").forEach(a=>{if(a._b)return;a._b=1;a.addEventListener("click",e=>{e.preventDefault();const i=+a.dataset.pathlink;sel(i);history.replaceState(null,"","#"+IDS[i]);const t=$("#pathway-detail");window.lenis?lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView({behavior:"smooth"})})})}
-bindLinks();
-const hi=IDS.indexOf(location.hash.slice(1));sel(hi<0?0:hi);if(hi>=0)setTimeout(()=>$("#pathway-detail").scrollIntoView(),100);
-
-/* compare: column highlight */
-$$("#cmp td,#cmp thead th").forEach(c=>{const col=c.cellIndex;if(!col)return;c.addEventListener("mouseenter",()=>$$("#cmp tr").forEach(r=>r.cells[col]&&r.cells[col].classList.add("hl")));c.addEventListener("mouseleave",()=>$$("#cmp .hl").forEach(x=>x.classList.remove("hl")))});
 
 if(!G||RM){}else{
  gsap.registerPlugin(ScrollTrigger);
@@ -423,15 +377,10 @@ if(!G||RM){}else{
  ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const v=s.getVelocity()/400;gsap.to(loopX,{timeScale:1+Math.abs(v),duration:.3,overwrite:true});gsap.to(loopX,{timeScale:1,duration:1,delay:.3})}});
 
  $$("h2").forEach(h=>{if(h.closest(".ph"))return;gsap.from(h.querySelectorAll(".m>span"),{yPercent:110,duration:1.1,stagger:.12,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 88%"}})});
- gsap.from(".finder>*",{opacity:0,y:24,stagger:.1,duration:.9,scrollTrigger:{trigger:".finder",start:"top 88%"}});
  /* cards arrive differently: the arch rises, the cut card slides in, the leaf unfurls */
  const EN=[{y:110,scaleY:.7,transformOrigin:"50% 100%"},{x:-140,skewX:-8,transformOrigin:"0 50%"},{scale:.55,rotation:14,transformOrigin:"100% 0"}];
  cards.forEach((c,i)=>gsap.from(c,{opacity:0,...EN[i],duration:1.2,delay:i*.14,ease:"power4.out",clearProps:"transform,opacity",scrollTrigger:{trigger:"#pc",start:"top 85%"}}));
  buildCards();
- gsap.from("#tl .tab",{opacity:0,x:-40,stagger:.1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#tl",start:"top 88%"}});
- pans.forEach(p=>gsap.to(p.querySelector(".pimg img"),{yPercent:-8,ease:"none",scrollTrigger:{trigger:p,start:"top bottom",end:"bottom top",scrub:true}}));
- gsap.from("#cmp tbody tr",{opacity:0,y:30,stagger:.12,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#cmp",start:"top 85%"}});
- gsap.from(".ins2",{opacity:0,y:30,duration:1,scrollTrigger:{trigger:".ins2",start:"top 92%"}});
  /* guard block grows from the bottom as you arrive */
  gsap.fromTo("#gd",{scale:.9,borderRadius:60},{scale:1,borderRadius:8,ease:"none",scrollTrigger:{trigger:"#gd",start:"top 100%",end:"top 45%",scrub:true}});
  gsap.from("#gd li,#gd .row",{opacity:0,x:40,stagger:.1,duration:.9,scrollTrigger:{trigger:"#gd",start:"top 60%"}});
