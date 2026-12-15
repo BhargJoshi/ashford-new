@@ -73,83 +73,46 @@ nav.nv.s{background:var(--c);border-bottom:1px solid var(--g)}nav.nv.h{transform
 .mq{background:var(--m);color:var(--c);overflow:hidden;padding:clamp(24px,4vw,56px) 0}
 .mq div{display:flex;width:max-content;font-weight:600;font-size:clamp(27px,3.7vw,50px);letter-spacing:-.015em;line-height:1;white-space:nowrap}
 .mq span{padding-right:.5em}.mq em{font-weight:400;color:var(--gd)}.mq b{color:var(--m);-webkit-text-stroke:0;margin:0 .35em}
-/* glance: pinned loop */
-.gl{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(100px,10vw,140px);padding-bottom:clamp(40px,5vw,70px)}
-.gl h2{margin-bottom:clamp(24px,4vw,50px)}
-.loop{display:grid;grid-template-columns:minmax(280px,.8fr) 1fr;gap:clamp(30px,6vw,100px);align-items:center}
-.ring{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto}
-.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ring .guide{fill:none;stroke:rgba(242,235,222,.18);stroke-width:1.5;stroke-dasharray:3 6}
-.ring .al{fill:none;stroke:var(--gd);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.3;transition:opacity .5s,stroke .5s}
-.ring .arc.on .al{opacity:1;stroke:var(--c)}.ring .arc.pa .al{opacity:.6}
-.ring .spin{transform-origin:200px 200px}
-.nd{position:absolute;left:var(--x);top:var(--y);width:46px;height:46px;margin:-23px;border-radius:50%;border:1.5px solid var(--c);background:var(--m);font:600 15px var(--f);color:var(--c);display:grid;place-items:center;cursor:pointer;transition:background .4s,color .4s,transform .5s cubic-bezier(.7,0,.2,1)}
-.nd.on{background:var(--c);color:var(--m);transform:scale(1.3)}
-.core{position:absolute;inset:26%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
-.core b{font-weight:600;font-size:clamp(20px,2.6vw,36px);letter-spacing:-.015em;line-height:1}.core span{font-weight:600;font-size:12px;letter-spacing:.08em;opacity:.7}
-.acc__item{border-top:1px solid rgba(242,235,222,.35)}.acc__item:last-child{border-bottom:1px solid rgba(242,235,222,.35)}
-.acc__btn{display:grid;grid-template-columns:50px 1fr auto 24px;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:clamp(16px,2vw,26px) 0;opacity:.55;transition:opacity .4s,padding .5s cubic-bezier(.7,0,.2,1)}
-.acc__idx{font-weight:600;font-size:14px}.acc__title{font-weight:600;font-size:clamp(22px,1.6vw,20px);letter-spacing:-.015em;line-height:1}
-.acc__tag{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:3px 10px;border-radius:99px}
-.acc__ic{position:relative;width:18px;height:18px}.acc__ic:before,.acc__ic:after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:currentColor;transition:transform .4s}.acc__ic:after{transform:rotate(90deg)}
-.acc__item.is-open .acc__btn{opacity:1;padding-left:12px}.acc__item.is-open .acc__ic:after{transform:rotate(0)}
-.acc__p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.7,0,.2,1)}.acc__item.is-open .acc__p{grid-template-rows:1fr}
-.acc__p>div{overflow:hidden}.acc__p p{padding:0 0 24px 64px;font-weight:400;font-size:19px;max-width:34ch}
-.ins{display:flex;align-items:center;gap:20px;margin-top:clamp(30px,4vw,56px);font-weight:600;font-size:clamp(22px,2.8vw,42px);letter-spacing:-.015em;line-height:1}
-.ins svg{flex:0 0 auto;width:clamp(36px,4vw,60px);height:auto}.ins .rg{fill:none;stroke:currentColor;stroke-width:1.5}.ins .faint{opacity:.3}.ins .dot{fill:currentColor;transform-origin:24px 24px;animation:pl 2.4s ease-in-out infinite}
-@keyframes pl{50%{transform:scale(1.5)}}
-/* elements: sticky head + body */
-.el{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,100px);align-items:start}
-.el__head{position:sticky;top:120px;display:grid;gap:26px;align-content:start}
-.el__body{display:grid;gap:clamp(20px,3vw,40px)}
-.tiles{display:grid;gap:12px}.tiles.t2{grid-template-columns:1fr 1fr}.tiles.t3{grid-template-columns:repeat(3,1fr)}
-.tile{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,34px);min-height:230px;border:1px solid currentColor;border-radius:8px;transition:background .5s,color .5s,border-color .5s;justify-content:space-between}
-.tile:hover{background:var(--m);color:var(--c);border-color:var(--m)}.dk .tile:hover,.xx .tile:hover{background:var(--c);color:var(--m);border-color:var(--c)}
-.tile h3{font-size:clamp(26px,2.8vw,42px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.tile p{font-weight:400;opacity:.85}.tile:hover .vi-disc{transform:rotate(-14deg) scale(1.08)}
-.frame{border:1px solid currentColor;border-radius:8px;padding:clamp(20px,2.6vw,34px)}
-.tag{display:inline-block;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:16px}
-.pool,.lanes{display:flex;flex-wrap:wrap;gap:8px;min-height:130px;align-content:flex-start}
-.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lane{display:flex;flex-direction:column;gap:8px;align-items:flex-start;border-top:2px solid currentColor;padding-top:12px}.lane>b{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.chip{font-weight:600;font-size:14px;padding:7px 14px;border:1px solid currentColor;border-radius:99px;line-height:1.2}
-.lane[data-l=now] .chip{background:var(--m);color:var(--c);border-color:var(--m)}.lane[data-l=noise] .chip{opacity:.45;text-decoration:line-through}.lane[data-l=monitor] .chip{border-style:dashed}
-.frame .btn{margin-top:20px}
-/* decision chain */
-.chain{position:relative;display:grid;gap:12px;padding-left:clamp(0px,1vw,10px)}
-.chain:before,.chain:after{content:"";position:absolute;left:28px;top:30px;bottom:30px;width:2px;background:rgba(242,235,222,.25)}
-.chain:after{background:var(--c);transform:scaleY(var(--p,0));transform-origin:50% 0}
-.chain li{position:relative;z-index:1;display:grid;grid-template-columns:58px 1fr;gap:22px;align-items:center;padding:14px 0}
-.chain .vi-disc{background:var(--x);transition:background .5s,color .5s}.chain li.on .vi-disc{background:var(--c);color:var(--x)}
-.chain h3{font-size:clamp(22px,1.7vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.chain .q{font-weight:400;opacity:.8;margin-top:4px;max-width:40ch}
-/* matrix */
-.mx{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch}
-.mx .cl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;display:flex;align-items:center}.mx .cl.c{justify-content:center}
-.mc{min-height:110px;border:1px solid currentColor;border-radius:6px;background:transparent;cursor:pointer;font-weight:600;font-size:clamp(18px,2vw,28px);letter-spacing:-.015em;padding:14px;text-align:left;transition:background .4s,color .4s}
-.mc:hover{background:rgba(242,235,222,.14)}.mc[aria-pressed=true]{background:var(--c);color:var(--m)}
-.mo{margin-top:22px;padding-top:18px;border-top:1px solid currentColor}.mo h3{font-size:clamp(22px,1.5vw,18px);font-weight:600;letter-spacing:-.015em}.mo p{margin-top:6px;font-weight:400;opacity:.85}
-/* applied */
-.ap{display:grid;grid-template-columns:minmax(200px,.4fr) 1fr;gap:clamp(20px,4vw,60px);align-items:start}
-.rail{display:grid;gap:8px}
-.tab{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;text-align:left;padding:16px 18px;border:1px solid var(--x);border-radius:8px;background:transparent;cursor:pointer;transition:background .4s,color .4s,padding .5s cubic-bezier(.7,0,.2,1)}
-.tab .n{width:36px;height:36px;padding:7px;border:1px solid currentColor;border-radius:50%}.tab .nm{font-weight:600;font-size:22px;letter-spacing:-.015em}.tab .sh{font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
-.tab:hover{background:rgba(18,6,10,.08)}.tab[aria-selected=true]{background:var(--m);color:var(--c);border-color:var(--m);padding-left:26px}
-.stage{background:var(--c);border-radius:8px;padding:clamp(24px,3.4vw,50px);min-height:440px}
-.stage [role=tabpanel]{display:grid;gap:20px;align-content:start}.stage [role=tabpanel][hidden]{display:none}
-.stage h3{font-size:clamp(22px,2.0vw,25px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.sit{font-weight:400;font-size:20px;max-width:40ch}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}.lb{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:block}.lb.mu{opacity:.5}
-.ticks li{padding:9px 0 9px 28px;border-top:1px solid rgba(18,6,10,.25);position:relative;font-weight:600}.ticks li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:2px solid var(--m);border-bottom:2px solid var(--m);transform:rotate(-45deg)}
-.ticks.mu li{opacity:.5;text-decoration:line-through}.ticks.mu li:before{border-color:var(--x);height:0;width:12px;border-left:0;transform:none;top:21px}
-.out{padding-top:16px;border-top:2px solid var(--x);font-weight:400}.out strong{font-weight:600}
-.rec>div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:11px 0;border-top:1px solid rgba(18,6,10,.25)}.rec dt{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}.rec dd{font-weight:600;font-size:18px}
-.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{font:600 14px var(--f);padding:8px 16px;border:1px solid var(--x);border-radius:99px;background:transparent;cursor:pointer;transition:background .3s,color .3s}.seg button[aria-pressed=true],.seg button:hover{background:var(--m);color:var(--c);border-color:var(--m)}
-.cs{font-weight:600;font-size:24px;letter-spacing:-.015em;margin-top:6px}
-.au>div{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:1px solid rgba(18,6,10,.25)}.au dt{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.au dd{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
-.meter{display:block;height:10px;background:rgba(18,6,10,.12);border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;background:var(--x);transform:scaleX(var(--v,0));transform-origin:0 50%;transition:transform .9s cubic-bezier(.7,0,.2,1),background .4s}.meter.oc i{background:var(--m)}
-.mv{font-weight:600;font-size:14px;min-width:120px;text-align:right}.vd{padding-top:14px;border-top:2px solid var(--x)}.vd strong{font-weight:600}
-.dis{font-weight:400;opacity:.75}
-/* practice */
-.sess li{position:relative;display:grid;grid-template-columns:64px 1fr 1fr 40px;gap:20px;align-items:center;padding:clamp(20px,2.6vw,34px) 0;border-bottom:1px solid rgba(18,6,10,.25);transition:padding .5s cubic-bezier(.7,0,.2,1),background .4s,color .4s}.sess li:first-child{border-top:1px solid rgba(18,6,10,.25)}
-.sess li:hover{padding-left:24px;padding-right:24px;background:var(--m);color:var(--c)}.sess h3{font-size:clamp(22px,2.7vw,38px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.sess p{font-weight:400;font-size:19px}.sess i{font-style:normal;font-size:28px;transition:transform .4s}.sess li:hover i{transform:rotate(-45deg)}
-.sess .vi-disc{width:48px;height:48px;padding:11px}
+/* steps */
+.sec{padding:clamp(56px,9vw,130px) var(--pad)}
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,3.4vw,44px)}
+.sh2 .lead{max-width:34ch;opacity:.85}
+.s4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,16px)}
+.s4 li{display:flex;flex-direction:column;gap:10px;padding:clamp(16px,2vw,26px);border:1px solid currentColor;border-radius:8px;transition:background .45s,color .45s,border-color .45s}
+.s4 li:hover{background:var(--c);color:var(--m);border-color:var(--c)}
+.s4 .n{font-weight:600;font-size:13px;opacity:.7}
+.s4 h3{font-size:clamp(24px,2.6vw,38px)}
+.s4 p{font-weight:400;opacity:.9;font-size:clamp(14px,1.2vw,17px);line-height:1.35}
+.s4 .g{margin-top:auto;padding-top:10px;border-top:1px solid currentColor;font-size:clamp(12px,1vw,14px);opacity:.75;line-height:1.3}.s4 .g b{font-weight:600}
+/* session flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--x);border-radius:8px;overflow:hidden}
+.flow li{position:relative;display:flex;flex-direction:column;gap:8px;padding:clamp(18px,2vw,28px);border-left:1px solid var(--x);transition:background .45s,color .45s}
+.flow li:first-child{border-left:0}
+.flow li:hover{background:var(--m);color:var(--c)}
+.flow .n{font-weight:600;font-size:13px;opacity:.6}
+.flow h3{font-size:clamp(20px,1.9vw,28px)}.flow h3 em{color:var(--m);font-style:normal;transition:color .45s}.flow li:hover h3 em{color:var(--c)}
+.flow p{font-weight:400;font-size:clamp(14px,1.2vw,17px);line-height:1.35;opacity:.85}
+.flow li.you{background:var(--x);color:var(--c)}.flow li.you h3 em{color:var(--c)}
+.note2{margin-top:clamp(14px,2vw,22px);font-weight:400;opacity:.8;max-width:52ch}
+/* plan + review */
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,32px);align-items:stretch}
+.pr>div{border:1px solid currentColor;border-radius:8px;padding:clamp(18px,2.4vw,32px);display:flex;flex-direction:column}
+.pr .tg2{font-weight:600;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.015em;margin-bottom:12px}
+.pr .tg2 small{display:block;font-weight:400;font-size:14px;opacity:.7;margin-top:2px;letter-spacing:0}
+.sheet>div{display:grid;grid-template-columns:clamp(88px,26%,130px) 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(242,235,222,.3)}
+.sheet dt{font-weight:600;font-size:13px;opacity:.7;padding-top:2px}.sheet dd{font-weight:400;font-size:clamp(14px,1.2vw,16px);line-height:1.35}
+.mx2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mx2 button{min-height:78px;border:1px solid currentColor;border-radius:6px;background:transparent;cursor:pointer;font-weight:600;font-size:clamp(14px,1.3vw,17px);line-height:1.2;padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:background .3s,color .3s}
+.mx2 button small{font-weight:400;font-size:12px;opacity:.75}
+.mx2 button:hover{background:rgba(242,235,222,.14)}.mx2 button[aria-pressed=true]{background:var(--c);color:var(--m)}
+.mx2 .ax{font-weight:600;font-size:12px;opacity:.7;margin:0 0 8px}
+.vrd{margin-top:14px;padding-top:12px;border-top:1px solid currentColor;min-height:84px}.vrd h4{font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.015em}.vrd p{margin-top:4px;font-weight:400;font-size:15px;line-height:1.4;opacity:.9}
+.pt{display:none}
+/* practise */
+.p3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,16px)}
+.p3 li{display:flex;flex-direction:column;gap:8px;padding:clamp(14px,2vw,28px);border:1px solid var(--x);border-radius:8px;transition:background .45s,color .45s}
+.p3 li:hover{background:var(--m);color:var(--c);border-color:var(--m)}
+.p3 .n{font-weight:600;font-size:13px;opacity:.6}.p3 h3{font-size:clamp(18px,2.2vw,32px)}.p3 p{font-weight:400;font-size:clamp(13px,1.2vw,17px);line-height:1.35;opacity:.85}
 /* cta: circle reveal */
 .end{--cr:0;clip-path:circle(calc(var(--cr)*1%) at 50% 100%);background:var(--m);color:var(--c);padding:clamp(100px,13vw,200px) var(--pad) clamp(70px,9vw,120px);text-align:center}
 .end h2{font-size:clamp(30px,5.0vw,76px);margin:0 auto clamp(36px,5vw,64px);max-width:11em}
@@ -163,11 +126,13 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px;background:var(--c);color:var(--m)}
 nav.nv:has(.links.open){color:var(--c)}
 .hero{grid-template-columns:1fr;padding-top:130px;align-items:start;align-content:start;min-height:auto;padding-bottom:clamp(40px,8vw,80px)}.art{order:2;margin-top:12px}
-.gl{min-height:0;padding-top:80px}.loop{grid-template-columns:1fr}.acc__btn{grid-template-columns:34px 1fr 20px}.acc__tag{display:none}.acc__p p{padding-left:48px}
-.el{grid-template-columns:1fr}.el__head{position:static}.tiles.t2,.tiles.t3{grid-template-columns:1fr}.lanes{grid-template-columns:1fr}
-.ap{grid-template-columns:1fr}.rail{grid-template-columns:1fr 1fr}.tab{grid-template-columns:30px 1fr}.tab .sh{display:none}.cols{grid-template-columns:1fr}.rec>div,.au>div{grid-template-columns:1fr}
-.sess li{grid-template-columns:48px 1fr 30px}.sess p{grid-column:2}.sess i{grid-row:1;grid-column:3}
-.fg{grid-template-columns:1fr}}
+.fg{grid-template-columns:1fr}
+.hero{padding-top:96px;padding-bottom:28px;gap:8px}.hero .lead{margin-top:16px;padding-top:12px}.art{margin-top:0;max-width:340px;margin-inline:auto}
+.s4{grid-template-columns:1fr 1fr}.s4 .g{display:none}
+.flow{grid-template-columns:1fr}.flow li{display:grid;grid-template-columns:34px 1fr;gap:2px 8px;padding:13px 16px;border-left:0;border-top:1px solid var(--x)}.flow li:first-child{border-top:0}.flow .n{grid-row:1/3}.flow p{grid-column:2}
+.pr{grid-template-columns:1fr}.pr>div[hidden]{display:none}.pt{display:flex;gap:6px;margin-bottom:10px}
+.pt button{flex:1;font:600 14px var(--f);padding:10px 8px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}.pt button[aria-selected=true]{background:var(--c);color:var(--m)}
+.p3{gap:6px}.p3 li{padding:12px 10px}.p3 h3{font-size:16px}.p3 p{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -208,180 +173,62 @@ nav.nv:has(.links.open){color:var(--c)}
 
 <div class="mq" aria-hidden="true"><div id="m1"></div></div>
 
-<section class="sec dk gl" id="glance" aria-labelledby="glance-title">
-  <h2 id="glance-title"><span class="m"><span>Four steps.</span></span><span class="m"><span><em>Every trade.</em></span></span></h2>
-  <div class="loop">
-    <div class="ring" id="ring">
-      <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g class="spin" id="spin">
-        <circle class="guide" cx="200" cy="200" r="142"/>
-        <g class="arc" data-a="0"><path class="al" d="M241.5 64.2 A142 142 0 0 1 335.8 158.5"/><path class="al" d="M337.2 149.6 L335.8 158.5 L329.7 151.9"/></g>
-        <g class="arc" data-a="1"><path class="al" d="M335.8 241.5 A142 142 0 0 1 241.5 335.8"/><path class="al" d="M250.4 337.2 L241.5 335.8 L248.1 329.7"/></g>
-        <g class="arc" data-a="2"><path class="al" d="M158.5 335.8 A142 142 0 0 1 64.2 241.5"/><path class="al" d="M62.8 250.4 L64.2 241.5 L70.3 248.1"/></g>
-        <g class="arc" data-a="3"><path class="al" d="M64.2 158.5 A142 142 0 0 1 158.5 64.2"/><path class="al" d="M149.6 62.8 L158.5 64.2 L151.9 70.3"/></g></g>
-      </svg>
-      <button class="nd" type="button" tabindex="-1" aria-hidden="true" data-i="0" style="--x:50%;--y:14.5%">1</button><button class="nd" type="button" tabindex="-1" aria-hidden="true" data-i="1" style="--x:85.5%;--y:50%">2</button><button class="nd" type="button" tabindex="-1" aria-hidden="true" data-i="2" style="--x:50%;--y:85.5%">3</button><button class="nd" type="button" tabindex="-1" aria-hidden="true" data-i="3" style="--x:14.5%;--y:50%">4</button>
-      <div class="core" aria-hidden="true"><b id="ct">Reading the market</b><span id="cc">01 / 04</span></div>
+<section class="sec dk" id="steps" aria-labelledby="st-t">
+  <div class="sh2"><h2 id="st-t"><span class="m"><span>Four steps.</span></span><span class="m"><span><em>Every trade.</em></span></span></h2><p class="lead">The same loop, whether you trade gold or an Indian index.</p></div>
+  <ol class="s4">
+    <li><span class="n">01</span><h3>Read</h3><p>Look at the chart. Keep only what matters right now.</p><span class="g"><b>You get:</b> a short list and a clear view of the market.</span></li>
+    <li><span class="n">02</span><h3>Decide</h3><p>Pick your entry, and your exit if you are wrong.</p><span class="g"><b>You get:</b> a plan you can check later.</span></li>
+    <li><span class="n">03</span><h3>Act</h3><p>Stick to the plan, not your mood.</p><span class="g"><b>You get:</b> a trade that matches the plan.</span></li>
+    <li><span class="n">04</span><h3>Review</h3><p>Check how you decided, not just if you won.</p><span class="g"><b>You get:</b> one thing to fix next time.</span></li>
+  </ol>
+</section>
+
+<section class="sec" id="session" aria-labelledby="se-t">
+  <div class="sh2"><h2 id="se-t"><span class="m"><span>How a session</span></span><span class="m"><span><em>runs.</em></span></span></h2><p class="lead">Live on Zoom, about 1.5 to 2 hours. Same flow every time.</p></div>
+  <ol class="flow">
+    <li><span class="n">01</span><h3>Cold <em>Case</em></h3><p>A real past trade. Just the facts, no spoilers.</p></li>
+    <li><span class="n">02</span><h3>We <em>explain</em></h3><p>Why each move made sense, and what to look for.</p></li>
+    <li><span class="n">03</span><h3>I solve <em>one</em></h3><p>A fresh case. I solve it live, start to finish.</p></li>
+    <li><span class="n">04</span><h3>You pick <em>the end</em></h3><p>I solve it. You decide the last step.</p></li>
+    <li class="you"><span class="n">05</span><h3>You solve <em>one</em></h3><p>A full case, on your own Commit Sheet.</p></li>
+  </ol>
+  <p class="note2">We start with the case, not the lecture. So you see why a topic matters before you hear about it.</p>
+</section>
+
+<section class="sec xx" id="plan" aria-labelledby="pl-t">
+  <div class="sh2"><h2 id="pl-t"><span class="m"><span>Plan first.</span></span><span class="m"><span><em>Review after.</em></span></span></h2><p class="lead">Two simple tools you use on every trade.</p></div>
+  <div class="pt" role="tablist" aria-label="Plan or review"><button type="button" role="tab" id="pt0" aria-selected="true" aria-controls="pp0">Commit Sheet</button><button type="button" role="tab" id="pt1" aria-selected="false" aria-controls="pp1">Review</button></div>
+  <div class="pr">
+    <div id="pp0" role="tabpanel" aria-labelledby="pt0">
+      <p class="tg2">The Commit Sheet<small>Five lines, written before you trade. Example below.</small></p>
+      <dl class="sheet">
+        <div><dt>Idea</dt><dd>Price closes above its recent range, and many stocks rise with it.</dd></div>
+        <div><dt>Must be true</dt><dd>Most stocks agree. The policy news is as expected.</dd></div>
+        <div><dt>If wrong</dt><dd>The breakout fails and price falls back.</dd></div>
+        <div><dt>Confidence</dt><dd>Medium. Big news is due, so I keep the size small.</dd></div>
+        <div><dt>Exit point</dt><dd>The day closes back inside the range.</dd></div>
+      </dl>
     </div>
-    <div>
-      <div class="acc" id="acc">
-        <div class="acc__item is-open" data-i="0"><h3><button class="acc__btn" type="button" id="g-t0" aria-expanded="true" aria-controls="g-p0"><span class="acc__idx">01</span><span class="acc__title">Reading the market</span><span class="acc__tag">Read</span><span class="acc__ic" aria-hidden="true"></span></button></h3><div class="acc__p" id="g-p0" role="region" aria-labelledby="g-t0"><div><p>Look at the chart. Keep only what matters right now.</p></div></div></div>
-        <div class="acc__item" data-i="1"><h3><button class="acc__btn" type="button" id="g-t1" aria-expanded="false" aria-controls="g-p1"><span class="acc__idx">02</span><span class="acc__title">Making the call</span><span class="acc__tag">Decide</span><span class="acc__ic" aria-hidden="true"></span></button></h3><div class="acc__p" id="g-p1" role="region" aria-labelledby="g-t1"><div><p>Make your plan. Decide what would prove you wrong.</p></div></div></div>
-        <div class="acc__item" data-i="2"><h3><button class="acc__btn" type="button" id="g-t2" aria-expanded="false" aria-controls="g-p2"><span class="acc__idx">03</span><span class="acc__title">Acting on it</span><span class="acc__tag">Act</span><span class="acc__ic" aria-hidden="true"></span></button></h3><div class="acc__p" id="g-p2" role="region" aria-labelledby="g-t2"><div><p>Take the trade. Your risk is fixed before you enter.</p></div></div></div>
-        <div class="acc__item" data-i="3"><h3><button class="acc__btn" type="button" id="g-t3" aria-expanded="false" aria-controls="g-p3"><span class="acc__idx">04</span><span class="acc__title">Learning from it</span><span class="acc__tag">Review</span><span class="acc__ic" aria-hidden="true"></span></button></h3><div class="acc__p" id="g-p3" role="region" aria-labelledby="g-t3"><div><p>Check how you decided, not just if you won. Then get better.</p></div></div></div>
+    <div id="pp1" role="tabpanel" aria-labelledby="pt1" hidden>
+      <p class="tg2">The Review<small>Judge the plan, not just the result. Tap a box.</small></p>
+      <div class="mx2" id="mx2">
+        <button type="button" aria-pressed="true" data-t="Stay the course" data-x="Good plan, good result. Keep doing this.">Good plan<small>Good result</small></button>
+        <button type="button" aria-pressed="false" data-t="Stay the course" data-x="Good plan, bad result. That happens. Do not change a good plan.">Good plan<small>Bad result</small></button>
+        <button type="button" aria-pressed="false" data-t="Do not copy it" data-x="Weak plan, lucky result. Do not repeat it.">Weak plan<small>Good result</small></button>
+        <button type="button" aria-pressed="false" data-t="Fix your thinking" data-x="Weak plan, bad result. Find the gap in your idea.">Weak plan<small>Bad result</small></button>
       </div>
-      <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Each trade makes the next one easier.</span></p>
+      <div class="vrd" aria-live="polite"><h4 id="vt">Stay the course</h4><p id="vx">Good plan, good result. Keep doing this.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="intelligence" aria-labelledby="mi-title">
-  <div class="el">
-    <header class="el__head">
-      <span class="vi-disc lg" aria-hidden="true"><svg class="vi" viewBox="0 0 48 48" focusable="false"><g class="a"><path d="M24 8 42 17 24 26 6 17z"/></g><path d="m6 24 18 9 18-9"/><path d="m6 31 18 9 18-9"/></svg></span>
-      <h2 id="mi-title"><span class="m"><span>See the whole road,</span></span><span class="m"><span><em>then what matters.</em></span></span></h2>
-      <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Good reading is mostly deciding what to ignore.</span></p>
-    </header>
-    <div class="el__body">
-      <ul class="tiles t2">
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g class="a"><path d="M24 8 42 17 24 26 6 17z"/></g><path d="m6 24 18 9 18-9"/><path d="m6 31 18 9 18-9"/></svg></span><div><h3>Context</h3><p>Is the market rising, falling or stuck?</p></div></li>
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 14h36M6 24h36M6 34h36"/><circle cx="17" cy="14" r="3.2" fill="var(--c)"/><g class="a"><circle cx="31" cy="24" r="3.2" fill="var(--c)"/></g><circle cx="22" cy="34" r="3.2" fill="var(--c)"/></svg></span><div><h3>Key factors</h3><p>The few things moving it today.</p></div></li>
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 38h9V28h10V18h10V9h9"/><g class="a"><path d="M5 18h38" stroke-dasharray="2 4"/></g></svg></span><div><h3>Structure</h3><p>Levels where price has turned before.</p></div></li>
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g class="a"><path d="M7 12h34" stroke-width="3.4"/></g><path d="M7 24h24"/><path d="M7 36h12"/></svg></span><div><h3>Priorities</h3><p>What to watch. What to ignore.</p></div></li>
-      </ul>
-      <div class="frame" id="prio">
-        <span class="tag">Illustrative</span>
-        <div id="pv" aria-live="polite"></div>
-        <button class="btn" type="button" id="pt" aria-pressed="false">Pick what matters</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec xx" id="decision" aria-labelledby="dq-title">
-  <div class="el">
-    <header class="el__head">
-      <span class="vi-disc lg" aria-hidden="true"><svg class="vi" viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="26" r="15"/><circle cx="24" cy="26" r="8"/><g class="a"><path d="M42 6 25.5 22.5M35 6h7v7"/></g></svg></span>
-      <h2 id="dq-title"><span class="m"><span>A plan you can</span></span><span class="m"><span><em>check later.</em></span></span></h2>
-      <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Five lines, written before you trade. Skip one and it is just a guess.</span></p>
-    </header>
-    <div class="el__body">
-      <ol class="chain" id="chain" aria-label="A decision record, with a worked example">
-        <li><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="15"/><circle cx="24" cy="26" r="8"/><g class="a"><path d="M42 6 25.5 22.5M35 6h7v7"/></g></svg></span><div><h3>Idea</h3><p class="q">The price closes above its recent range, and many stocks are rising with it.</p></div></li>
-        <li><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="7" y="8" width="10" height="10" rx="2"/><rect x="7" y="29" width="10" height="10" rx="2"/><g class="a"><path d="m9.5 13 2.2 2.2 4-4.4"/></g><path d="M24 13h17M24 34h17"/><path d="M24 24h12" opacity=".5"/></svg></span><div><h3>Must be true</h3><p class="q">Most stocks agree. The policy news is as expected.</p></div></li>
-        <li><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g class="af"><circle cx="8" cy="24" r="2.6"/></g><path d="M10.6 24H20m0 0 15-12m-15 12h15m-15 0 15 12"/><g class="a"><circle cx="38" cy="11" r="2.4"/></g><circle cx="38" cy="24" r="2.4"/><circle cx="38" cy="37" r="2.4"/></svg></span><div><h3>If wrong</h3><p class="q">The breakout fails and price falls back.</p></div></li>
-        <li><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34a17 17 0 0 1 34 0"/><g class="a"><path d="m24 34 9-13"/></g><circle cx="24" cy="34" r="2.6"/><path d="M12 38h24" opacity=".5"/></svg></span><div><h3>Confidence</h3><p class="q">Medium. Big news is due, so I keep the size small.</p></div></li>
-        <li><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 30h38" stroke-dasharray="3 3"/><path d="M5 12 15 18l7-5 8 17"/><g class="a"><circle cx="35" cy="30" r="6"/><path d="m32.4 27.4 5.2 5.2m0-5.2-5.2 5.2"/></g></svg></span><div><h3>Exit point</h3><p class="q">The day closes back inside the range.</p></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="execution" aria-labelledby="ex-title">
-  <div class="el">
-    <header class="el__head">
-      <span class="vi-disc lg" aria-hidden="true"><svg class="vi" viewBox="0 0 48 48" focusable="false"><path d="M5 24h26m-9-9 9 9-9 9"/><g class="a"><circle cx="39" cy="24" r="4"/></g></svg></span>
-      <h2 id="ex-title"><span class="m"><span>Act on the plan,</span></span><span class="m"><span><em>not your mood.</em></span></span></h2>
-      <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Your plan decides. Your nerves do not.</span></p>
-    </header>
-    <div class="el__body">
-      <ul class="tiles t2">
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24h26m-9-9 9 9-9 9"/><g class="a"><circle cx="39" cy="24" r="4"/></g></svg></span><div><h3>From chart to trade</h3><p>Clear steps you can follow.</p></div></li>
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6 38 11v12c0 9-6 15-14 19C16 38 10 32 10 23V11z"/><g class="a"><path d="m17.5 24 5 5 8-9"/></g></svg></span><div><h3>Risk first</h3><p>How much to risk and where to exit, set before you enter.</p></div></li>
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M3 26h9l4-12 7 24 5-18 3 6h14"/><g class="a"><circle cx="39" cy="26" r="1.6" fill="currentColor"/></g></svg></span><div><h3>Hesitation</h3><p>What you will do when you feel unsure, decided in advance.</p></div></li>
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M38 24a14 14 0 1 1-4.6-10.4"/><path d="M36 7v8h-8"/><g class="a"><circle cx="24" cy="24" r="3"/></g></svg></span><div><h3>Process</h3><p>The plan beats the urge.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="sec dk" id="review" aria-labelledby="rv-title">
-  <div class="el">
-    <header class="el__head">
-      <span class="vi-disc lg" aria-hidden="true"><svg class="vi" viewBox="0 0 48 48" focusable="false"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11"/><g class="a"><path d="m16 21 4 4 6-7"/></g></svg></span>
-      <h2 id="rv-title"><span class="m"><span>Judge the decision,</span></span><span class="m"><span><em>not just the result.</em></span></span></h2>
-      <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>A good decision can still lose. A bad one can still win.</span></p>
-    </header>
-    <div class="el__body">
-      <ul class="tiles t3">
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11"/><g class="a"><path d="m16 21 4 4 6-7"/></g></svg></span><div><h3>Trade reviews</h3><p>Look back at every trade.</p></div></li>
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="11" y="9" width="26" height="33" rx="3"/><path d="M19 9V6h10v3"/><g class="a"><path d="m17 21 3 3 5-6M17 33l3 3 5-6"/></g><path d="M29 21h4M29 33h4"/></svg></span><div><h3>Plan checks</h3><p>Did you do what you planned?</p></div></li>
-        <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 20a14 14 0 0 1 25-5"/><path d="M36 8v8h-8"/><path d="M38 28a14 14 0 0 1-25 5"/><path d="M12 40v-8h8"/><g class="a"><circle cx="24" cy="24" r="2.4"/></g></svg></span><div><h3>Feedback loops</h3><p>What you learn feeds the next trade.</p></div></li>
-      </ul>
-      <div class="frame" id="mxw">
-        <span class="tag">Tap a box</span>
-        <div class="mx">
-          <span></span><span class="cl c">Good result</span><span class="cl c">Poor result</span>
-          <span class="cl">Strong plan</span>
-          <button class="mc" type="button" aria-pressed="false" data-t="Repeat" data-x="Good plan, good result. Keep doing this.">Repeat</button>
-          <button class="mc" type="button" aria-pressed="true" data-t="Stay the course" data-x="Good plan, bad result. That happens. Do not change a good plan.">Stay the course</button>
-          <span class="cl">Weak plan</span>
-          <button class="mc" type="button" aria-pressed="false" data-t="Do not copy" data-x="Weak plan, lucky result. Do not copy it.">Do not copy</button>
-          <button class="mc" type="button" aria-pressed="false" data-t="Fix your thinking" data-x="Weak plan, poor result. Find the gap in your idea.">Fix your thinking</button>
-        </div>
-        <div class="mo" aria-live="polite"><h3 id="mt">Stay the course</h3><p id="mtx">Good decision, bad result. That happens. Do not change a good plan.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec gg" id="applied-example" aria-labelledby="applied-title">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,60px);border-bottom:1px solid var(--x);padding-bottom:26px">
-    <h2 id="applied-title"><span class="m"><span>Thinking it through</span></span><span class="m"><span><em>before the result.</em></span></span></h2>
-    <p class="dis">An example only. Not a trade tip.</p>
-  </div>
-  <div class="ap" id="ap">
-    <div class="rail" role="tablist" aria-label="Steps of the worked example" aria-orientation="vertical">
-      <button class="tab" role="tab" type="button" id="ap-t0" aria-selected="true" aria-controls="ap-p0"><span class="n"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g class="a"><path d="M24 8 42 17 24 26 6 17z"/></g><path d="m6 24 18 9 18-9"/><path d="m6 31 18 9 18-9"/></svg></span><span class="nm">Read</span><span class="sh">Look</span></button>
-      <button class="tab" role="tab" type="button" id="ap-t1" aria-selected="false" aria-controls="ap-p1" tabindex="-1"><span class="n"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="26" r="15"/><circle cx="24" cy="26" r="8"/><g class="a"><path d="M42 6 25.5 22.5M35 6h7v7"/></g></svg></span><span class="nm">Decide</span><span class="sh">Plan</span></button>
-      <button class="tab" role="tab" type="button" id="ap-t2" aria-selected="false" aria-controls="ap-p2" tabindex="-1"><span class="n"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24h26m-9-9 9 9-9 9"/><g class="a"><circle cx="39" cy="24" r="4"/></g></svg></span><span class="nm">Act</span><span class="sh">Trade</span></button>
-      <button class="tab" role="tab" type="button" id="ap-t3" aria-selected="false" aria-controls="ap-p3" tabindex="-1"><span class="n"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11"/><g class="a"><path d="m16 21 4 4 6-7"/></g></svg></span><span class="nm">Review</span><span class="sh">Learn</span></button>
-    </div>
-    <div class="stage">
-      <div role="tabpanel" id="ap-p0" aria-labelledby="ap-t0" tabindex="0">
-        <h3>1 &middot; Read</h3><p class="sit">A market index near its highest point. An interest rate decision in two days.</p>
-        <div class="cols"><div><span class="lb">What matters</span><ul class="ticks"><li>What people expect on interest rates</li><li>How many stocks are rising</li><li>How price behaves near the high</li></ul></div><div><span class="lb mu">What does not</span><ul class="ticks mu"><li>Targets from social media</li><li>Headlines that do not matter</li><li>Opinions with no reasons</li></ul></div></div>
-        <p class="out"><strong>You get:</strong> a short list of what matters, and a clear view of the mood of the market.</p>
-      </div>
-      <div role="tabpanel" id="ap-p1" aria-labelledby="ap-t1" tabindex="0" hidden>
-        <h3>2 &middot; Decide</h3><p class="sit">The trader writes the plan down before acting.</p>
-        <dl class="rec"><div><dt>Idea</dt><dd>The price closes above its recent range, and many stocks are rising with it.</dd></div><div><dt>Must be true</dt><dd>Breadth confirms. Policy does not surprise.</dd></div><div><dt>If wrong</dt><dd>The breakout fails and price falls back.</dd></div><div><dt>Confidence</dt><dd>Moderate. Event risk caps it.</dd></div><div><dt>Exit point</dt><dd>The day closes back inside the range.</dd></div></dl>
-        <p class="out"><strong>You get:</strong> a plan you can check later, and a clear exit if you are wrong.</p>
-      </div>
-      <div role="tabpanel" id="ap-p2" aria-labelledby="ap-t2" tabindex="0" hidden>
-        <h3>3 &middot; Act</h3><p class="sit">The conditions are met, or they are not. The plan answers first.</p>
-        <ul class="ticks"><li>Size the trade by how far your exit is.</li><li>Enter only if your written conditions are met.</li><li>If you hesitate, the plan decides.</li></ul>
-        <p class="out"><strong>You get:</strong> a trade that matches the plan, even when you feel nervous.</p>
-      </div>
-      <div role="tabpanel" id="ap-p3" aria-labelledby="ap-t3" tabindex="0" hidden>
-        <h3>4 &middot; Review</h3><p class="sit">Check three things separately: the thinking, the follow-through, the result.</p>
-        <div class="seg" role="group" aria-label="Choose an outcome"><button type="button" aria-pressed="true" data-case="0">Price holds above</button><button type="button" aria-pressed="false" data-case="1">Price falls back</button></div>
-        <p class="cs" id="cs">Price holds above the range</p>
-        <dl class="au">
-          <div><dt>Thinking</dt><dd><span class="meter"><i id="m-r"></i></span><span class="mv" id="v-r">Strong</span></dd></div>
-          <div><dt>Follow-through</dt><dd><span class="meter"><i id="m-e"></i></span><span class="mv" id="v-e">As planned</span></dd></div>
-          <div><dt>Result</dt><dd><span class="meter oc"><i id="m-o"></i></span><span class="mv" id="v-o">Win</span></dd></div>
-        </dl>
-        <p class="vd" aria-live="polite"><strong>Verdict.</strong> <span id="vd"></span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="practice" aria-labelledby="practice-title">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,60px)">
-    <h2 id="practice-title"><span class="m"><span>Where you</span></span><span class="m"><span><em>practise it.</em></span></span></h2>
-  </div>
-  <ul class="tiles t3" style="margin-bottom:clamp(40px,6vw,90px)">
-    <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M19 6h10M21 6v14L9 39a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 39L27 20V6"/><g class="a"><path d="M14 32h20"/></g></svg></span><div><h3>Decision Labs</h3><p>We study the thinking, not the guess.</p></div></li>
-    <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11"/><g class="a"><path d="m16 21 4 4 6-7"/></g></svg></span><div><h3>Trade Autopsies</h3><p>Thinking, action and result, looked at one by one.</p></div></li>
-    <li class="tile"><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="m9 39 2.5-9.5L32 9l7 7-20.5 20.5z"/><g class="a"><path d="m28 13 7 7"/></g></svg></span><div><h3>Guided practice</h3><p>Practice with feedback.</p></div></li>
+<section class="sec" id="practice" aria-labelledby="pr-t">
+  <div class="sh2"><h2 id="pr-t"><span class="m"><span>Where you</span></span><span class="m"><span><em>practise it.</em></span></span></h2><p class="lead">We practise on gold (XAUUSD) and Indian indices.</p></div>
+  <ul class="p3">
+    <li><span class="n">01</span><h3>Live sessions</h3><p>Daily classes on Zoom, with cases you solve.</p></li>
+    <li><span class="n">02</span><h3>Weekend practice</h3><p>Practice only. No theory.</p></li>
+    <li><span class="n">03</span><h3>Written review</h3><p>Every plan checked, in writing.</p></li>
   </ul>
-  <ul class="sess ch" id="sess">
-    <li><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M3 24c6-10 12-14 21-14s15 4 21 14c-6 10-12 14-21 14S9 34 3 24z"/><g class="a"><circle cx="24" cy="24" r="6"/></g><circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/></svg></span><h3>Market Readers</h3><p>Live classes, guided practice, regular checks.</p><i aria-hidden="true">→</i></li>
-    <li><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g class="af"><circle cx="24" cy="24" r="3.6"/></g><g class="a"><path d="M16.5 16.5a10.6 10.6 0 0 0 0 15M31.5 16.5a10.6 10.6 0 0 1 0 15"/></g><path d="M10.5 10.5a19 19 0 0 0 0 27M37.5 10.5a19 19 0 0 1 0 27" opacity=".55"/></svg></span><h3>Market Operators</h3><p>Daily live trading with help on risk.</p><i aria-hidden="true">→</i></li>
-    <li><span class="vi-disc"><svg class="vi" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><g class="a"><circle cx="24" cy="24" r="3.4"/></g><circle cx="39" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg></span><h3>Capital Thinkers</h3><p>Strategy talks and portfolio planning.</p><i aria-hidden="true">→</i></li>
-  </ul>
-  <p class="ins"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="rg faint" cx="24" cy="24" r="21"/><circle class="rg" cx="24" cy="24" r="11"/><circle class="dot" cx="24" cy="24" r="3.6"/></svg><span>Practice turns what you know into what you do.</span></p>
 </section>
 
 <section class="end" id="next" aria-labelledby="next-title">
@@ -422,39 +269,17 @@ const cyc=()=>{lbls.forEach((l,i)=>l.classList.toggle("on",i===li));hnd.forEach(
  const a=turn*90;if(G&&!RM)gsap.to("#orb",{rotation:a,svgOrigin:"280 225",duration:1.1,ease:"power2.inOut"});else $("#orb").setAttribute("transform","rotate("+a+" 280 225)");
  li=(li+1)%lbls.length;turn++};cyc();setInterval(cyc,2200);
 
-/* loop: ring + accordion */
-const items=$$("#acc .acc__item"),arcs=$$(".ring .arc"),nds=$$(".nd"),TT=["Reading the market","Making the call","Acting on it","Learning from it"];
-let cur=-1,pinST=null;
-const setA=i=>{if(i===cur)return;cur=i;
- items.forEach((it,k)=>{const o=k===i;it.classList.toggle("is-open",o);it.querySelector("button").setAttribute("aria-expanded",o)});
- arcs.forEach((a,k)=>{a.classList.toggle("on",k===i);a.classList.toggle("pa",k<i)});hnd.forEach((n,k)=>n.classList.toggle("on",k===i));
- $("#ct").textContent=TT[i];$("#cc").textContent=`0${i+1} / 04`;if(G&&!RM)gsap.fromTo("#ct",{opacity:0,y:10},{opacity:1,y:0,duration:.5,ease:"power3.out"})};
-const pick=i=>{if(pinST&&pinST.isActive&&window.lenis){lenis.scrollTo(pinST.start+(i+.5)/4*(pinST.end-pinST.start),{duration:1.2})}else setA(i)};
-items.forEach((it,i)=>it.querySelector("button").addEventListener("click",()=>pick(i)));hnd.forEach((n,i)=>n.addEventListener("click",()=>pick(i)));setA(0);
-
-/* prioritize demo */
-const PR=[["now","Matters now",["What people expect on interest rates","Market breadth","Behaviour at the range high"]],["monitor","Monitor",["Policy event date","Sector rotation","Positioning data"]],["noise","Noise",["Targets from social media","Single-candle headlines"]]];
-const ALL=[...PR[0][2],...PR[2][2],...PR[1][2]].sort((a,b)=>a.length*7%5-b.length*7%5);
-const rp=()=>{const b=$("#pt"),s=b.getAttribute("aria-pressed")==="true";
- $("#pv").innerHTML=s?'<div class="lanes">'+PR.map(p=>`<div class="lane" data-l="${p[0]}"><b>${p[1]}</b>${p[2].map(c=>`<span class="chip">${c}</span>`).join("")}</div>`).join("")+"</div>":'<div class="pool">'+ALL.map(c=>`<span class="chip">${c}</span>`).join("")+"</div>";
- b.textContent=s?"Reset":"Pick what matters";if(G&&!RM)gsap.from("#pv .chip",{opacity:0,y:16,scale:.9,stagger:.05,duration:.5,ease:"power3.out"})};
-$("#pt").onclick=()=>{const b=$("#pt");b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");rp()};
-(()=>{$("#pv").innerHTML='<div class="pool">'+ALL.map(c=>`<span class="chip">${c}</span>`).join("")+"</div>"})();
-
-/* review matrix */
-$$(".mc").forEach(c=>c.addEventListener("click",()=>{$$(".mc").forEach(x=>x.setAttribute("aria-pressed",x===c));$("#mt").textContent=c.dataset.t;$("#mtx").textContent=c.dataset.x;swap(".mo")}));
-
-/* worked example tabs */
-const tabs=$$(".tab"),pans=$$("#ap [role=tabpanel]");
-const sel=(i,f)=>{tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);t.tabIndex=k===i?0:-1});pans.forEach((p,k)=>p.hidden=k!==i);if(f)tabs[i].focus();swap(pans[i]);if(i===3)cs(+($$(".seg [aria-pressed=true]")[0]||{dataset:{case:0}}).dataset.case,true)};
-tabs.forEach((t,i)=>{t.addEventListener("click",()=>sel(i));t.addEventListener("keydown",e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel((i+k+tabs.length)%tabs.length,true)}})});
-const CS=[{t:"Price holds above the range",r:["Strong",1],e:["As planned",1],o:["Win",1],v:"Note what worked. A win does not prove your thinking was right."},{t:"Price falls back into the range",r:["Strong",1],e:["Exited as planned",1],o:["Loss",.3],v:"A small loss you planned for, from a good plan. Your method held."}];
-function cs(i,reset){const c=CS[i];$$(".seg button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));$("#cs").textContent=c.t;$("#vd").textContent=c.v;
- [["r",c.r],["e",c.e],["o",c.o]].forEach(([k,d])=>{$("#v-"+k).textContent=d[0];const m=$("#m-"+k);if(reset){m.style.transition="none";m.style.setProperty("--v",0);m.offsetWidth;m.style.transition=""}requestAnimationFrame(()=>m.style.setProperty("--v",d[1]))})}
-$$(".seg button").forEach((b,i)=>b.addEventListener("click",()=>cs(i)));
+/* plan / review tabs (phone) */
+const ptabs=$$(".pt button"),ppan=[$("#pp0"),$("#pp1")];
+const pset=i=>{ptabs.forEach((t,k)=>t.setAttribute("aria-selected",k===i));ppan.forEach((p,k)=>p.hidden=k!==i);swap(ppan[i])};
+ptabs.forEach((t,i)=>t.addEventListener("click",()=>pset(i)));
+const pmq=matchMedia("(min-width:901px)");const pfit=()=>{if(pmq.matches)ppan.forEach(p=>p.hidden=false);else{const on=ptabs.findIndex(t=>t.getAttribute("aria-selected")==="true");ppan.forEach((p,k)=>p.hidden=k!==on)}};
+pmq.addEventListener("change",pfit);pfit();
+/* review boxes */
+$$("#mx2 button").forEach(c=>c.addEventListener("click",()=>{$$("#mx2 button").forEach(x=>x.setAttribute("aria-pressed",x===c));$("#vt").textContent=c.dataset.t;$("#vx").textContent=c.dataset.x;swap(".vrd")}));
 
 if(!G||RM){
- $(".end").style.setProperty("--cr",150);$$(".chain li").forEach(l=>l.classList.add("on"));$(".chain").style.setProperty("--p",1);$$(".art .draw").forEach(p=>p.style.strokeDasharray="none");
+ $(".end").style.setProperty("--cr",150);$$(".art .draw").forEach(p=>p.style.strokeDasharray="none");
 }else{
  gsap.registerPlugin(ScrollTrigger);
  window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
@@ -477,30 +302,10 @@ if(!G||RM){
  const loopX=gsap.fromTo("#m1",{xPercent:-50},{xPercent:0,duration:36,ease:"none",repeat:-1});
  ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const v=s.getVelocity()/400;gsap.to(loopX,{timeScale:1+Math.abs(v),duration:.3,overwrite:true});gsap.to(loopX,{timeScale:1,duration:1,delay:.3})}});
 
- /* loop section pins: scroll steps through the four moves */
- gsap.matchMedia().add("(min-width:901px)",()=>{
-  pinST=ScrollTrigger.create({trigger:"#glance",start:"top top",end:"+=260%",pin:true,anticipatePin:1,onUpdate:s=>{setA(Math.min(3,Math.floor(s.progress*4)));gsap.set("#spin",{rotation:s.progress*-40})}});
-  return()=>{pinST=null};
- });
- gsap.from("#ring",{scale:.85,opacity:0,rotation:-20,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:"#glance",start:"top 70%"}});
-
- /* headings, tiles, sticky heads */
+ /* headings */
  $$("h2").forEach(h=>{if(h.closest(".hero"))return;gsap.from(h.querySelectorAll(".m>span"),{yPercent:110,duration:1.1,stagger:.12,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 88%"}})});
- $$(".el").forEach(e=>{
-  gsap.from(e.querySelectorAll(".el__head .vi-disc,.el__head .ins"),{opacity:0,y:30,stagger:.15,duration:1,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 75%"}});
-  gsap.from(e.querySelectorAll(".tile"),{clipPath:"inset(100% 0 0 0)",y:40,stagger:.1,duration:1,ease:"power4.out",scrollTrigger:{trigger:e.querySelector(".tiles")||e,start:"top 82%"}});
-  const f=e.querySelector(".frame");if(f)gsap.from(f,{opacity:0,y:50,duration:1,ease:"power3.out",scrollTrigger:{trigger:f,start:"top 90%"}});
- });
- $$("#practice .tile").forEach((t,i)=>gsap.from(t,{clipPath:"inset(100% 0 0 0)",y:40,duration:1,delay:i*.1,ease:"power4.out",scrollTrigger:{trigger:"#practice .tiles",start:"top 85%"}}));
- Ashford.chain($("#sess"),{end:"h3"});
- gsap.from("#ap .tab,#ap .stage",{opacity:0,y:40,stagger:.08,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#ap",start:"top 85%"}});
+ $$(".s4 li,.flow li,.p3 li,.pr>div").forEach((e,i)=>gsap.from(e,{opacity:0,y:30,duration:.8,delay:(i%5)*.06,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 92%"}}));
 
- /* decision record: a line draws down as each step is reached */
- gsap.fromTo("#chain",{"--p":0},{"--p":1,ease:"none",scrollTrigger:{trigger:"#chain",start:"top 70%",end:"bottom 60%",scrub:true}});
- $$("#chain li").forEach(l=>ScrollTrigger.create({trigger:l,start:"top 65%",onEnter:()=>l.classList.add("on"),onLeaveBack:()=>l.classList.remove("on")}));
-
- /* side index follows the section in view */
- 
  /* closing: circle opens from the bottom centre */
  gsap.fromTo(".end",{"--cr":0},{"--cr":150,ease:"none",scrollTrigger:{trigger:".end",start:"top 95%",end:"top 20%",scrub:true}});
  gsap.from(".end h2 .m>span,.end .row,.end .u",{yPercent:30,opacity:0,stagger:.1,duration:1,scrollTrigger:{trigger:".end",start:"top 40%"}});

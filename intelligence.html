@@ -43,8 +43,9 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .hero{position:relative;height:100svh;min-height:680px;background:var(--m);color:var(--c);display:flex;flex-direction:column;justify-content:flex-end;padding:116px var(--pad) var(--pad);overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.1),rgba(18,6,10,.55));z-index:1}
+#logo3d{position:absolute;z-index:2;right:0;top:84px;height:calc(100% - 190px);width:min(60vw,860px);border:0;background:transparent;color-scheme:normal}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.55}
-.art{position:absolute;z-index:3;right:var(--pad);top:50%;width:min(44vw,560px);transform:translateY(-52%)}
+.art{display:none;position:absolute;z-index:3;right:var(--pad);top:50%;width:min(44vw,560px);transform:translateY(-52%)}
 .art svg{width:100%;height:auto;overflow:visible}.art .ln{fill:none;stroke:var(--c);stroke-width:1.4;stroke-linecap:round}.art .fa{stroke-opacity:.22}.art .bd{stroke-width:2.6}
 .art .rg{fill:none;stroke:var(--c);stroke-width:2}.art text{fill:var(--c);font:600 11px var(--f);letter-spacing:.08em;text-transform:uppercase}
 .hero h1{position:relative;z-index:3;font-size:clamp(29px,5.2vw,80px);margin-left:-.03em;max-width:12.5em}
@@ -89,7 +90,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .fine{margin-top:20px;opacity:.55;font-size:13px}.fine a{text-decoration:underline}
 @media(max-width:900px){
 .menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px}
-.hero .row,.head{flex-direction:column;align-items:flex-start}.head .lead{text-align:left}.sd,.art{display:none}
+.hero .row,.head{flex-direction:column;align-items:flex-start}.head .lead{text-align:left}.sd,.art{display:none}.hero{height:100svh;min-height:540px;padding-bottom:calc(var(--pad) + 24px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:clamp(34px,10vw,48px)}.hero .row{margin-top:18px;padding-top:14px}#logo3d{left:0;right:0;width:100%;top:60px;height:calc(100% - 235px)}
 .reel{grid-template-columns:1fr}.vt,.vt:nth-child(2){aspect-ratio:4/3}
 .lp li{grid-template-columns:44px 1fr 30px}.lp p{grid-column:2}.lp i{grid-row:1;grid-column:3}
 .lb{grid-template-columns:36px 1fr 24px}.lb .u,.lb .sm{grid-column:2}.lb i{grid-row:1;grid-column:3}.bd2{padding-left:0}
@@ -110,6 +111,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 <header class="hero" id="top" aria-labelledby="intel-title">
   <video src="assets/video/ashford-1.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
   <canvas id="gl" aria-hidden="true"></canvas>
+  <iframe id="logo3d" src="ashford-logo-3d-transparent.html?ui=0" title="Ashford logo, interactive 3D" loading="eager" allowtransparency="true" tabindex="-1"></iframe>
   <div class="art" id="art"></div>
   <h1 id="intel-title" aria-label="How we think."><span class="m"><span>How we</span></span><span class="m"><span><em>think.</em></span></span></h1>
   <div class="row"><p class="rv">Simple notes on how we think about trades. We never predict the market.</p></div>

@@ -41,7 +41,13 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.1),rgba(18,6,10,.55));z-index:1}
 #logo3d{position:absolute;z-index:2;right:0;top:84px;height:calc(100% - 190px);width:min(60vw,860px);border:0;background:transparent;color-scheme:normal}
-@media(max-width:900px){#logo3d{left:0;right:0;width:100%;top:72px;bottom:auto;height:46svh}header.hero h1{align-self:end;padding-bottom:clamp(14px,3svh,32px)}}
+@media(max-width:900px){
+ .hero{grid-template-rows:1fr auto auto;padding-bottom:calc(var(--pad) + 30px + env(safe-area-inset-bottom,0px))}
+ #logo3d{left:0;right:0;width:100%;top:60px;bottom:auto;height:calc(100% - 275px)}
+ header.hero h1{grid-row:2;align-self:end;text-align:center;font-size:clamp(30px,9.4vw,44px);white-space:nowrap;margin:0;padding-bottom:clamp(14px,2.4svh,26px)}
+ header.hero h1 .m{display:inline-block}header.hero h1 .m+.m{margin-left:.28em}
+ .hero .row{grid-row:3}.hero p{max-width:none;font-size:clamp(19px,5.4vw,24px)}
+}
 .hero h1{position:relative;z-index:3;align-self:center;font-size:var(--hero-title);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin-left:-.03em}
 .hero .row{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-top:18px;border-top:1px solid rgba(242,235,222,.4)}
 .hero p{font-weight:300;font-size:var(--hero-tag);max-width:20ch;line-height:1.2}.hero p b{font-weight:600}
@@ -54,7 +60,7 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .st{padding:clamp(90px,13vw,190px) var(--pad)}.st p{font-weight:600;font-size:clamp(24px,3.4vw,50px);line-height:1.12;letter-spacing:-.015em;max-width:16em}
 .st .w{opacity:.14;display:inline-block;margin-right:.2em}
 .stw{position:relative}
-.act{display:block;width:100%;height:auto;margin-top:14px;overflow:visible;color:var(--m)}.act.in{position:absolute;margin:0;pointer-events:none}
+.act{display:block;width:100%;max-width:720px;height:auto;margin-top:clamp(22px,3vw,40px);overflow:visible;color:var(--m)}.act.in{position:absolute;margin:0;pointer-events:none}
 .act .pp{fill:none;stroke:var(--x);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:.1 7}.act .fg{fill:none;stroke:var(--x);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.act .hd{fill:var(--x)}.act .rn{stroke:var(--m)}.act .rh{fill:var(--m)}.act .ar{fill:none;stroke:var(--x);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .st .ft{display:flex;justify-content:space-between;align-items:center;margin-top:50px;gap:20px;flex-wrap:wrap}
 /* reel */
@@ -72,6 +78,7 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .lp p{grid-column:2;font-weight:400;font-size:clamp(11px,1vw + 5px,15px);opacity:.75}
 .lpf{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:20px;flex-wrap:wrap}
 /* pathways slider */
+.pk{max-width:34ch}
 .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font:600 14px var(--f);padding:8px 16px;border:1px solid var(--x);border-radius:99px;background:transparent;color:inherit;cursor:pointer;transition:background .3s,color .3s}.chips button:hover,.chips button.on{background:var(--m);color:var(--c);border-color:var(--m)}
 /* three pathways, side by side: textured, shaped, alive */
@@ -179,11 +186,17 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 @keyframes tlAsk{50%{background:rgba(104,12,32,.12);transform:scale(1.06)}}
 .hs__k{display:flex;justify-content:center;gap:24px;margin-top:clamp(22px,3vw,40px);font-size:13px;font-weight:600}.hs__k span{display:flex;align-items:center;gap:8px}.hs__k b{width:14px;height:14px;border-radius:50%;background:var(--m)}.hs__k b.y{background:var(--x)}
 .hd{display:flex;gap:12px;flex-wrap:wrap;padding:clamp(20px,3vw,40px) var(--pad) clamp(56px,8vw,110px)}.hd .btn{height:44px}
-@media(max-width:900px){.hs{grid-template-columns:1fr;align-content:center;gap:clamp(26px,6vh,50px)}.hs__n{font-size:clamp(70px,22vw,120px)}.hs h3{font-size:clamp(34px,10vw,52px)}.hs p.l{max-width:none}.tl i{width:clamp(56px,17vw,80px)}.hs__v:before{top:clamp(28px,8.5vw,40px)}.hs__rail{top:76px}.ht h2{font-size:clamp(52px,17vw,100px)}}
+@media(max-width:900px){.hs{grid-template-columns:1fr;align-content:center;gap:clamp(26px,6vh,50px)}.hs__n{font-size:clamp(70px,22vw,120px)}.hs h3{font-size:clamp(34px,10vw,52px)}.hs p.l{max-width:none}.tl i{width:clamp(56px,17vw,80px)}.hs__v:before{top:clamp(28px,8.5vw,40px)}.hs__rail{top:76px}.ht h2{font-size:clamp(46px,15vw,92px)}
+ .ht{min-height:0;padding:clamp(24px,7vw,40px) var(--pad) clamp(8px,3vw,18px)}#pathways{padding-bottom:clamp(36px,10vw,56px)}
+ .hw{height:calc(100svh*2.5)}
+ .hs{height:min(100svh,540px);top:calc((100svh - min(100svh,540px))/2)}
+ .hd{padding-top:10px;padding-bottom:clamp(36px,10vw,64px)}
+ .q{margin-bottom:9vh;padding-top:38px!important}.q:last-child{margin-bottom:4vh}
+ .fd{grid-template-columns:96px 1fr}}
 @media(prefers-reduced-motion:reduce){.hs .anim>*,.ht .sc2 i,.tl[data-st=ask] i{animation:none}.tl i,.tl i:after{transition:none}}
 /* founder */
 .fd{display:grid;grid-template-columns:clamp(96px,14vw,170px) 1fr;gap:clamp(18px,3vw,44px);align-items:center;margin-top:clamp(10px,2vw,28px);padding-top:clamp(22px,3vw,40px);border-top:1px solid rgba(242,235,222,.35)}
-.fd img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--m);border:2px solid var(--c)}
+.fd img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;border-radius:50%;background:var(--m);border:2px solid var(--c)}
 .fd blockquote{font-weight:600;font-size:clamp(18px,2vw,28px);line-height:1.22;letter-spacing:-.01em;max-width:30em}.fd cite{display:block;margin-top:12px;font-style:normal;font-size:14px;opacity:.85}.fd cite b{font-weight:600}
 @media(max-width:900px){.q{padding-top:34px}.q .u{top:12px;right:14px}}
 .pf{padding-bottom:clamp(40px,6vw,80px)}.q:last-child{margin-bottom:6vh}
@@ -229,14 +242,14 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 </section>
 
 <section class="sec" id="pathways">
-  <div class="head"><h2><span class="m"><span>What we have</span></span><span class="m"><span><em>for you.</em></span></span></h2><p class="lead">Pick the one that fixes your problem.</p></div>
-  <div class="ph"><div><p class="fq">Where do you struggle most?</p><div class="chips" id="ch"></div></div></div>
+  <div class="head"><h2><span class="m"><span>What we have</span></span><span class="m"><span><em>for you.</em></span></span></h2></div>
+  <p class="fq pk">Pick the phase that best fits your current trading focus:</p>
   <div class="pw" id="tr"></div>
-  <p class="note">Not sure? <a href="begin.html">Take the assessment.</a> &nbsp; <a href="pathways.html">All pathways</a></p>
+  <p class="note">Not sure? <a href="begin.html">Answer a few questions.</a> &nbsp; <a href="pathways.html">All pathways</a></p>
 </section>
 
 <section id="commit" aria-label="How we teach">
-  <div class="ht"><h2><span class="m"><span>How we</span></span><span class="m"><span><em>teach.</em></span></span></h2><span class="sc2" aria-hidden="true"><i></i>Scroll</span></div>
+  <div class="ht"><h2><span class="m"><span>How we</span></span><span class="m"><span><em>teach.</em></span></span></h2></div>
   <div class="hw" id="hw">
     <div class="hs" id="hs"><div class="hs__bar" id="hsB"></div>
       <div class="hs__rail" aria-hidden="true"><span id="hsR">1 / 5</span><i></i><i></i><i></i><i></i><i></i></div>
@@ -252,7 +265,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 <section class="sec xx pf" id="proof">
   <div class="head"><h2><span class="m"><span>Proof,</span></span><span class="m"><span><em>not promises.</em></span></span></h2><p class="lead">No fake profit screenshots. Just how we think.</p></div>
   <div class="stack" id="stack"></div>
-  <div class="fd"><img src="assets/img/founder.svg" alt="Portrait of Bharg Joshi, founder" width="170" height="170" loading="lazy"><div><blockquote>“I built Ashford for the trader who already knows enough. What was missing was a way to act on it.”</blockquote><cite><b>Bharg Joshi</b> · Founder, Ashford Capital · sample line</cite></div></div>
+  <div class="fd"><img id="fph" src="assets/img/founder.svg" alt="Portrait of Bharg Joshi, founder" width="170" height="170" loading="lazy"><div><blockquote>“I built Ashford for the trader who already knows enough. What was missing was a way to act on it.”</blockquote><cite><b>Bharg Joshi</b> · Founder, Ashford Capital · sample line</cite></div></div>
   <div class="pfn"><span>Sample quotes. Real client words go here, shared with permission.</span><a class="btn o" href="intelligence.html">Read our research</a></div>
 </section>
 
@@ -295,7 +308,6 @@ $("#lp").innerHTML=H(LP,(a,i)=>`<li><span class="n">0${i+1}</span><h3>${a[0]} <b
 const PW=[["01","Market Readers","Read","Learn to read the market on your own.",["Put what you know in order","Spot what matters on the chart","Form your own view"],"readers",""],["02","Market Operators","Act","Learn to take the trade without freezing.",["Decide your risk before you enter","Trade live, with guidance","Review every trade honestly"],"operators","Risk set first"],["03","Capital Thinkers","Protect","Learn to look after your money.",["Know when money flows in and out","Think about your whole portfolio","Never bet too much on one idea"],"thinkers",""]];
 const PV={"readers": "<svg viewBox=\"0 0 200 110\" focusable=\"false\"><rect class=\"scan\" x=\"22\" y=\"46\" width=\"156\" height=\"22\" rx=\"11\"/><line class=\"mk\" x1=\"33\" x2=\"55\" y1=\"31\" y2=\"31\"/><line class=\"mk\" x1=\"69\" x2=\"91\" y1=\"31\" y2=\"31\"/><line class=\"mk\" x1=\"105\" x2=\"127\" y1=\"31\" y2=\"31\"/><line class=\"mk\" x1=\"141\" x2=\"163\" y1=\"31\" y2=\"31\"/><line class=\"mk c\" x1=\"33\" x2=\"55\" y1=\"57\" y2=\"57\"/><line class=\"mk c\" x1=\"69\" x2=\"91\" y1=\"57\" y2=\"57\"/><line class=\"mk c\" x1=\"105\" x2=\"127\" y1=\"57\" y2=\"57\"/><line class=\"mk c\" x1=\"141\" x2=\"163\" y1=\"57\" y2=\"57\"/><line class=\"mk\" x1=\"33\" x2=\"55\" y1=\"83\" y2=\"83\"/><line class=\"mk\" x1=\"69\" x2=\"91\" y1=\"83\" y2=\"83\"/><line class=\"mk\" x1=\"105\" x2=\"127\" y1=\"83\" y2=\"83\"/><line class=\"mk\" x1=\"141\" x2=\"163\" y1=\"83\" y2=\"83\"/></svg>", "operators": "<svg viewBox=\"0 0 200 110\" focusable=\"false\"><path class=\"ln soft dash\" d=\"M16 95H184\"/><path class=\"ln soft\" d=\"M66 33v48M74 33v48M110 33v48M118 33v48\"/><path class=\"ln dr\" pathLength=\"1\" d=\"M22 57H146\"/><circle class=\"trav\" cx=\"22\" cy=\"57\" r=\"5.5\"/><g class=\"tgt\"><circle class=\"rg faint\" cx=\"168\" cy=\"57\" r=\"20\"/><circle class=\"rg\" cx=\"168\" cy=\"57\" r=\"10\"/><circle class=\"dot\" cx=\"168\" cy=\"57\" r=\"3.6\"/></g></svg>", "thinkers": "<svg viewBox=\"0 0 200 110\" focusable=\"false\"><circle class=\"rg faint\" cx=\"100\" cy=\"55\" r=\"50\"/><circle class=\"rg\" style=\"opacity:.4\" cx=\"100\" cy=\"55\" r=\"35\"/><circle class=\"rg\" cx=\"100\" cy=\"55\" r=\"19\"/><g class=\"o1\"><circle class=\"dot\" cx=\"150\" cy=\"55\" r=\"4\"/></g><g class=\"o2\"><circle class=\"rg arc\" cx=\"100\" cy=\"55\" r=\"35\" pathLength=\"100\" style=\"stroke-dasharray:34 66\" transform=\"rotate(-70 100 55)\"/><circle class=\"dot\" style=\"opacity:.5\" cx=\"65\" cy=\"55\" r=\"3.4\"/></g><g class=\"o3\"><circle class=\"dot\" cx=\"119\" cy=\"55\" r=\"3.4\"/></g><circle class=\"dot\" cx=\"100\" cy=\"55\" r=\"5\"/></svg>"};
 $("#tr").innerHTML=H(PW,(p,i)=>`<article class="pc" data-i="${i}" data-k="${p[5]}"><i class="tx" aria-hidden="true"></i><span class="no" aria-hidden="true">${p[0]}</span><div class="pv" aria-hidden="true">${PV[p[5]]}</div><span class="u">${p[0]} · ${p[2]}</span><h3>${p[1]}</h3>${p[6]?`<span class="tg">${p[6]}</span>`:""}<p class="sub">${p[3]}</p><ul>${H(p[4],x=>`<li>${x}</li>`)}</ul><a class="go" href="pathways.html#${p[5]}"><span>In full<span class="sr"> — ${p[1]}</span></span><i aria-hidden="true">→</i></a></article>`);
-$("#ch").innerHTML=H(["I get lost reading charts","I freeze on live trades","I am unsure how to protect my money"],(t,i)=>`<button data-i="${i}">${t}</button>`);
 $("#stack").innerHTML=H([["Pehle mujhe lagta tha ki problem knowledge ki hai. Ashford ne dikhaya ki problem toh decision lene mein thi.","Rohan Sharma","Market Operators"],["I stopped asking what to buy and started writing down why I would act. My losses became easier to learn from.","Ananya Iyer","Market Readers"],["The Decision Review separated my bad luck from my bad process. I had never seen that gap so clearly before.","Harleen Kaur","Capital Thinkers"]],(t,i)=>`<figure class="q" style="--i:${i}"><span class="u">Sample</span><img src="assets/img/voices/voice-${i+1}.svg" alt="Placeholder portrait of a client"><div><blockquote>“${t[0]}”</blockquote><cite><b>${t[1]}</b>${t[2]}, 2026</cite></div></figure>`);
 const LG=[
 '<svg class="lg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".62" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32.2" cy="15.8" r="1.9" fill="#fff"/></svg>',
@@ -309,6 +321,7 @@ $("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttr
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));if(t&&window.lenis){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));
 
 gsap.registerPlugin(ScrollTrigger);
+if(window.ScrollTrigger)ScrollTrigger.config({ignoreMobileResize:true});
 if(!RM){window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 const nav=$("#nav");let ly=0;
 ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>window.innerHeight*.8);nav.classList.toggle("h",y>ly&&y>500);ly=y;gsap.set("#bar",{scaleX:s.progress})}});
@@ -325,14 +338,13 @@ let cur=-1,tick=0;
 function set(i){if(i===cur)return;cur=i;const d=ST[i];
  T.innerHTML='<span class="hs__n">0'+(i+1)+'</span><h3>'+d[0]+'</h3><p class="l">'+d[1]+'</p>';
  tl.forEach((e,k)=>e.dataset.st=(i===3&&k===3)?"ask":d[2]);R.textContent=(i+1)+" / 5";dots.forEach((x,k)=>x.classList.toggle("on",k<=i))}
-function upd(){tick=0;const r=wr.getBoundingClientRect(),max=r.height-innerHeight;let p=max>0?Math.min(1,Math.max(0,-r.top/max)):0;hs.style.setProperty("--p",p);B.style.width=p*100+"%";set(Math.min(4,Math.floor(p*5)))}
+function upd(){tick=0;const r=wr.getBoundingClientRect(),so=parseFloat(getComputedStyle(hs).top)||0,max=r.height-hs.offsetHeight;let p=max>0?Math.min(1,Math.max(0,(so-r.top)/max)):0;hs.style.setProperty("--p",p);B.style.width=p*100+"%";set(Math.min(4,Math.floor(p*5)))}
 addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();
 
 /* pathways: all three stay on screen; chips light one, pointer glow follows, figures move */
 const cards=$$(".pc"),PA=[];
-const chs=$$("#ch button");
-const pick=i=>{cards.forEach((c,k)=>c.classList.toggle("on",k===i));chs.forEach((b,k)=>b.classList.toggle("on",k===i));if(PA[i]&&i<2&&!RM)PA[i].restart(true)};
-chs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;const was=b.classList.contains("on");if(was){cards.forEach(c=>c.classList.remove("on"));chs.forEach(x=>x.classList.remove("on"))}else pick(i)});
+
+const pick=i=>{cards.forEach((c,k)=>c.classList.toggle("on",k===i));if(PA[i]&&i<2&&!RM)PA[i].restart(true)};
 cards.forEach(c=>{c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});c.addEventListener("pointerleave",()=>{c.style.setProperty("--mx","50%");c.style.setProperty("--my","0%")})});
 if(!RM){const rand=(()=>{let sd=7;return()=>(sd=(sd*16807)%2147483647)/2147483647})();
  cards.forEach((c,i)=>{let tl;
@@ -359,12 +371,24 @@ if(!RM){const rand=(()=>{let sd=7;return()=>(sd=(sd*16807)%2147483647)/214748364
  cards.forEach((c,i)=>gsap.from(c,{opacity:0,...EN[i],duration:1.2,delay:i*.14,ease:"power4.out",clearProps:"transform,opacity",scrollTrigger:{trigger:"#tr",start:"top 85%"}}));
 }
 
+/* founder photo: upload it to the repository as "founder_photo" (jpg, jpeg, png, webp or avif) in assets/img/ or the repo root, and it shows up here */
+(()=>{const im=document.getElementById("fph");if(!im)return;
+ const C=[];["assets/img/","./"].forEach(d=>["jpg","jpeg","png","webp","avif"].forEach(e=>C.push(d+"founder_photo."+e)));
+ try{const k=sessionStorage.getItem("fph");if(k){im.src=k;return}}catch(e){}
+ (function t(i){if(i>=C.length){try{sessionStorage.setItem("fph","assets/img/founder.svg")}catch(e){}return}const p=new Image();p.onload=()=>{im.src=C[i];try{sessionStorage.setItem("fph",C[i])}catch(e){}};p.onerror=()=>t(i+1);p.src=C[i]})(0)})();
+
 /* statement figure: the "knowing" figure sits at the end of the sentence, the path hops across, the "acting" figure arrives */
 const act=$("#act"),stw=$(".stw");
 const placeAct=()=>{const w=$$(".st .w"),l=w[w.length-1].getBoundingClientRect(),b=stw.getBoundingClientRect(),room=b.width-(l.right-b.left)-12;
- if(room>=200){act.classList.add("in");act.style.left=(l.right-b.left+10)+"px";act.style.width=room+"px";act.style.top=(l.bottom-b.top-room*.2+3)+"px"}else{act.classList.remove("in");act.style.left=act.style.top=act.style.width=""}};
+ act.classList.remove("in");act.style.left=act.style.top=act.style.width="";
+ if(room<200)return;
+ const L=l.right+10,T=l.bottom-room*.2+3,R=L+room,B=T+room*.2+6;
+ /* only sit beside the sentence when the figure clears every word */
+ const clash=w.some(x=>{const r=x.getBoundingClientRect();return r.right>L-4&&r.left<R&&r.bottom>T-4&&r.top<B});
+ if(clash)return;
+ act.classList.add("in");act.style.left=(l.right-b.left+10)+"px";act.style.width=room+"px";act.style.top=(l.bottom-b.top-room*.2+3)+"px"};
 const relayout=()=>{placeAct();ScrollTrigger.refresh()};
-let rzt;addEventListener("resize",()=>{clearTimeout(rzt);rzt=setTimeout(relayout,200)});
+let rzt,rw=innerWidth;addEventListener("resize",()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rzt);rzt=setTimeout(relayout,200)});
 placeAct();Ashford.chain($("#lp"),{end:"h3 b"});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);addEventListener("load",relayout);
 
 if(!RM){
