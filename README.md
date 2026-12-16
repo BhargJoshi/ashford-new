@@ -73,3 +73,4 @@ Companion to `website-objectives-dec-2026.md` (the objectives and their Done-whe
 **Needs you:** confirm the "not a fit" list and "how we earn" lines on `fit.html` (derived from the brand doc); fees and cohort timing (B5); the real LinkedIn page URL and handle choice (B3); sign-off on guideline and hero button wording (B8); gut check (B9); device test (B10).
 
 **Still for later (Part C):** founder photo, real testimonials, hero video and clips. Hero and Intelligence video tags and the reel placeholder were removed; C3 re-adds them.
+The replies from the website are now shown in the REPLIES_REPO repository. In case of issues check the token, deployements settings and environment variables on vercel and names of what the function looks for.
