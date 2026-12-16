@@ -1,16 +1,15 @@
 /* Ashford Capital: receives a question from the Home page form and files it in a document
-   on a separate git branch (default: branch "replies", file "questions.md"), so the live site
-   is never rebuilt by a reply.
+   (questions.md) in a separate private repository, so the live site is never rebuilt by a reply.
 
    Vercel environment variables (Project Settings > Environment Variables):
-     GITHUB_TOKEN    required. Fine-grained token with "Contents: Read and write" on the replies repo only.
-     REPLIES_REPO    optional. "owner/name". Default: BhargJoshi/ashford-new
-     REPLIES_BRANCH  optional. Default: replies
+     GITHUB_TOKEN    required. Fine-grained token with "Contents: Read and write" on the replies repo ONLY.
+     REPLIES_REPO    optional. "owner/name". Default: BhargJoshi/REPLIES_REPO (private)
+     REPLIES_BRANCH  optional. Leave unset to use the repo's default branch.
      REPLIES_PATH    optional. Default: questions.md
    Nothing here is sent to the browser. If GITHUB_TOKEN is missing, the form shows its "could not send" notice. */
 
-const REPO = process.env.REPLIES_REPO || "BhargJoshi/ashford-new";
-const BRANCH = process.env.REPLIES_BRANCH || "replies";
+const REPO = process.env.REPLIES_REPO || "BhargJoshi/REPLIES_REPO";
+const BRANCH = process.env.REPLIES_BRANCH || "";
 const PATH = process.env.REPLIES_PATH || "questions.md";
 const API = "https://api.github.com/repos/" + REPO + "/contents/" + PATH.split("/").map(encodeURIComponent).join("/");
 
@@ -43,7 +42,7 @@ async function gh(method, body, url) {
 
 async function append(text) {
   for (let attempt = 0; attempt < 4; attempt++) {
-    const g = await gh("GET", null, API + "?ref=" + encodeURIComponent(BRANCH));
+    const g = await gh("GET", null, BRANCH ? API + "?ref=" + encodeURIComponent(BRANCH) : API);
     let sha, current = "";
     if (g.status === 200) {
       const j = await g.json();
@@ -56,7 +55,7 @@ async function append(text) {
     const p = await gh("PUT", {
       message: "New question from the Home form",
       content: Buffer.from(next, "utf8").toString("base64"),
-      branch: BRANCH,
+      ...(BRANCH ? { branch: BRANCH } : {}),
       ...(sha ? { sha } : {})
     });
     if (p.status === 200 || p.status === 201) return;
