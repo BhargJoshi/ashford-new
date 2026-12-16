@@ -6,16 +6,28 @@
 <title>Research — Ashford Capital</title>
 <meta name="description" content="Simple research and trading ideas from Ashford Capital. We show how we think. We do not predict markets.">
 <meta name="theme-color" content="#680C20">
-<meta property="og:site_name" content="Ashford Capital">
-<meta property="og:title" content="Research — Ashford Capital">
-<meta property="og:description" content="Simple research and trading ideas from Ashford Capital. We show how we think. We do not predict markets.">
-<meta property="og:type" content="website">
+<!--seo-->
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
+<link rel="canonical" href="https://ashford-new.vercel.app/intelligence.html">
+<meta property="og:site_name" content="Ashford Capital">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research — Ashford Capital">
+<meta property="og:description" content="Simple research and trading ideas from Ashford Capital. We show how we think. We do not predict markets.">
+<meta property="og:url" content="https://ashford-new.vercel.app/intelligence.html">
+<meta property="og:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashford Capital logo and the line: We turn what traders know into what they do.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Research — Ashford Capital">
+<meta name="twitter:description" content="Simple research and trading ideas from Ashford Capital. We show how we think. We do not predict markets.">
+<meta name="twitter:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<!--/seo-->
 <style>
-:root{--c:#F2EBDE;--g:#E3D8C4;--gd:#B8A98F;--m:#680C20;--x:#12060a;--f:'Montserrat','Helvetica Neue',Arial,sans-serif;--pad:clamp(18px,3.4vw,48px)}
+/* brand tokens live in assets/css/site.css */
 *{box-sizing:border-box;margin:0;padding:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -85,9 +97,9 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .so a{display:grid;grid-template-columns:1fr 1fr 50px;gap:20px;align-items:center;padding:clamp(24px,3vw,42px) 0;border-top:1px solid rgba(242,235,222,.35);transition:padding .45s,background .45s,color .45s}.so li:last-child a{border-bottom:1px solid rgba(242,235,222,.35)}
 .so a:hover{padding-left:24px;padding-right:24px;background:var(--c);color:var(--m)}.so h3{font-size:clamp(22px,3.0vw,42px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.so span{font-weight:400;opacity:.85}.so span b{display:block;margin-top:8px}.so i{font-style:normal;font-size:28px;transition:transform .4s}.so a:hover i{transform:rotate(-45deg)}
 footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
-.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h5{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h5{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
 .fb{display:flex;justify-content:space-between;align-items:center;margin:50px 0 0;padding-top:22px;border-top:1px solid rgba(179,167,151,.3);font-size:13px;flex-wrap:wrap;gap:10px}.fb a{font-weight:600}
-.fine{margin-top:20px;opacity:.55;font-size:13px}.fine a{text-decoration:underline}
+.fine{margin-top:20px;opacity:.72;font-size:13px}.fine a{text-decoration:underline}
 @media(max-width:900px){
 .menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px}
 .hero .row,.head{flex-direction:column;align-items:flex-start}.head .lead{text-align:left}.sd,.art{display:none}.hero{height:100svh;min-height:540px;padding-bottom:calc(var(--pad) + 24px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:clamp(34px,10vw,48px)}.hero .row{margin-top:18px;padding-top:14px}#logo3d{left:0;right:0;width:100%;top:60px;height:calc(100% - 235px)}
@@ -109,7 +121,6 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 </nav>
 <main id="main" tabindex="-1">
 <header class="hero" id="top" aria-labelledby="intel-title">
-  <video src="assets/video/ashford-1.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.remove()"></video>
   <canvas id="gl" aria-hidden="true"></canvas>
   <iframe id="logo3d" src="ashford-logo-3d-transparent.html?ui=0" title="Ashford logo, interactive 3D" loading="eager" allowtransparency="true" tabindex="-1"></iframe>
   <div class="art" id="art"></div>
@@ -153,8 +164,8 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 
 <footer>
   <div class="fg">
-    <div><a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">We help serious traders act on what they already know.</p></div>
-    <nav aria-label="Explore"><h5>Explore</h5><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="begin.html">Take a Look Inside</a></li></ul></nav>
+    <div><a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">We turn what traders know into what they do.</p><span class="bars" aria-hidden="true"></span></div>
+    <nav aria-label="Explore"><h5>Explore</h5><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="fit.html">Is Ashford for you?</a></li><li><a href="begin.html">Take a Look Inside</a></li></ul></nav>
     <nav aria-label="Legal and support"><h5>Legal &amp; support</h5><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="risk.html">Risk Disclosure</a></li><li><a href="disclaimer.html">Educational Disclaimer</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
   </div>
   <div class="fb u"><span>&copy; 2026 Ashford Capital. All rights reserved.</span><a href="#top">Back to top</a></div>
@@ -174,7 +185,7 @@ $("#m1").innerHTML='<span>No predictions.</span><span><em>No signals.</em></span
 $("#reel").innerHTML=H([["hesitation","Freezing","A hand reaches for the buy button on a rising chart and stops short, while the clock keeps moving."],["conflict","Mixed signals","A trader sits between two screens, one showing a rising market and one a falling market, unsure which to trust."],["inconsistent","Random results","An erratic results chart above uneven wins and losses, with dice and coins on the desk."]],v=>`<button class="vt" type="button" aria-expanded="false"><img src="assets/img/art/${v[0]}.webp" width="1200" height="900" loading="lazy" decoding="async" alt="${v[2]}" onerror="this.remove()"><b aria-hidden="true">${v[2]}</b><span class="u">${v[1]}</span></button>`);
 $$(".vt").forEach(b=>b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true"));
 $("#lp").innerHTML=H(["Decide what matters first","Fix your exit in advance","Size the trade by your risk","Judge the plan before the result"],(t,i)=>`<li><span class="n">0${i+1}</span><h3>${t}</h3><span></span><i aria-hidden="true">→</i></li>`);
-$("#so").innerHTML=H([["Research","Open to all. Shows how we think.","","#top"],["Pathways","Pick the one that fits you.","View Pathways","pathways.html"],["A few questions","Find your best next step.","Take a Look Inside","begin.html"]],s=>`<li><a href="${s[3]}"><h3>${s[0]}</h3><span>${s[1]}${s[2]?`<b class="u">${s[2]}</b>`:""}</span><i aria-hidden="true">→</i></a></li>`);
+$("#so").innerHTML=H([["Ashford Paper 01","Why experience did not protect most traders.","Read the paper","paper.html"],["Pathways","Pick the one that fits you.","View Pathways","pathways.html"],["A few questions","Find your best next step.","Take a Look Inside","begin.html"]],s=>`<li><a href="${s[3]}"><h3>${s[0]}</h3><span>${s[1]}${s[2]?`<b class="u">${s[2]}</b>`:""}</span><i aria-hidden="true">→</i></a></li>`);
 const sm=$("#stm");sm.innerHTML=sm.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
 /* hero art: layers of information, one lens brings the relevant layer into focus */
 {const Y=[80,115,155,195,229,275,312,355,385],P=(i,b)=>Array.from({length:14},(_,k)=>(k?"L":"M")+(16+k*40)+" "+(b+Math.sin(k*.55+i*1.3)*(b>220&&b<240?7:15)).toFixed(1)).join(" ");

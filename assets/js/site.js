@@ -76,3 +76,11 @@
   addEventListener("load",all);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
   window.Ashford=window.Ashford||{};window.Ashford.chain=chain;window.Ashford.hops=hops;window.Ashford.rebuild=all;
 })();
+
+/* 3D logo: on slow or data-saving connections, or when the reader asks for less motion, show a still picture instead */
+(function(){
+  var f=document.getElementById("logo3d");if(!f||f.tagName!=="IFRAME")return;
+  var c=navigator.connection||{};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||"")){
+    var i=new Image();i.src="assets/img/logo-still.png";i.alt="";i.id="logo3d";i.setAttribute("aria-hidden","true");i.decoding="async";f.replaceWith(i)}
+})();

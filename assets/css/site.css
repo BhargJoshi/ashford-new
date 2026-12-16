@@ -8,6 +8,8 @@
 @font-face{font-family:Montserrat;src:url(../fonts/montserrat-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 
 :root{
+  /* brand palette: the only place these are defined */
+  --c:#F2EBDE;--g:#E3D8C4;--gd:#B8A98F;--m:#680C20;--x:#12060a;
   --f:'Montserrat','Helvetica Neue',Arial,sans-serif;
   --w-title:600;--w-body:400;
   --pad:clamp(16px,3.4vw,48px);
@@ -28,7 +30,7 @@ h1 em,h2 em,h3 em,.mq em,.vs__txt h3 em{font-style:normal;font-weight:600}
 h2{font-size:var(--t-display);line-height:1.08;letter-spacing:-.015em}
 .m{padding-bottom:.14em}
 .lead{font-size:var(--t-lead)}
-.u{font-size:clamp(10px,.9vw + 6px,12px);letter-spacing:.08em}
+.u{font-size:clamp(12px,.9vw + 6px,12px);letter-spacing:.08em}
 .logo{font-weight:600;font-size:clamp(14px,1.2vw + 8px,18px);letter-spacing:0}
 .links{font-weight:500}
 .btn{font-weight:600}
@@ -38,26 +40,26 @@ h2{font-size:var(--t-display);line-height:1.08;letter-spacing:-.015em}
   /* three-up groups stay three-up on a phone */
   .reel{grid-template-columns:1fr 1.25fr 1fr!important;gap:8px}
   .reel .vt,.reel .vt:nth-child(2){aspect-ratio:3/4}
-  .reel .vt .u{left:6px;bottom:6px;padding:3px 6px;font-size:8px}
+  .reel .vt .u{left:6px;bottom:6px;padding:3px 6px;font-size:12px}
   .fx{grid-template-columns:repeat(3,1fr)!important}
   .fx li{border-right:1px solid rgba(242,235,222,.2)!important;border-bottom:0!important;padding:16px 10px;gap:8px}
   .fx li:last-child{border-right:0!important}
   .fx .vi-disc{width:34px;height:34px;padding:8px}
-  .fx .t{font-size:13px}.fx li p:last-child{font-size:11px;line-height:1.35}
+  .fx .t{font-size:13px}.fx li p:last-child{font-size:12px;line-height:1.35}
   .stair{grid-template-columns:repeat(4,1fr)!important;gap:6px}
   .stair__step{min-height:180px!important;padding:10px!important}
-  .stair__step h3{font-size:12px!important;line-height:1.15}.stair__step p{font-size:10px;line-height:1.3}
+  .stair__step h3{font-size:12px!important;line-height:1.15}.stair__step p{font-size:12px;line-height:1.3}
   .stair__step .vi-disc{width:30px;height:30px;padding:7px}
-  .stair__step:after{right:8px;top:6px;font-size:9px}
+  .stair__step:after{right:8px;top:6px;font-size:12px}
   .head{flex-direction:row!important;align-items:flex-end!important;gap:14px}
-  .head .lead{text-align:right!important;font-size:11px;max-width:15ch}
+  .head .lead{text-align:right!important;font-size:12px;max-width:15ch}
   .sd{display:flex!important}
   .sd i{height:28px}
   .btn{height:40px;padding:6px 16px;font-size:12px}
 }
 /* the menu overlay still takes over on small screens */
 @media(max-width:900px){.links{font-size:24px;font-weight:600;letter-spacing:0}.links .btn{font-size:14px}}
-@media(max-width:480px){.sd{font-size:9px}}
+@media(max-width:480px){.sd{font-size:12px}}
 
 /* phone menu: hiding the nav with a transform would trap the fixed menu overlay inside it */
 @media(max-width:900px){
@@ -75,7 +77,7 @@ svg.hop{z-index:3;color:var(--x)}.dk svg.hop,.xx svg.hop{color:var(--c)}
 .lp.ch li,.sess.ch li{grid-template-columns:clamp(34px,4.4vw,64px) 1fr;gap:4px 12px;padding:clamp(14px,2.2vw,28px) 0;align-items:center}
 .lp.ch .n,.sess.ch .vi-disc{grid-row:1/3}
 .lp.ch h3,.sess.ch h3{grid-column:2;font-size:var(--t-row);font-weight:600;line-height:1.1;letter-spacing:-.01em}
-.lp.ch p,.sess.ch p{grid-column:2;font-size:clamp(11px,1vw + 5px,15px);opacity:.75;font-weight:400;max-width:48ch}
+.lp.ch p,.sess.ch p{grid-column:2;font-size:clamp(12px,1vw + 5px,15px);opacity:.75;font-weight:400;max-width:48ch}
 .lp.ch i,.sess.ch i{display:none}.lp.ch li>span:not(.n){display:none}
 .sess.ch .vi-disc{width:clamp(34px,4vw,48px);height:clamp(34px,4vw,48px);padding:9px}
 
@@ -89,13 +91,13 @@ svg.hop{z-index:3;color:var(--x)}.dk svg.hop,.xx svg.hop{color:var(--c)}
   /* pathways: three roles side by side, compare table stays a table */
   .trio{flex-direction:row!important;height:clamp(230px,62vw,320px)!important;gap:6px}
   .trio li,.trio li:hover{flex:1!important;height:auto!important}
-  .trio .k{font-size:12px;white-space:normal;line-height:1.15}.trio .lk{font-size:9px;line-height:1.25}
-  .trio figcaption{left:8px;right:8px;bottom:8px}.trio .dev{left:6px;top:6px;font-size:7px;padding:3px 6px}
+  .trio .k{font-size:12px;white-space:normal;line-height:1.15}.trio .lk{font-size:12px;line-height:1.25}
+  .trio figcaption{left:8px;right:8px;bottom:8px}.trio .dev{left:6px;top:6px;font-size:12px;padding:3px 6px}
   .pc{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px;margin-top:44px}
-  .pcard{--pad2:8px;--pt:32px;--cut:14px;--rd:34px;min-height:0!important;gap:6px}.pcard[data-i="0"]{--pt:46px}.pcard h3{font-size:13px;margin-top:2px}.pcard .tg{font-size:11px}.pcard .pl,.pcard .pn{display:none}
-  .pcard .po{font-size:10px;gap:4px;padding-top:8px}.pcard .po i{width:22px;height:22px;font-size:11px}.pcard:hover,.pcard.on{transform:none!important}
+  .pcard{--pad2:8px;--pt:32px;--cut:14px;--rd:34px;min-height:0!important;gap:6px}.pcard[data-i="0"]{--pt:46px}.pcard h3{font-size:13px;margin-top:2px}.pcard .tg{font-size:12px}.pcard .pl,.pcard .pn{display:none}
+  .pcard .po{font-size:12px;gap:4px;padding-top:8px}.pcard .po i{width:22px;height:22px;font-size:12px}.pcard:hover,.pcard.on{transform:none!important}
   .cmp{display:table!important}.cmp thead{display:table-header-group!important}.cmp tbody{display:table-row-group!important}.cmp tr{display:table-row!important;padding:0!important}
-  .cmp th,.cmp td{display:table-cell!important;width:auto!important;padding:10px 6px!important;font-size:11px!important;border-bottom:1px solid rgba(18,6,10,.25)!important}
+  .cmp th,.cmp td{display:table-cell!important;width:auto!important;padding:10px 6px!important;font-size:12px!important;border-bottom:1px solid rgba(18,6,10,.25)!important}
   .cmp thead th{font-size:12px!important}.cmp td:before{display:none!important}
   .tl{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 }
@@ -113,7 +115,7 @@ footer nav{position:static;top:auto;left:auto;right:auto;z-index:auto;display:bl
 .pmx__vis>svg .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.pmx__vis>svg .soft{opacity:.4}.pmx__vis>svg .dash{stroke-dasharray:4 7}.pmx__vis>svg .rg{fill:none;stroke:currentColor;stroke-width:2}.pmx__vis>svg .faint{opacity:.3}.pmx__vis>svg .dot{fill:currentColor}
 .pmx__vis .ins{font-size:clamp(18px,1.7vw,24px);line-height:1.15;font-weight:600}
 .pmx__body{overflow:auto;padding:clamp(26px,3.4vw,52px);display:flex;flex-direction:column;gap:clamp(16px,1.8vw,24px);overscroll-behavior:contain}
-.pmx__k{opacity:.6}.pmx__body h2{font-size:clamp(28px,3.4vw,46px);line-height:1.05}.pmx__tg{font-size:clamp(18px,1.7vw,22px);line-height:1.25;margin-top:-6px}
+.pmx__k{opacity:.72}.pmx__body h2{font-size:clamp(28px,3.4vw,46px);line-height:1.05}.pmx__tg{font-size:clamp(18px,1.7vw,22px);line-height:1.25;margin-top:-6px}
 .pmx__who{font-size:15px;line-height:1.45}.pmx__who b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--m)}
 .pmx__body h3{font-size:clamp(17px,1.5vw,20px);margin-bottom:8px}
 .pmx__cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pmx__cols>div{padding:clamp(16px,1.8vw,22px);background:var(--g);border-radius:8px}.pmx__cols>.b{background:var(--m);color:var(--c)}
@@ -125,12 +127,39 @@ footer nav{position:static;top:auto;left:auto;right:auto;z-index:auto;display:bl
 html.pm-open{overflow:hidden}
 .vsc{border:1px solid var(--m);border-radius:10px;overflow:hidden;background:#fff}
 .vsc h3{margin:0;padding:14px 18px;background:var(--m);color:var(--c);font-size:clamp(16px,1.5vw,19px)}
-.vsc__h{display:grid;grid-template-columns:.8fr 1fr 1fr;padding:8px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--g)}.vsc__h span:last-child{color:var(--m)}
+.vsc__h{display:grid;grid-template-columns:.8fr 1fr 1fr;padding:8px 18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--g)}.vsc__h span:last-child{color:var(--m)}
 .vsc ul{margin:0;padding:0;list-style:none}.vsc li{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:14px;padding:12px 18px;border-bottom:1px solid var(--g);font-size:13.5px;line-height:1.35;align-items:start}.vsc li:last-child{border-bottom:0}
-.vsc li b{font-weight:600}.vsc li span{opacity:.7}.vsc li .a{opacity:1;font-weight:600;color:var(--m)}.vsc__l{display:none;font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.vsc li b{font-weight:600}.vsc li span{opacity:.7}.vsc li .a{opacity:1;font-weight:600;color:var(--m)}.vsc__l{display:none;font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 @media(max-width:900px){.pmx{width:100vw;margin:auto 0 0;border-radius:16px 16px 0 0}.pmx__in{display:block;height:auto;max-height:92svh;overflow:auto;overscroll-behavior:contain}.pmx__vis{padding:22px 22px 18px;gap:12px}.pmx__vis>svg{flex:none;height:clamp(120px,34vw,170px)}.pmx__body{overflow:visible;padding:24px 22px 34px}.pmx__x{top:10px;right:10px}
  .vsc__h{display:none}.vsc li{grid-template-columns:1fr 1fr;gap:6px 12px}.vsc li b{grid-column:1/-1}.vsc__l{display:block}}
 .pmx__body>*,.pm__body>*{flex:none}
 .pm{margin:auto}
 .fq{font-size:clamp(18px,1.8vw,24px);font-weight:600;margin-bottom:14px;line-height:1.2}
 .fq{font-size:clamp(18px,1.8vw,24px);font-weight:600;margin-bottom:14px;line-height:1.2}
+
+
+/* ── brand rules, Dec 2026 ──────────────────────────────────────────────────────
+   1. Action colour: a filled button is the one main action in a section.
+      Maroon fill on light sections, cream fill on maroon/dark sections. Outlined = secondary. Underlined = quiet link.
+   2. Motif: the rising bars from the logo (.bars) is the one decorative device.
+   3. Keyboard focus is always visible. Motion respects the reader's setting. */
+.btn{background:var(--m);border-color:var(--m);color:var(--c)}
+.btn:hover{background:var(--x);border-color:var(--x)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.btn.o:hover{background:var(--m);color:var(--c);border-color:var(--m)}
+.dk .btn.o:hover,.hero .btn.o:hover{background:var(--c);color:var(--m);border-color:var(--c)}
+.dk .btn:not(.o):hover{background:var(--g);border-color:var(--g);color:var(--m)}
+
+.bars{display:block;width:44px;height:22px;background:currentColor;opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M2 22V14h3v8zM9 22V9h3v13zM16 22V5h3v17zM23 22V1h3v21zM30 22V6h3v16zM37 22V12h3v10z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cpath d='M2 22V14h3v8zM9 22V9h3v13zM16 22V5h3v17zM23 22V1h3v21zM30 22V6h3v16zM37 22V12h3v10z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fg>div:first-child .bars{margin-top:18px}
+
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+.btn:focus-visible{outline-color:var(--c);box-shadow:0 0 0 2px var(--m)}
+.dk .btn:focus-visible,.hero .btn:focus-visible{outline-color:var(--c);box-shadow:none}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* reading text never drops below 14px on a phone; labels and compact card text keep a 12px floor */
+@media(max-width:900px){.lead,p.lead{font-size:14px}}
+
+#logo3d{object-fit:contain}

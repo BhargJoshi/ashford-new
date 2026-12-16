@@ -6,16 +6,28 @@
 <title>The Method — Ashford Capital</title>
 <meta name="description" content="How Ashford teaches you to trade: read the chart, make a plan, act on it, and learn from every trade.">
 <meta name="theme-color" content="#680C20">
-<meta property="og:site_name" content="Ashford Capital">
-<meta property="og:title" content="The Method — Ashford Capital">
-<meta property="og:description" content="How Ashford teaches you to trade: read the chart, make a plan, act on it, and learn from every trade.">
-<meta property="og:type" content="website">
+<!--seo-->
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
+<link rel="canonical" href="https://ashford-new.vercel.app/method.html">
+<meta property="og:site_name" content="Ashford Capital">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Method — Ashford Capital">
+<meta property="og:description" content="How Ashford teaches you to trade: read the chart, make a plan, act on it, and learn from every trade.">
+<meta property="og:url" content="https://ashford-new.vercel.app/method.html">
+<meta property="og:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashford Capital logo and the line: We turn what traders know into what they do.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Method — Ashford Capital">
+<meta name="twitter:description" content="How Ashford teaches you to trade: read the chart, make a plan, act on it, and learn from every trade.">
+<meta name="twitter:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<!--/seo-->
 <style>
-:root{--c:#F2EBDE;--g:#E3D8C4;--gd:#B8A98F;--m:#680C20;--x:#12060a;--f:'Montserrat','Helvetica Neue',Arial,sans-serif;--pad:clamp(18px,3.4vw,48px)}
+/* brand tokens live in assets/css/site.css */
 *{box-sizing:border-box;margin:0;padding:0}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 html{scroll-behavior:smooth}html.lenis{scroll-behavior:auto}
@@ -48,7 +60,7 @@ nav.nv.s{background:var(--c);border-bottom:1px solid var(--g)}nav.nv.h{transform
 .menu{display:none;background:none;border:0;font:600 14px var(--f);color:inherit;cursor:pointer}
 /* side index */
 .ix{position:fixed;right:clamp(10px,1.6vw,24px);top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .4s}.ix.on{opacity:1;pointer-events:auto}
-.ix a{display:flex;align-items:center;gap:10px;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;mix-blend-mode:difference;color:#fff}
+.ix a{display:flex;align-items:center;gap:10px;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;mix-blend-mode:difference;color:#fff}
 .ix a span{opacity:0;transform:translateX(8px);transition:opacity .3s,transform .3s}.ix a:hover span{opacity:1;transform:none}
 .ix a i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s,transform .3s}.ix a.on i{background:currentColor;transform:scale(1.3)}
 /* hero (light) */
@@ -65,7 +77,7 @@ nav.nv.s{background:var(--c);border-bottom:1px solid var(--g)}nav.nv.h{transform
 .art .ring.faint{animation:brth 4.2s ease-in-out infinite;transform-origin:280px 225px;transform-box:view-box}.art .ring.faint+.ring.faint{animation-delay:-2.1s}
 @keyframes brth{0%,100%{opacity:.18;transform:scale(1)}50%{opacity:.4;transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.art .ring.faint{animation:none}}
-@media(max-width:700px){.art .lbl{font-size:10px;padding:4px 8px}}
+@media(max-width:700px){.art .lbl{font-size:12px;padding:4px 8px}}
 .art .lbl{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border:1px solid var(--x);border-radius:99px;background:var(--c);white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
 .art .lbl.on{background:var(--m);color:var(--c);border-color:var(--m)}
 .sd{position:absolute;left:var(--pad);bottom:var(--pad);display:none}
@@ -112,15 +124,15 @@ nav.nv.s{background:var(--c);border-bottom:1px solid var(--g)}nav.nv.h{transform
 .p3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,16px)}
 .p3 li{display:flex;flex-direction:column;gap:8px;padding:clamp(14px,2vw,28px);border:1px solid var(--x);border-radius:8px;transition:background .45s,color .45s}
 .p3 li:hover{background:var(--m);color:var(--c);border-color:var(--m)}
-.p3 .n{font-weight:600;font-size:13px;opacity:.6}.p3 h3{font-size:clamp(18px,2.2vw,32px)}.p3 p{font-weight:400;font-size:clamp(13px,1.2vw,17px);line-height:1.35;opacity:.85}
+.p3 .n{font-weight:600;font-size:13px;opacity:.72}.p3 h3{font-size:clamp(18px,2.2vw,32px)}.p3 p{font-weight:400;font-size:clamp(13px,1.2vw,17px);line-height:1.35;opacity:.85}
 /* cta: circle reveal */
 .end{--cr:0;clip-path:circle(calc(var(--cr)*1%) at 50% 100%);background:var(--m);color:var(--c);padding:clamp(100px,13vw,200px) var(--pad) clamp(70px,9vw,120px);text-align:center}
 .end h2{font-size:clamp(30px,5.0vw,76px);margin:0 auto clamp(36px,5vw,64px);max-width:11em}
 .end .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.end .btn{height:56px;padding:8px 30px;font-size:16px}
 footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
-.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h2{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h2{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
 .fb{display:flex;justify-content:space-between;align-items:center;margin:50px 0 0;padding-top:22px;border-top:1px solid rgba(179,167,151,.3);font-size:13px;flex-wrap:wrap;gap:10px}.fb a{font-weight:600}
-.fine{margin-top:20px;opacity:.55;font-size:13px}.fine a{text-decoration:underline}
+.fine{margin-top:20px;opacity:.72;font-size:13px}.fine a{text-decoration:underline}
 @media(max-width:1100px){.ix{display:none}}
 @media(max-width:900px){
 .menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px;background:var(--c);color:var(--m)}
@@ -239,8 +251,8 @@ nav.nv:has(.links.open){color:var(--c)}
 </main>
 <footer class="site-footer">
   <div class="fg">
-    <div><a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">We help serious traders act on what they already know.</p></div>
-    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="begin.html">Take a Look Inside</a></li></ul></nav>
+    <div><a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">We turn what traders know into what they do.</p><span class="bars" aria-hidden="true"></span></div>
+    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="fit.html">Is Ashford for you?</a></li><li><a href="begin.html">Take a Look Inside</a></li></ul></nav>
     <nav aria-label="Legal and support"><h2>Legal &amp; support</h2><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="risk.html">Risk Disclosure</a></li><li><a href="disclaimer.html">Educational Disclaimer</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
   </div>
   <div class="fb u"><span>&copy; 2026 Ashford Capital. All rights reserved.</span><a href="#top" id="btt">Back to top</a></div>
