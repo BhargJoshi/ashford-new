@@ -159,6 +159,20 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .end h2{font-size:clamp(43px,8.5vw,130px);margin-bottom:46px}.end .wel{font-weight:400;margin-bottom:24px}
 .fm{display:flex;gap:10px;max-width:720px;flex-wrap:wrap}.fm input{flex:1;min-width:220px;height:56px;padding:0 18px;font:400 18px var(--f);background:transparent;color:var(--c);border:1px solid var(--c);border-radius:4px}.fm input::placeholder{color:var(--g);opacity:.7}.fm .btn{height:56px}
 .end small{display:block;margin-top:18px;opacity:.8;font-weight:400;font-size:15px}.end small a{text-decoration:underline}
+/* ask us a question (sits at the end of the closing block; same colours as the button row above) */
+.ask{position:relative;max-width:720px;margin-top:clamp(28px,4vw,44px);padding-top:clamp(18px,2.4vw,26px);border-top:1px solid rgba(242,235,222,.4);display:flex;flex-direction:column;gap:10px}
+.ask .u{opacity:.8}
+.ask__r{display:flex;gap:10px;flex-wrap:wrap}
+.ask input:not(.ask__hp),.ask textarea{flex:1;min-width:220px;padding:0 18px;font:400 18px var(--f);background:transparent;color:var(--c);border:1px solid var(--c);border-radius:4px}
+.ask input:not(.ask__hp){height:56px}
+.ask textarea{height:84px;padding:14px 18px;line-height:1.35;resize:none}
+.ask ::placeholder{color:var(--g);opacity:.7}
+.ask .btn{height:56px;align-self:flex-start}.ask .btn:disabled{opacity:.6;cursor:default}
+.ask :is(input,textarea,button):focus-visible{outline-color:var(--c)}
+.ask .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ask__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ask__s{font-size:15px;font-weight:400}.ask__s:empty{display:none}.ask__s a{text-decoration:underline}
+.ask small{margin-top:0}
 footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h5{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
 .fb{display:flex;justify-content:space-between;align-items:center;margin:50px 0 0;padding-top:22px;border-top:1px solid rgba(179,167,151,.3);font-size:13px;flex-wrap:wrap;gap:10px}.fb a{font-weight:600}
@@ -311,6 +325,23 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
   <h2><span class="m"><span>Oh, <em>hello.</em></span></span></h2>
   <div class="fm"><a class="btn" href="begin.html">Find your pathway</a></div>
   <small>Five short questions. A real person replies. We never send tips. Prefer to read first? <a href="https://substack.com/@ashfordcapital" target="_blank" rel="noopener">Get the weekly Case File.</a></small>
+  <form class="ask" id="ask" novalidate>
+    <span class="u">Have a question? Ask us.</span>
+    <div class="ask__r">
+      <label class="vh" for="ask-name">Your name</label>
+      <input id="ask-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required>
+      <label class="vh" for="ask-email">Your email</label>
+      <input id="ask-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" maxlength="200" required>
+    </div>
+    <div class="ask__r">
+      <label class="vh" for="ask-q">Your question</label>
+      <textarea id="ask-q" name="question" placeholder="What would you like to ask?" maxlength="2000" required></textarea>
+      <button class="btn o" type="submit">Send question</button>
+    </div>
+    <input class="ask__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="ask__s" role="status" aria-live="polite"></p>
+    <small>We use your details only to reply. <a href="privacy.html">Privacy Policy</a></small>
+  </form>
 </section>
 </main>
 
@@ -452,7 +483,7 @@ if(!RM){
  $$(".q").forEach((q,i,a)=>{if(i<a.length-1)gsap.to(q,{scale:.92-.0*i,opacity:.55,ease:"none",scrollTrigger:{trigger:a[i+1],start:"top 80%",end:"top 25%",scrub:true}})});
  /* closing block opens out as you arrive */
  gsap.fromTo(".end",{"--r":160},{"--r":0,ease:"none",scrollTrigger:{trigger:".end",start:"top bottom",end:"top 25%",scrub:true}});
- gsap.from(".fm,.end small,.end .wel",{opacity:0,y:24,stagger:.1,duration:.9,scrollTrigger:{trigger:".fm",start:"top 92%"}});
+ gsap.from(".fm,.end>small,.end .wel,.ask",{opacity:0,y:24,stagger:.1,duration:.9,scrollTrigger:{trigger:".fm",start:"top 92%"}});
  /* social preview: one image per platform, shown only while the pointer is over that row.
     Hover state is re-checked on every scroll tick, because smooth-scroll moves rows under a still cursor. */
  const pv=$("#pv"),pimgs=$$("#pv img"),qx=gsap.quickTo(pv,"x",{duration:.6,ease:"power3"}),qy=gsap.quickTo(pv,"y",{duration:.6,ease:"power3"});
@@ -468,6 +499,16 @@ if(!RM){
  /* magnetic buttons */
  $$(".btn").forEach(b=>{const x=gsap.quickTo(b,"x",{duration:.5,ease:"power3"}),y=gsap.quickTo(b,"y",{duration:.5,ease:"power3"});b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.32)});b.addEventListener("mouseleave",()=>{x(0);y(0)})});
 }else{gsap.set(".st .w",{opacity:1});gsap.set(".end",{"--r":0})}
+/* ask us a question: sends to /api/ask, which files it in the separate replies branch */
+(()=>{const f=$("#ask");if(!f)return;const s=f.querySelector(".ask__s"),b=f.querySelector("button"),L=b.textContent;
+ f.addEventListener("submit",async e=>{e.preventDefault();s.textContent="";
+  const d=Object.fromEntries(new FormData(f)),n=(d.name||"").trim(),m=(d.email||"").trim(),q=(d.question||"").trim();
+  if(!n||!q||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){s.textContent="Please add your name, a valid email and your question.";return}
+  b.disabled=true;b.textContent="Sending…";
+  try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,email:m,question:q,website:d.website||""})});
+   if(!r.ok)throw 0;f.reset();s.textContent="Thank you. A real person will reply to your email."}
+  catch(_){s.innerHTML='We could not send that just now. Please try again, or use the <a href="contact.html">Contact page</a>.'}
+  b.disabled=false;b.textContent=L})})();
 </script>
 </body>
 </html>
