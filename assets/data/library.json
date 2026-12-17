@@ -1,0 +1,351 @@
+{
+ "price": 499,
+ "sections": [
+  {
+   "id": "explainers",
+   "kind": "video",
+   "free": 5,
+   "items": [
+    {
+     "id": "ex-01",
+     "title": "Explainer 01",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "ex-02",
+     "title": "Explainer 02",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "ex-03",
+     "title": "Explainer 03",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "ex-04",
+     "title": "Explainer 04",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "ex-05",
+     "title": "Explainer 05",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "ex-06",
+     "title": "Explainer 06",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-07",
+     "title": "Explainer 07",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-08",
+     "title": "Explainer 08",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-09",
+     "title": "Explainer 09",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-10",
+     "title": "Explainer 10",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-11",
+     "title": "Explainer 11",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-12",
+     "title": "Explainer 12",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-13",
+     "title": "Explainer 13",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-14",
+     "title": "Explainer 14",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "ex-15",
+     "title": "Explainer 15",
+     "summary": "",
+     "duration": ""
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "kind": "blog",
+   "free": 5,
+   "items": [
+    {
+     "id": "bl-01",
+     "title": "Ashford Paper 01",
+     "summary": "Why experience did not protect most traders.",
+     "tag": "Paper",
+     "href": "paper.html"
+    },
+    {
+     "id": "bl-02",
+     "title": "Know the setting first",
+     "summary": "A chart pattern means little until you know what kind of market it is in.",
+     "tag": "Idea",
+     "read": "1 min read",
+     "body": [
+      "The same breakout can behave very differently in a trending market, in a sideways market, and just before big news. So check the setting first.",
+      [
+       "Trend: is the market going up, down, or sideways?",
+       "Calendar: is any big news coming?",
+       "Past prices: where has price reacted before, and how?"
+      ],
+      "The setting does not tell you what will happen. It tells you how much to trust a signal."
+     ]
+    },
+    {
+     "id": "bl-03",
+     "title": "What deserves your attention",
+     "summary": "Three boxes to sort the noise on your screen.",
+     "tag": "Method",
+     "read": "1 min read",
+     "body": [
+      "Most traders do not have too little information. They have too much, with no order. Put every input in a box:",
+      [
+       "Matters now: could change today's decision.",
+       "Keep watching: useful, but not enough to act on.",
+       "Noise: loud, but it has nothing to do with your trade."
+      ],
+      "Do not collect more. Put each input in a box, and act only on the first box."
+     ]
+    },
+    {
+     "id": "bl-04",
+     "title": "Four habits we hold",
+     "summary": "Four habits that stay the same, win or lose.",
+     "tag": "Standard",
+     "read": "1 min read",
+     "body": [
+      [
+       "Evidence first: test your view against facts, not against hope or the crowd.",
+       "Risk first: fix your risk before you enter, and keep to it when it hurts.",
+       "Own it: take responsibility for every decision and review it, win or lose.",
+       "Think alone: your judgment should stand without signals, tips or approval."
+      ]
+     ]
+    },
+    {
+     "id": "bl-05",
+     "title": "Why we give no signals",
+     "summary": "Why Ashford gives none, and what we teach instead.",
+     "tag": "Standard",
+     "read": "1 min read",
+     "body": [
+      "If you rely on signals, tips or a group's opinion, you have handed away the one skill that matters. Ashford does not give signals.",
+      "Our aim is a trader who can reach a decision, fix the risk and own the result, alone. Everything we teach builds towards that."
+     ]
+    },
+    {
+     "id": "bl-06",
+     "title": "Describe the market, do not guess it",
+     "summary": "Saying what kind of market it is works better than guessing the next move.",
+     "tag": "Idea",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-07",
+     "title": "What a full plan looks like",
+     "summary": "Five parts to write down before you trade.",
+     "tag": "Method",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-08",
+     "title": "Fix your exit first",
+     "summary": "Decide what proves you wrong before you decide what you want.",
+     "tag": "Method",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-09",
+     "title": "Freezing means the plan is unfinished",
+     "summary": "Doubt at entry usually means something was left undecided.",
+     "tag": "Idea",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-10",
+     "title": "FOMO means a missing rule",
+     "summary": "Fear of missing out fills the gap where a rule should be.",
+     "tag": "Idea",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-11",
+     "title": "Overtrading is hard waiting",
+     "summary": "Often it is the discomfort of waiting, not a real chance.",
+     "tag": "Idea",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-12",
+     "title": "When two methods disagree",
+     "summary": "Two methods that disagree are not two answers. You are missing a rule.",
+     "tag": "Idea",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-13",
+     "title": "Practice case: before big news",
+     "summary": "The market is near a high, a rate decision is two days away, and you have no trade. What do you do?",
+     "tag": "Practice case",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-14",
+     "title": "Trade review: good plan, losing trade",
+     "summary": "A loss that was part of the plan, checked in three separate parts.",
+     "tag": "Trade review",
+     "read": "1 min read"
+    },
+    {
+     "id": "bl-15",
+     "title": "Judge the plan, then the result",
+     "summary": "Ask three separate questions: thinking, follow-through, result.",
+     "tag": "Idea",
+     "read": "1 min read"
+    }
+   ]
+  },
+  {
+   "id": "shorts",
+   "kind": "short",
+   "free": 5,
+   "items": [
+    {
+     "id": "sh-01",
+     "title": "Short 01",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "sh-02",
+     "title": "Short 02",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "sh-03",
+     "title": "Short 03",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "sh-04",
+     "title": "Short 04",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "sh-05",
+     "title": "Short 05",
+     "summary": "",
+     "duration": "",
+     "url": ""
+    },
+    {
+     "id": "sh-06",
+     "title": "Short 06",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-07",
+     "title": "Short 07",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-08",
+     "title": "Short 08",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-09",
+     "title": "Short 09",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-10",
+     "title": "Short 10",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-11",
+     "title": "Short 11",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-12",
+     "title": "Short 12",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-13",
+     "title": "Short 13",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-14",
+     "title": "Short 14",
+     "summary": "",
+     "duration": ""
+    },
+    {
+     "id": "sh-15",
+     "title": "Short 15",
+     "summary": "",
+     "duration": ""
+    }
+   ]
+  }
+ ]
+}

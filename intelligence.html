@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Research — Ashford Capital</title>
-<meta name="description" content="Simple research and trading ideas from Ashford Capital. We show how we think. We do not predict markets.">
+<title>Intelligence — Ashford Capital</title>
+<meta name="description" content="Explainers, written notes and one-minute tool guides from Ashford Capital. The first five of each are free. We show how we think. We do not predict markets.">
 <meta name="theme-color" content="#680C20">
 <!--seo-->
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -14,16 +14,16 @@
 <link rel="canonical" href="https://ashford-new.vercel.app/intelligence.html">
 <meta property="og:site_name" content="Ashford Capital">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Research — Ashford Capital">
-<meta property="og:description" content="Simple research and trading ideas from Ashford Capital. We show how we think. We do not predict markets.">
+<meta property="og:title" content="Intelligence — Ashford Capital">
+<meta property="og:description" content="Explainers, written notes and one-minute tool guides from Ashford Capital. The first five of each are free. We show how we think. We do not predict markets.">
 <meta property="og:url" content="https://ashford-new.vercel.app/intelligence.html">
 <meta property="og:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ashford Capital logo and the line: We turn what traders know into what they do.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Research — Ashford Capital">
-<meta name="twitter:description" content="Simple research and trading ideas from Ashford Capital. We show how we think. We do not predict markets.">
+<meta name="twitter:title" content="Intelligence — Ashford Capital">
+<meta name="twitter:description" content="Explainers, written notes and one-minute tool guides from Ashford Capital. The first five of each are free. We show how we think. We do not predict markets.">
 <meta name="twitter:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
 <!--/seo-->
 <style>
@@ -37,14 +37,13 @@ a{color:inherit;text-decoration:none}ul,ol{list-style:none}img{display:block;max
 .m{display:block;overflow:hidden;padding-bottom:.08em}.m>span{display:block}
 h1,h2{font-weight:600;line-height:1.1;letter-spacing:-.015em}
 h2{font-size:clamp(27px,4.2vw,63px)}h2 em,h1 em{font-weight:400}
-h3{font-weight:600;font-size:clamp(22px,2.4vw,33px);line-height:1.1;letter-spacing:-.015em}
 .u{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 .sec{padding:clamp(80px,12vw,170px) var(--pad)}.dk{background:var(--m);color:var(--c)}
 .lead{font-weight:400;font-size:19px;max-width:36ch;line-height:1.4}
 .btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:8px 22px;border-radius:4px;background:var(--x);color:var(--c);font-weight:600;font-size:14px;border:1px solid var(--x);transition:background .3s,color .3s,border-color .3s;cursor:pointer;font-family:var(--f)}
 .btn:hover{background:var(--m);border-color:var(--m)}.btn.o{background:transparent;color:inherit;border-color:currentColor}.btn.o:hover{background:var(--c);color:var(--m)}
+.btn:disabled{opacity:.6;cursor:default}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gd);transform:scaleX(0);transform-origin:0 50%;z-index:95}
-.top{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;padding:8px var(--pad);background:var(--m);color:var(--c)}.top span{opacity:.75}
 nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--c);transition:transform .5s,background .4s,color .4s}
 nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{transform:translateY(-140%)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.015em}.logo img{height:28px;width:auto}
@@ -53,7 +52,6 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .links .btn{height:38px;background:var(--c);color:var(--m);border-color:var(--c)}nav.s .links .btn{background:var(--m);color:var(--c);border-color:var(--m)}
 .menu{display:none;background:none;border:0;font:600 14px var(--f);color:inherit}
 .hero{position:relative;height:100svh;min-height:680px;background:var(--m);color:var(--c);display:flex;flex-direction:column;justify-content:flex-end;padding:116px var(--pad) var(--pad);overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.1),rgba(18,6,10,.55));z-index:1}
 #logo3d{position:absolute;z-index:2;right:0;top:84px;height:calc(100% - 190px);width:min(60vw,860px);border:0;background:transparent;color-scheme:normal}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.55}
@@ -62,50 +60,90 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .art .rg{fill:none;stroke:var(--c);stroke-width:2}.art text{fill:var(--c);font:600 11px var(--f);letter-spacing:.08em;text-transform:uppercase}
 .hero h1{position:relative;z-index:3;font-size:clamp(29px,5.2vw,80px);margin-left:-.03em;max-width:12.5em}
 .hero .row{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(242,235,222,.4)}
-.hero p{font-weight:400;font-size:clamp(18px,1.8vw,24px);max-width:30ch;line-height:1.25}
-.sd{display:flex;align-items:center;gap:12px}.sd i{display:block;width:1px;height:46px;background:var(--c);transform-origin:top}
-.mq{background:var(--c);overflow:hidden;padding:clamp(30px,5vw,70px) 0;border-bottom:1px solid var(--g)}
-.mq div{display:flex;width:max-content;font-weight:600;font-size:clamp(31px,4.5vw,63px);letter-spacing:-.015em;line-height:1;white-space:nowrap}
-.mq span{padding-right:.5em}.mq em{font-weight:400;color:var(--m)}
-.sub{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:22px var(--pad);border-bottom:1px solid var(--g)}.sub .u{margin-right:10px;opacity:.6}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chips a,.chips button{font:600 14px var(--f);padding:8px 16px;border:1px solid var(--x);border-radius:99px;background:transparent;color:inherit;cursor:pointer;transition:background .3s,color .3s}.chips a:hover,.chips button:hover,.chips button.on{background:var(--m);color:var(--c);border-color:var(--m)}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(36px,5vw,70px);border-bottom:1px solid currentColor;padding-bottom:26px}.head .lead{text-align:right;opacity:.8}
-.reel{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;align-items:center;margin-bottom:clamp(70px,10vw,140px)}
-.vt{position:relative;aspect-ratio:3/4;background:var(--m);border-radius:8px;overflow:hidden;color:var(--c);border:0;cursor:pointer;font:inherit;text-align:left;display:block;width:100%}.vt:nth-child(2){aspect-ratio:4/5}
-.vt img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
-.vt .u{position:absolute;left:14px;bottom:14px;background:var(--x);padding:5px 10px;border-radius:99px;z-index:2}
-.vt b{position:absolute;inset:0;z-index:1;background:rgba(18,6,10,.88);padding:24px;font-weight:400;font-size:18px;line-height:1.3;opacity:0;transition:opacity .4s;display:flex;align-items:center}.vt[aria-expanded=true] b{opacity:1}
-.st p{font-weight:600;font-size:clamp(22px,2.8vw,39px);line-height:1;letter-spacing:-.015em;max-width:16em}
-.st .w{opacity:.14;display:inline-block;margin-right:.2em}
-.st .ft{display:flex;justify-content:space-between;align-items:center;margin-top:50px;gap:20px;flex-wrap:wrap}
-.lp li{position:relative;display:grid;grid-template-columns:90px 1fr 1fr 40px;gap:20px;align-items:center;padding:clamp(22px,3vw,40px) 0;border-bottom:1px solid rgba(179,167,151,.45);transition:padding .5s cubic-bezier(.7,0,.2,1),background .4s,color .4s}
-.lp li:hover{padding-left:24px;padding-right:24px;background:var(--c);color:var(--m)}
-.lp .n{font-weight:600;font-size:14px;opacity:.7}.lp h3{font-size:clamp(22px,2.8vw,40px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.lp p{font-weight:400;font-size:19px}.lp i{font-style:normal;font-size:28px;transition:transform .4s}.lp li:hover i{transform:rotate(-45deg)}
-.lpf{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:20px;flex-wrap:wrap}
-.sr{display:block;width:100%;margin-bottom:26px;font:600 clamp(22px,2.0vw,24px) var(--f);letter-spacing:-.015em;background:transparent;color:var(--x);border:0;border-bottom:2px solid var(--x);padding:10px 0;border-radius:0}.sr::placeholder{color:var(--gd)}
-.lctl{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px}.lctl .u{opacity:.7}
-.it{border-top:1px solid var(--gd)}.it:last-child{border-bottom:1px solid var(--gd)}
-.lb{display:grid;grid-template-columns:60px 1.1fr 1.4fr 30px;gap:20px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:clamp(22px,2.6vw,36px) 0;transition:padding .45s,background .45s,color .45s}
-.lb:hover,.it.open .lb{padding-left:24px;padding-right:24px;background:var(--x);color:var(--c)}
-.lb .n{font-weight:600;font-size:14px;opacity:.7}.lb .t{font-weight:600;font-size:clamp(24px,2.8vw,42px);letter-spacing:-.015em;line-height:1}.lb .sm{font-weight:400;font-size:17px;opacity:.85}.lb .u{display:none}
-.lb i{font-style:normal;font-size:30px;line-height:1;transition:transform .4s;justify-self:end}.it.open .lb i{transform:rotate(45deg)}
+.hero p{font-weight:400;font-size:clamp(18px,1.8vw,24px);max-width:34ch;line-height:1.25}
+
+/* jump bar */
+.sub{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:18px var(--pad);border-bottom:1px solid var(--g)}.sub .u{margin-right:10px;opacity:.72}
+.sub .btn{margin-left:auto;height:40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips a{font:600 14px var(--f);padding:8px 16px;border:1px solid var(--x);border-radius:99px;background:transparent;color:inherit;transition:background .3s,color .3s}.chips a:hover{background:var(--m);color:var(--c);border-color:var(--m)}
+
+/* the three library sections: quiet intro on the left, clean list on the right */
+.lib{padding:clamp(64px,9vw,130px) var(--pad);border-bottom:1px solid var(--g)}
+.lib__in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,6vw,110px);align-items:start}
+.lib__h{position:sticky;top:110px}
+.lib__h .u{opacity:.72;margin-bottom:18px}
+.lib__h .lead{margin-top:20px;opacity:.85}
+.lib__h .cnt{margin-top:26px;opacity:.72}
+.lib__b .msg{font-weight:600}
+.rows{border-top:1px solid var(--gd)}.rows>li{border-bottom:1px solid var(--g)}
+.row{display:grid;grid-template-columns:36px 132px minmax(0,1fr) 28px;gap:clamp(12px,2vw,24px);align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:clamp(16px,2vw,24px) 0;transition:padding .4s cubic-bezier(.7,0,.2,1),background .4s}
+.rows--b .row{grid-template-columns:36px minmax(0,1fr) 28px}
+.row:is(button,a):hover,.it.open .row{padding-left:14px;padding-right:14px;background:var(--g)}
+.row.soon{cursor:default}
+.row .n{font-weight:600;font-size:14px;opacity:.72}
+.row .t{display:block;font-weight:600;font-size:clamp(17px,1.7vw,22px);line-height:1.2;letter-spacing:-.01em}
+.row .sm{display:block;margin-top:6px;font-weight:400;font-size:15px;line-height:1.4;opacity:.78}
+.row .mt{display:block;margin-top:8px;opacity:.72}
+.row .ic{justify-self:end;font-size:22px;line-height:1;transition:transform .4s}.it.open .row .ic{transform:rotate(45deg)}
+.row.is-lk .t,.row.is-lk .sm{opacity:.78}
+.th{position:relative;aspect-ratio:16/9;background:var(--m);color:var(--c);border-radius:4px;overflow:hidden;display:grid;place-items:center}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .pl,.tile .pl{position:relative;z-index:1;width:0;height:0;border-left:14px solid var(--c);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.th.lk{background:var(--x)}.lkic{display:block;width:20px;height:20px;position:relative;z-index:1}
 .pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.7,0,.2,1)}.it.open .pn{grid-template-rows:1fr}.pn>div{overflow:hidden}
-.bd2{padding:8px 0 40px 80px;max-width:calc(80px + 62ch);font-weight:400;font-size:19px}.bd2 p{margin-top:16px}.bd2 ul{margin-top:16px}.bd2 li{padding:11px 0;border-top:1px solid var(--gd);font-weight:600}
-.empty{margin-top:30px;font-weight:600}.rule{margin-top:50px;font-weight:600;font-size:clamp(22px,3vw,40px);letter-spacing:-.015em}
+.bd2{padding:6px 0 30px 60px;max-width:calc(60px + 60ch);font-weight:400;font-size:17px}.bd2 p{margin-top:14px}.bd2 ul{margin-top:14px}.bd2 li{padding:10px 0;border-top:1px solid var(--gd);font-weight:600;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile{position:relative;aspect-ratio:9/16;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:12px;text-align:left;font:inherit;color:var(--c);background:var(--m);border:0;border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.tile:is(button):hover{transform:translateY(-4px)}.tile.soon{cursor:default}.tile.lk{background:var(--x)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:has(img):after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.15),rgba(18,6,10,.75))}
+.tile .n,.tile .tx{position:relative;z-index:2}.tile .n{font-weight:600;font-size:13px;opacity:.85}
+.tile .pl{position:absolute;left:50%;top:50%;margin:-9px 0 0 -7px;opacity:.9}
+.tile .lkic{position:absolute;right:12px;top:12px;width:18px;height:18px}
+.tile .t{display:block;font-weight:600;font-size:clamp(13px,1.3vw,17px);line-height:1.15}.tile .mt{display:block;margin-top:6px;opacity:.78;font-size:12px}
+.gate{display:flex;align-items:center;gap:clamp(14px,2vw,24px);flex-wrap:wrap;margin-top:clamp(26px,3vw,40px);padding:clamp(18px,2.4vw,28px);border:1px solid var(--gd);border-radius:8px}
+.gate>svg{flex:none;width:22px;height:22px}.gate .gx{flex:1;min-width:200px}.gate .gt{font-weight:600;font-size:clamp(17px,1.6vw,20px);line-height:1.2}.gate .gs{margin-top:4px;font-size:15px;opacity:.78}
+.gate .ga{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ql{background:none;border:0;padding:0;font:600 14px var(--f);color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.lk-list{margin-top:clamp(22px,2.6vw,34px)}
+.ok{margin-top:clamp(22px,2.6vw,34px);opacity:.72}
+
+/* payment + closing, dark crimson */
 .end{--r:160;border-radius:50% 50% 0 0/calc(var(--r)*1px) calc(var(--r)*1px) 0 0;padding:clamp(90px,12vw,190px) var(--pad) clamp(60px,8vw,110px)}
-.end h2{font-size:clamp(25px,4.0vw,59px);margin-bottom:clamp(40px,6vw,80px)}
+.pay__g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:end;margin-bottom:clamp(60px,8vw,110px)}
+.end h2{font-size:clamp(25px,4.0vw,59px)}
+.pay .u{opacity:.72;margin-bottom:18px}.pay .lead{margin-top:20px;opacity:.9}
+.pay .btn:not(.o){background:var(--c);color:var(--m);border-color:var(--c);height:56px;padding:8px 30px;font-size:16px}.pay .btn:not(.o):hover{background:var(--g);border-color:var(--g)}
+.pay .fn{margin-top:16px;font-size:14px;opacity:.82}.pay .fn a{text-decoration:underline}
+.rs{margin-top:30px;padding-top:22px;border-top:1px solid rgba(242,235,222,.4);display:flex;flex-direction:column;gap:10px}
+.rs label{font-weight:600;font-size:14px}
+.rs .r{display:flex;gap:10px;flex-wrap:wrap}
+.rs input{flex:1;min-width:200px;height:48px;padding:0 16px;font:400 16px var(--f);background:transparent;color:var(--c);border:1px solid var(--c);border-radius:4px}
+.rs input::placeholder{color:var(--g);opacity:.7}.rs .btn{height:48px;padding:6px 20px;font-size:14px}
 .so a{display:grid;grid-template-columns:1fr 1fr 50px;gap:20px;align-items:center;padding:clamp(24px,3vw,42px) 0;border-top:1px solid rgba(242,235,222,.35);transition:padding .45s,background .45s,color .45s}.so li:last-child a{border-bottom:1px solid rgba(242,235,222,.35)}
 .so a:hover{padding-left:24px;padding-right:24px;background:var(--c);color:var(--m)}.so h3{font-size:clamp(22px,3.0vw,42px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.so span{font-weight:400;opacity:.85}.so span b{display:block;margin-top:8px}.so i{font-style:normal;font-size:28px;transition:transform .4s}.so a:hover i{transform:rotate(-45deg)}
+
+/* player */
+dialog{border:0;padding:0;background:var(--x);color:var(--c);width:min(92vw,980px);max-height:92svh;border-radius:8px;overflow:hidden;margin:auto}
+dialog.v{width:min(92vw,400px)}
+dialog::backdrop{background:rgba(18,6,10,.82)}
+.pv{position:relative;aspect-ratio:16/9;background:var(--x)}dialog.v .pv{aspect-ratio:9/16;max-height:80svh;margin:0 auto}
+.pv iframe,.pv video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pb{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px}.pb b{font-weight:600;font-size:15px}
+.pb button{background:none;border:1px solid var(--c);color:var(--c);border-radius:4px;font:600 14px var(--f);padding:6px 14px;cursor:pointer}.pb button:hover{background:var(--c);color:var(--m)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;max-width:min(92vw,520px);background:var(--x);color:var(--c);padding:14px 18px;border-radius:4px;font-weight:600;font-size:14px;line-height:1.4;box-shadow:0 8px 30px rgba(18,6,10,.35)}.toast:empty{display:none}
+
 footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h5{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
 .fb{display:flex;justify-content:space-between;align-items:center;margin:50px 0 0;padding-top:22px;border-top:1px solid rgba(179,167,151,.3);font-size:13px;flex-wrap:wrap;gap:10px}.fb a{font-weight:600}
 .fine{margin-top:20px;opacity:.72;font-size:13px}.fine a{text-decoration:underline}
 @media(max-width:900px){
 .menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px}
-.hero .row,.head{flex-direction:column;align-items:flex-start}.head .lead{text-align:left}.sd,.art{display:none}.hero{height:100svh;min-height:540px;padding-bottom:calc(var(--pad) + 24px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:clamp(34px,10vw,48px)}.hero .row{margin-top:18px;padding-top:14px}#logo3d{left:0;right:0;width:100%;top:60px;height:calc(100% - 235px)}
-.reel{grid-template-columns:1fr}.vt,.vt:nth-child(2){aspect-ratio:4/3}
-.lp li{grid-template-columns:44px 1fr 30px}.lp p{grid-column:2}.lp i{grid-row:1;grid-column:3}
-.lb{grid-template-columns:36px 1fr 24px}.lb .u,.lb .sm{grid-column:2}.lb i{grid-row:1;grid-column:3}.bd2{padding-left:0}
+.hero .row{flex-direction:column;align-items:flex-start}.art{display:none}.hero{height:100svh;min-height:540px;padding-bottom:calc(var(--pad) + 24px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:clamp(34px,10vw,48px)}.hero .row{margin-top:18px;padding-top:14px}#logo3d{left:0;right:0;width:100%;top:60px;height:calc(100% - 235px)}
+.lib__in,.pay__g{grid-template-columns:1fr}.lib__h{position:static}
+.row{grid-template-columns:28px 96px minmax(0,1fr) 22px;gap:12px}.rows--b .row{grid-template-columns:28px minmax(0,1fr) 22px}
+.row .sm{font-size:14px}.bd2{padding-left:0}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{padding:9px;border-radius:6px}
 .so a{grid-template-columns:1fr 36px}.so span{grid-column:1}.so i{grid-row:1;grid-column:2}.fg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -125,42 +163,77 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
   <iframe id="logo3d" src="ashford-logo-3d-transparent.html?ui=0" title="Ashford logo, interactive 3D" loading="eager" allowtransparency="true" tabindex="-1"></iframe>
   <div class="art" id="art"></div>
   <h1 id="intel-title" aria-label="How we think."><span class="m"><span>How we</span></span><span class="m"><span><em>think.</em></span></span></h1>
-  <div class="row"><p class="rv">Simple notes on how we think about trades. We never predict the market.</p></div>
+  <div class="row"><p class="rv">Explainers, notes and one-minute tool guides. The first five of each are free.</p></div>
 </header>
 
-<div class="mq" aria-hidden="true"><div id="m1"></div></div>
+<div class="sub" id="jump">
+  <span class="u">In the library</span>
+  <div class="chips"><a href="#explainers">Explainers</a><a href="#notes">Notes</a><a href="#shorts">Shorts</a></div>
+  <button class="btn o" type="button" data-unlock><span>Unlock all · <span data-price>₹499</span></span></button>
+</div>
 
-
-<section class="sec" id="featured" aria-labelledby="featured-title">
-  <div class="head"><h2 id="featured-title"><span class="m"><span>Why knowing more</span></span><span class="m"><span>rarely fixes <em>freezing.</em></span></span></h2></div>
-  <div class="reel" id="reel"></div>
-  <div class="st">
-    <p id="stm">Most struggling traders already know enough. What they lack is a way to turn it into one clear decision.</p>
-    <div class="ft"><span class="lead" style="font-weight:600;font-size:22px">Knowing is not deciding.</span><a class="btn" href="method.html">See how it works</a></div>
+<section class="lib" id="explainers" data-sec="explainers" aria-labelledby="t-ex">
+  <div class="lib__in">
+    <div class="lib__h">
+      <p class="u">01 · Up to 5 minutes</p>
+      <h2 id="t-ex"><span class="m"><span>Five minutes,</span></span><span class="m"><span><em>one idea.</em></span></span></h2>
+      <p class="lead">Each explainer takes one idea and makes it clear enough to use.</p>
+      <p class="cnt u" aria-live="polite"></p>
+    </div>
+    <div class="lib__b"></div>
   </div>
 </section>
 
-<section class="sec dk" id="practice">
-  <div class="head"><h2><span class="m"><span>In</span></span><span class="m"><span><em>practice.</em></span></span></h2><p class="lead">A good decision picks one view, and fixes the risk.</p></div>
-  <ol class="lp ch" id="lp"></ol>
-  <div class="lpf"><a class="btn o" href="method.html">See how it works</a></div>
+<section class="lib" id="notes" data-sec="notes" aria-labelledby="t-nt">
+  <div class="lib__in">
+    <div class="lib__h">
+      <p class="u">02 · Short reads</p>
+      <h2 id="t-nt"><span class="m"><span>Notes on how</span></span><span class="m"><span><em>we decide.</em></span></span></h2>
+      <p class="lead">One decision at a time, in plain words. No predictions, no signals.</p>
+      <p class="cnt u" aria-live="polite"></p>
+    </div>
+    <div class="lib__b"></div>
+  </div>
 </section>
 
-<section class="sec" id="library" aria-labelledby="lib-title">
-  <div class="head"><h2 id="lib-title"><span class="m"><span>Search</span></span><span class="m"><span><em>our notes.</em></span></span></h2></div>
-  <label class="skip" for="lib-q">Search our notes</label>
-  <input id="lib-q" class="sr" type="search" placeholder="Search our notes" autocomplete="off">
-  <div class="lctl"><div class="chips" id="ch" role="group" aria-label="Filter by category"></div><p class="u" id="st" role="status" aria-live="polite"></p></div>
-  <ol id="ll"></ol>
-  <p class="empty" id="em" hidden>Nothing found. Try another word, or clear the filter.</p>
-  <p class="rule">No predictions. No signals. Only how we think.</p>
+<section class="lib" id="shorts" data-sec="shorts" aria-labelledby="t-sh">
+  <div class="lib__in">
+    <div class="lib__h">
+      <p class="u">03 · Up to 60 seconds</p>
+      <h2 id="t-sh"><span class="m"><span>One tool.</span></span><span class="m"><span><em>One minute.</em></span></span></h2>
+      <p class="lead">One market tool or strategy, made clear enough to act on.</p>
+      <p class="cnt u" aria-live="polite"></p>
+    </div>
+    <div class="lib__b"></div>
+  </div>
 </section>
+<noscript><p class="msg" style="padding:24px var(--pad)">Please turn on JavaScript to browse the library.</p></noscript>
 
-<section class="dk end" id="difference" aria-labelledby="diff-title">
-  <h2 id="diff-title"><span class="m"><span>Research shows how we think.</span></span><span class="m"><span><em>Pathways build the habit.</em></span></span></h2>
+<section class="dk end pay" id="unlock" aria-labelledby="t-un">
+  <div class="pay__g">
+    <div>
+      <p class="u">Full library</p>
+      <h2 id="t-un"><span class="m"><span>Everything,</span></span><span class="m"><span><em>for <span data-price>₹499</span>.</em></span></span></h2>
+      <p class="lead" id="pay-sum">One payment opens every locked explainer, note and short.</p>
+    </div>
+    <div class="pay__c">
+      <button class="btn" type="button" data-unlock><span>Unlock all · <span data-price>₹499</span></span></button>
+      <p class="fn">Secure payment with Razorpay. By paying you agree to the <a href="terms.html">Terms of Use</a>.</p>
+      <form class="rs" id="rs" novalidate>
+        <label for="rs-id">Already paid? Enter your payment ID</label>
+        <div class="r"><input id="rs-id" name="pid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pay_XXXXXXXXXXXXXX" maxlength="40"><button class="btn o" type="submit">Restore access</button></div>
+      </form>
+    </div>
+  </div>
   <ul class="so" id="so"></ul>
 </section>
 </main>
+
+<dialog id="pl" aria-label="Player">
+  <div class="pv" id="pv"></div>
+  <div class="pb"><b id="pt"></b><button type="button" data-close>Close</button></div>
+</dialog>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
 
 <footer>
   <div class="fg">
@@ -180,49 +253,122 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=(a,f)=>a.map(f).join("");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,G=!!window.gsap;
-/* ---- data ---- */
-$("#m1").innerHTML='<span>No predictions.</span><span><em>No signals.</em></span><span>Only how we think.</span>'.repeat(4);
-$("#reel").innerHTML=H([["hesitation","Freezing","A hand reaches for the buy button on a rising chart and stops short, while the clock keeps moving."],["conflict","Mixed signals","A trader sits between two screens, one showing a rising market and one a falling market, unsure which to trust."],["inconsistent","Random results","An erratic results chart above uneven wins and losses, with dice and coins on the desk."]],v=>`<button class="vt" type="button" aria-expanded="false"><img src="assets/img/art/${v[0]}.webp" width="1200" height="900" loading="lazy" decoding="async" alt="${v[2]}" onerror="this.remove()"><b aria-hidden="true">${v[2]}</b><span class="u">${v[1]}</span></button>`);
-$$(".vt").forEach(b=>b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true"));
-$("#lp").innerHTML=H(["Decide what matters first","Fix your exit in advance","Size the trade by your risk","Judge the plan before the result"],(t,i)=>`<li><span class="n">0${i+1}</span><h3>${t}</h3><span></span><i aria-hidden="true">→</i></li>`);
-$("#so").innerHTML=H([["Ashford Paper 01","Why experience did not protect most traders.","Read the paper","paper.html"],["Pathways","Pick the one that fits you.","View Pathways","pathways.html"],["A few questions","Find your best next step.","Take a Look Inside","begin.html"]],s=>`<li><a href="${s[3]}"><h3>${s[0]}</h3><span>${s[1]}${s[2]?`<b class="u">${s[2]}</b>`:""}</span><i aria-hidden="true">→</i></a></li>`);
-const sm=$("#stm");sm.innerHTML=sm.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const KEY="ashford_library_token",NOUN={explainers:"explainers",notes:"notes",shorts:"shorts"};
+const LOCK='<svg class="lkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+let D=null,UNL=null,TOKEN=LS.get(KEY),busy=false,tt;
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+function toast(m,ms){const t=$("#toast");t.textContent=m;clearTimeout(tt);if(m)tt=setTimeout(()=>t.textContent="",ms||7000)}
+async function api(path,body,token){
+ const r=await fetch(path,{method:body===undefined?"GET":"POST",headers:Object.assign({},body===undefined?{}:{"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:body===undefined?undefined:JSON.stringify(body)});
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok||!j||j.ok===false){const e=new Error("api");e.status=r.status;throw e}
+ return j}
+
+/* ---- what an item looks like once we know whether it is open ---- */
+const isFree=(s,i)=>i<s.free;
+const full=(s,it,i)=>isFree(s,i)?it:Object.assign({},it,(UNL&&UNL[it.id])||{});
+const locked=(s,i)=>!isFree(s,i)&&!UNL;
+const num=i=>String(i+1).padStart(2,"0");
+const bodyHTML=b=>H(b,x=>Array.isArray(x)?`<ul>${H(x,l=>`<li>${esc(l)}</li>`)}</ul>`:`<p>${esc(x)}</p>`);
+
+function item(s,si,it,i){
+ const d=full(s,it,i),lk=locked(s,i),n=num(i),a=`data-s="${si}" data-i="${i}"`;
+ const ready=s.kind==="blog"?!!(d.body||d.href):!!d.url;
+ if(s.kind==="short"){
+  if(lk)return `<li><button class="tile lk" type="button" ${a} aria-label="${esc(it.title)}, locked. Unlock the library to watch."><span class="n">${n}</span>${LOCK}<span class="tx"><b class="t">${esc(it.title)}</b>${it.duration?`<span class="mt">${esc(it.duration)}</span>`:""}</span></button></li>`;
+  const inner=`<span class="n">${n}</span>${d.thumb?`<img src="${esc(d.thumb)}" alt="" loading="lazy">`:""}${ready?'<i class="pl" aria-hidden="true"></i>':""}<span class="tx"><b class="t">${esc(d.title)}</b><span class="mt">${ready?esc(d.duration||"Short"):"Coming soon"}</span></span>`;
+  return ready?`<li><button class="tile" type="button" ${a} aria-label="Play: ${esc(d.title)}">${inner}</button></li>`:`<li><div class="tile soon">${inner}</div></li>`}
+ if(s.kind==="blog"){
+  const meta=[d.tag,d.read].filter(Boolean).join(" · ");
+  const tx=`<span class="tx"><b class="t">${esc(it.title)}</b>${it.summary?`<span class="sm">${esc(it.summary)}</span>`:""}<span class="mt u">${esc(meta)}</span></span>`;
+  if(lk)return `<li><button class="row is-lk" type="button" ${a} aria-label="${esc(it.title)}, locked. Unlock the library to read."><span class="n">${n}</span>${tx}${LOCK}</button></li>`;
+  if(d.href)return `<li><a class="row" href="${esc(d.href)}"><span class="n">${n}</span>${tx}<span class="ic" aria-hidden="true">→</span></a></li>`;
+  if(d.body)return `<li class="it"><h3 style="font:inherit"><button class="row" type="button" ${a} aria-expanded="false" aria-controls="pn-${s.id}-${i}"><span class="n">${n}</span>${tx}<span class="ic" aria-hidden="true">+</span></button></h3><div class="pn" id="pn-${s.id}-${i}" role="region"><div><div class="bd2">${bodyHTML(d.body)}</div></div></div></li>`;
+  return `<li><div class="row soon"><span class="n">${n}</span>${tx.replace(esc(meta),"Coming soon")}</div></li>`}
+ /* video */
+ const th=x=>`<span class="th${x?" lk":""}">${x?LOCK:(d.thumb?`<img src="${esc(d.thumb)}" alt="" loading="lazy">`:"")}${!x&&ready?'<i class="pl" aria-hidden="true"></i>':""}</span>`;
+ const tx=(m)=>`<span class="tx"><b class="t">${esc(it.title)}</b>${it.summary?`<span class="sm">${esc(it.summary)}</span>`:""}<span class="mt u">${esc(m)}</span></span>`;
+ if(lk)return `<li><button class="row is-lk" type="button" ${a} aria-label="${esc(it.title)}, locked. Unlock the library to watch."><span class="n">${n}</span>${th(true)}${tx(it.duration||"Explainer")}${LOCK}</button></li>`;
+ return ready?`<li><button class="row" type="button" ${a} aria-label="Play: ${esc(d.title)}"><span class="n">${n}</span>${th(false)}${tx(d.duration||"Explainer")}<span class="ic" aria-hidden="true">→</span></button></li>`
+  :`<li><div class="row soon"><span class="n">${n}</span>${th(false)}${tx("Coming soon")}</div></li>`}
+
+const list=(s,si,from,to)=>{const k=s.kind==="short"?"tiles":"rows"+(s.kind==="blog"?" rows--b":"");return `<ol class="${k}">${H(s.items.slice(from,to),(it,j)=>item(s,si,it,from+j))}</ol>`};
+
+function renderSection(s,si){
+ const box=$(`#${s.id} .lib__b`),cnt=$(`#${s.id} .cnt`),more=s.items.length-s.free;
+ if(UNL){box.innerHTML=list(s,si,0,s.items.length)+`<p class="ok u">Full library unlocked</p>`;cnt.textContent=`${s.items.length} pieces · all open`;return}
+ cnt.textContent=`${s.free} free · ${more} more`;
+ box.innerHTML=list(s,si,0,s.free)+(more>0?`<div class="gate">${LOCK}<div class="gx"><p class="gt">${more} more ${NOUN[s.id]}</p><p class="gs">They open when you unlock the full library.</p></div><div class="ga"><button class="btn" type="button" data-unlock><span>Unlock all · <span data-price>${money(D.price)}</span></span></button><button class="ql" type="button" aria-expanded="false" aria-controls="lk-${s.id}">See the titles</button></div></div><div class="lk-list" id="lk-${s.id}" hidden>${list(s,si,s.free,s.items.length)}</div>`:"")}
+
+function renderAll(){
+ D.sections.forEach(renderSection);
+ $$("[data-price]").forEach(e=>e.textContent=money(D.price));
+ const more=D.sections.map(s=>s.items.length-s.free);
+ $("#pay-sum").textContent=UNL?"Your full library is open. Thank you.":`One payment opens ${more[0]} more explainers, ${more[1]} more notes and ${more[2]} more shorts.`}
+
+/* ---- opening things ---- */
+function embed(u){try{const x=new URL(u,location.href);if(!/^https?:$/.test(x.protocol))return null;const h=x.hostname.replace(/^www\./,"");let id;
+ if(h==="youtu.be")id=x.pathname.slice(1);else if(/(^|\.)youtube\.com$/.test(h))id=x.searchParams.get("v")||(/^\/(shorts|embed)\/([\w-]{6,})/.exec(x.pathname)||[])[2];
+ if(id&&/^[\w-]{6,}$/.test(id))return{t:"f",src:`https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`};
+ if(h==="vimeo.com"){const m=/\/(\d+)/.exec(x.pathname);if(m)return{t:"f",src:`https://player.vimeo.com/video/${m[1]}?autoplay=1`}}
+ if(/\.(mp4|webm|mov)$/i.test(x.pathname))return{t:"v",src:x.href};
+ return{t:"a",src:x.href}}catch(e){return null}}
+function play(s,d){const e=embed(d.url);if(!e)return toast("This link could not be opened.");
+ if(e.t==="a"){window.open(e.src,"_blank","noopener");return}
+ const dg=$("#pl");dg.classList.toggle("v",s.kind==="short");$("#pt").textContent=d.title;
+ $("#pv").innerHTML=e.t==="f"?`<iframe src="${esc(e.src)}" title="${esc(d.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<video src="${esc(e.src)}" controls autoplay playsinline></video>`;
+ if(window.lenis)lenis.stop();dg.showModal()}
+const dlg=$("#pl");
+function closePlayer(){dlg.close()}
+dlg.addEventListener("close",()=>{$("#pv").innerHTML="";if(window.lenis)lenis.start()});
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))closePlayer()});
+
+let rt;const rf=()=>{clearTimeout(rt);rt=setTimeout(()=>G&&ScrollTrigger.refresh(),650)};
+document.addEventListener("click",e=>{
+ if(e.target.closest("[data-unlock]")){startPayment();return}
+ const q=e.target.closest(".ql");
+ if(q){const l=$("#"+q.getAttribute("aria-controls")),o=l.hidden;l.hidden=!o;q.setAttribute("aria-expanded",o);q.textContent=o?"Hide the titles":"See the titles";rf();return}
+ const b=e.target.closest("button.row[data-s],button.tile[data-s]");if(!b)return;
+ const si=+b.dataset.s,i=+b.dataset.i,s=D.sections[si];
+ if(locked(s,i)){startPayment();return}
+ const d=full(s,s.items[i],i);
+ if(s.kind==="blog"){const li=b.closest(".it"),o=li.classList.toggle("open");b.setAttribute("aria-expanded",o);rf();return}
+ play(s,d)});
+
+/* ---- payment ---- */
+function loadRzp(){return new Promise((ok,no)=>{if(window.Razorpay)return ok();const sc=document.createElement("script");sc.src="https://checkout.razorpay.com/v1/checkout.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function accept(token,fresh){
+ try{const r=await api("/api/library",undefined,token);UNL=r.items||{};TOKEN=token;LS.set(KEY,token);renderAll();animateLists();
+  if(fresh)toast("The full library is open. Thank you.")}
+ catch(e){if(e.status===401){LS.del(KEY);TOKEN=null;UNL=null}else if(fresh)toast("Your payment is done, but the library is not loading right now. Please refresh in a minute.")}}
+async function startPayment(){
+ if(busy)return;busy=true;
+ try{
+  const o=await api("/api/order",{});
+  await loadRzp();
+  const rz=new Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.orderId,name:"Ashford Capital",description:"Full library access",
+   theme:{color:getComputedStyle(document.documentElement).getPropertyValue("--m").trim()},
+   handler:async r=>{try{const u=await api("/api/unlock",{order_id:r.razorpay_order_id,payment_id:r.razorpay_payment_id,signature:r.razorpay_signature});await accept(u.token,true)}
+    catch(e){toast("Your payment went through, but we could not open the library yet. Keep this payment ID: "+r.razorpay_payment_id+". Use “Already paid?” below, or contact us.",20000)}finally{busy=false}},
+   modal:{ondismiss(){busy=false}}});
+  rz.open()
+ }catch(e){busy=false;toast(e.status===503?"Payments open soon. Please check back shortly.":"We could not start the payment. Please try again.")}}
+$("#rs").addEventListener("submit",async e=>{e.preventDefault();const id=$("#rs-id").value.trim();
+ if(!/^pay_[A-Za-z0-9]{8,32}$/.test(id))return toast("Please enter the payment ID from your receipt. It starts with pay_");
+ try{const u=await api("/api/unlock",{payment_id:id});await accept(u.token,true);$("#rs-id").value=""}
+ catch(e){toast(e.status===503?"Payments open soon. Please check back shortly.":e.status===404?"We could not find a completed library payment with that ID.":"We could not check that just now. Please try again.")}});
+
+/* ---- closing links, hero art, chrome ---- */
+$("#so").innerHTML=H([["Pathways","Pick the one that fits you.","View Pathways","pathways.html"],["A few questions","Find your best next step.","Take a Look Inside","begin.html"]],s=>`<li><a href="${s[3]}"><h3>${s[0]}</h3><span>${s[1]}<b class="u">${s[2]}</b></span><i aria-hidden="true">→</i></a></li>`);
 /* hero art: layers of information, one lens brings the relevant layer into focus */
 {const Y=[80,115,155,195,229,275,312,355,385],P=(i,b)=>Array.from({length:14},(_,k)=>(k?"L":"M")+(16+k*40)+" "+(b+Math.sin(k*.55+i*1.3)*(b>220&&b<240?7:15)).toFixed(1)).join(" ");
 $("#art").innerHTML=`<svg viewBox="0 0 560 440" role="img" aria-label="Layers of market information with one lens bringing the relevant layer into focus."><defs><clipPath id="lc"><circle cx="330" cy="214" r="96"/></clipPath></defs><g>${H(Y,(b,i)=>`<path class="ln fa" pathLength="1" d="${P(i,b)}"/>`)}</g><g clip-path="url(#lc)">${H(Y,(b,i)=>`<path class="ln${i==4?" bd":""}" pathLength="1" d="${P(i,b)}"/>`)}</g><circle class="rg" cx="330" cy="214" r="96"/><circle class="rg fa" cx="330" cy="214" r="110"/><path class="ln bd" d="M399.1 283.1l60 60"/><text x="12" y="418">Noise</text><text x="262" y="344">What matters</text></svg>`}
-/* library */
-const CT={m:"Reading the market",d:"Making the call",o:"Trading habits"};
-const L=[
-["m","Idea","Know the setting first","A chart pattern means little until you know what kind of market it is in.",["The same breakout can behave very differently in a trending market, in a sideways market, and just before big news. So check the setting first.",["Trend: is the market going up, down, or sideways?","Calendar: is any big news coming?","Past prices: where has price reacted before, and how?"],"The setting does not tell you what will happen. It tells you how much to trust a signal."]],
-["m","Method","What deserves your attention","Three boxes to sort the noise on your screen.",["Most traders do not have too little information. They have too much, with no order. Put every input in a box:",["Matters now: could change today's decision.","Keep watching: useful, but not enough to act on.","Noise: loud, but it has nothing to do with your trade."],"Do not collect more. Put each input in a box, and act only on the first box."]],
-["m","Idea","Describe the market, do not guess it","Saying what kind of market it is works better than guessing the next move.",["Say what kind of market it is, and which style of trading suits it. Do not claim to know what happens next.","Our research stays at this level: the setting, never a call. If something here sounds like a prediction, it does not belong."]],
-["d","Method","What a full plan looks like","Five parts to write down before you trade.",[["Idea: what you think will happen, and why.","Must be true: what has to be there for the idea to hold.","Other views: the other ways the chart could play out.","Confidence: how sure you are, shown by trade size, not by feeling.","Exit point: the price where your idea is wrong, fixed in advance."],"If one part is missing, the plan is not finished. Trading on it is a guess."]],
-["d","Method","Fix your exit first","Decide what proves you wrong before you decide what you want.",["Before you enter, write down what would prove your idea wrong, using things you can see on the chart. Your trade size then follows from how far that point is, and from a risk limit you set in advance.","An idea with no exit point is just a hope. It also leaves every later decision to your mood, because nothing was agreed beforehand."]],
-["d","Idea","Freezing means the plan is unfinished","Doubt at entry usually means something was left undecided.",["You usually freeze when the entry rule, the size or the exit was never fixed. At the moment of entry, you are forced to decide under pressure what you should have decided earlier.","Decide those things beforehand, and entry becomes ticking a list, not arguing with your fear."]],
-["d","Idea","FOMO means a missing rule","Fear of missing out fills the gap where a rule should be.",["You feel FOMO when you have no rule for a move that has already started. A rule like \"no entry beyond a set distance from my planned price\" turns a feeling into a calm decision you made earlier."]],
-["d","Idea","Overtrading is hard waiting","Often it is the discomfort of waiting, not a real chance.",["Overtrading usually has little to do with the market. It is hard to do nothing. A good plan includes \"no trade\", and counts a day with no good setup as a right call, not a wasted day."]],
-["d","Idea","When two methods disagree","Two methods that disagree are not two answers. You are missing a rule.",["Mixed signals freeze you because you never decided which method answers which question. Give each a job in advance, for example one for direction and another for timing.","Then decide what happens when they disagree. A tie-break rule is part of a good decision."]],
-["d","Practice case","Practice case: before big news","The market is near a high, a rate decision is two days away, and you have no trade. What do you do?",["Made-up example. A market index is pushing against its high of the last few weeks. A rate decision is due in two days. You hold no trade.","Three choices: act before the news, wait until after it, or stay out. None is right by default. Each is fine only if you can answer three questions:",["What must be true for this to work?","What would prove it wrong, and when?","How much do I lose if I am wrong?"],"We judge your thinking, not your guess about what happens next."]],
-["d","Trade review","Trade review: good plan, losing trade","A loss that was part of the plan, checked in three separate parts.",["Made-up example. A buy was taken after price broke out of a range. The idea, the conditions and the exit were written beforehand. Price fell back into the range and the trade was closed at the planned exit.",["Thinking: strong. The idea and its conditions were clear and sensible.","Follow-through: as planned. Size, entry and exit matched the written plan.","Result: a loss. But it stayed within the risk fixed in advance."],"Verdict: change nothing. Calling this a mistake would teach the wrong lesson."]],
-["o","Idea","Judge the plan, then the result","Ask three separate questions: thinking, follow-through, result.",["Results come from luck as well as from decisions. Judging a decision only by its result teaches the wrong lesson both ways: it rewards lucky moves and punishes good ones.",["Was the thinking sound, given what you knew then?","Did you follow the plan?","What was the result, and how much of it was normal luck?"]]],
-["o","Standard","Four habits we hold","Four habits that stay the same, win or lose.",[["Evidence first: test your view against facts, not against hope or the crowd.","Risk first: fix your risk before you enter, and keep to it when it hurts.","Own it: take responsibility for every decision and review it, win or lose.","Think alone: your judgment should stand without signals, tips or approval."]]],
-["o","Standard","Why we give no signals","Why Ashford gives none, and what we teach instead.",["If you rely on signals, tips or a group's opinion, you have handed away the one skill that matters. Ashford does not give signals.","Our aim is a trader who can reach a decision, fix the risk and own the result, alone. Everything we teach builds towards that."]]];
-const txt=h=>h.replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").toLowerCase();
-$("#ll").innerHTML=H(L,(e,i)=>{const b=H(e[4],x=>Array.isArray(x)?`<ul>${H(x,l=>`<li>${l}</li>`)}</ul>`:`<p>${x}</p>`);
- return `<li class="it" data-c="${e[0]}" data-s="${(e[2]+" "+e[3]+" "+e[1]+" "+CT[e[0]]+" "+txt(b)).toLowerCase()}"><h3><button class="lb" type="button" id="lt${i}" aria-expanded="false" aria-controls="lp${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="u">${e[1]} · ${CT[e[0]]}</span><span class="t">${e[2]}</span><span class="sm">${e[3]}</span><i aria-hidden="true">+</i></button></h3><div class="pn" id="lp${i}" role="region" aria-labelledby="lt${i}"><div><div class="bd2">${b}</div></div></div></li>`});
-$("#ch").innerHTML=H([["all","All"],["m",CT.m],["d",CT.d],["o",CT.o]],(c,i)=>`<button type="button" data-c="${c[0]}" aria-pressed="${!i}" class="${i?"":"on"}">${c[1]}</button>`);
-let cat="all",q="",rt;const items=$$(".it");
-const rf=()=>{clearTimeout(rt);rt=setTimeout(()=>G&&ScrollTrigger.refresh(),650)};
-const filt=()=>{let n=0;items.forEach(li=>{const ok=(cat==="all"||li.dataset.c===cat)&&li.dataset.s.includes(q);li.hidden=!ok;n+=ok});
- $("#st").textContent=`Showing ${n} of ${items.length}`;$("#em").hidden=n>0;rf()};
-$("#lib-q").oninput=e=>{q=e.target.value.trim().toLowerCase();filt()};
-$$("#ch button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$("#ch button").forEach(x=>{const o=x===b;x.classList.toggle("on",o);x.setAttribute("aria-pressed",o)});filt()});
-$$(".lb").forEach(b=>b.onclick=()=>{const li=b.closest(".it"),o=li.classList.toggle("open");b.setAttribute("aria-expanded",o);rf()});
-filt();
-/* chrome */
 $("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));$("#lk").classList.remove("open");if(t&&window.lenis){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));
-if(!G){}else{
+let animateLists=()=>{};
+if(G){
 gsap.registerPlugin(ScrollTrigger);
 if(!RM){window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 const nav=$("#nav");let ly=0;
@@ -242,22 +388,22 @@ gsap.ticker.add(t=>{if(!on)return;grp.rotation.z=t*.12;tilt.rotation.x+=((.9+my*
 if(!RM){
  const tl=gsap.timeline();
  tl.from(".hero h1 .m>span",{yPercent:115,duration:1.2,stagger:.12,ease:"power4.out"},0)
-  .from(".rv",{opacity:0,y:20,duration:.9,stagger:.12,ease:"power3.out"},"-=.7").from("nav,.top",{yPercent:-100,duration:.7,ease:"power3.out",clearProps:"transform"},"-=.8")
+  .from(".rv",{opacity:0,y:20,duration:.9,stagger:.12,ease:"power3.out"},"-=.7").from("nav",{yPercent:-100,duration:.7,ease:"power3.out",clearProps:"transform"},"-=.8")
   .from("#art .ln",{strokeDashoffset:1,strokeDasharray:1,duration:1.6,stagger:.05,ease:"power2.out"},"-=1.1");
- gsap.to(".sd i",{scaleY:.3,repeat:-1,yoyo:true,duration:1,ease:"sine.inOut"});
- gsap.to(".hero video",{yPercent:12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
- const loopX=gsap.to("#m1",{xPercent:-25,duration:30,ease:"none",repeat:-1});
- ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const v=s.getVelocity()/400;gsap.to(loopX,{timeScale:1+Math.abs(v),duration:.3,overwrite:true});gsap.to(loopX,{timeScale:1,duration:1,delay:.3})}});
- gsap.to(".st .w",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:".st p",start:"top 80%",end:"bottom 45%",scrub:true}});
- $$(".vt").forEach((v,i)=>{gsap.fromTo(v,{yPercent:[10,-6,16][i],clipPath:"inset(18% 18% round 8px)"},{yPercent:[-10,4,-16][i],clipPath:"inset(0% 0% round 8px)",ease:"none",scrollTrigger:{trigger:"#reel",start:"top 95%",end:"center 40%",scrub:true}});const im=v.querySelector("img");if(im)gsap.to(im,{yPercent:-8,ease:"none",scrollTrigger:{trigger:v,start:"top bottom",end:"bottom top",scrub:true}})});
- $$(".sec h2,.end h2").forEach(h=>gsap.from(h.querySelectorAll(".m>span"),{yPercent:110,duration:1.1,stagger:.12,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 85%"}}));
- $$(".head .lead").forEach(p=>gsap.from(p,{opacity:0,y:20,duration:1,delay:.3,scrollTrigger:{trigger:p,start:"top 92%"}}));
- Ashford.chain($("#lp"),{end:"h3"});
- gsap.from(".it",{opacity:0,y:30,stagger:.06,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#ll",start:"top 88%"}});
+ $$(".lib h2,.end h2").forEach(h=>gsap.from(h.querySelectorAll(".m>span"),{yPercent:110,duration:1.1,stagger:.12,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 85%"}}));
+ $$(".lib__h .lead,.lib__h .cnt").forEach(p=>gsap.from(p,{opacity:0,y:20,duration:1,scrollTrigger:{trigger:p,start:"top 92%"}}));
  gsap.from("#so li",{opacity:0,y:30,stagger:.1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#so",start:"top 85%"}});
  gsap.fromTo(".end",{"--r":160},{"--r":0,ease:"none",scrollTrigger:{trigger:".end",start:"top bottom",end:"top 25%",scrub:true}});
+ animateLists=()=>{ScrollTrigger.batch(".lib__b .rows>li:not(.seen),.lib__b .tiles>li:not(.seen)",{start:"top 94%",once:true,onEnter:b=>{b.forEach(x=>x.classList.add("seen"));gsap.from(b,{opacity:0,y:24,stagger:.06,duration:.8,ease:"power3.out",overwrite:true})}});rf()};
  $$(".btn").forEach(b=>{const x=gsap.quickTo(b,"x",{duration:.5,ease:"power3"}),y=gsap.quickTo(b,"y",{duration:.5,ease:"power3"});b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.32)});b.addEventListener("mouseleave",()=>{x(0);y(0)})});
-}else{gsap.set(".st .w",{opacity:1});gsap.set(".end",{"--r":0})}}
+}else{gsap.set(".end",{"--r":0})}}
+
+/* ---- start: load the catalogue, then (if this browser already paid) open the rest ---- */
+(async()=>{
+ try{const r=await fetch("assets/data/library.json",{cache:"no-cache"});if(!r.ok)throw 0;D=await r.json()}
+ catch(e){$$(".lib__b").forEach(b=>b.innerHTML='<p class="msg">The library could not load. Please refresh the page.</p>');return}
+ renderAll();animateLists();
+ if(TOKEN)accept(TOKEN,false)})();
 </script>
 </body>
 </html>
