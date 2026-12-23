@@ -114,11 +114,11 @@ nav.nv.s{background:var(--c);border-bottom:1px solid var(--g)}nav.nv.h{transform
 .sheet>div{display:grid;grid-template-columns:clamp(88px,26%,130px) 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(242,235,222,.3)}
 .sheet dt{font-weight:600;font-size:13px;opacity:.7;padding-top:2px}.sheet dd{font-weight:400;font-size:clamp(14px,1.2vw,16px);line-height:1.35}
 .mx2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mx2 button{min-height:78px;border:1px solid currentColor;border-radius:6px;background:transparent;cursor:pointer;font-weight:600;font-size:clamp(14px,1.3vw,17px);line-height:1.2;padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:background .3s,color .3s}
+.mx2 button{min-height:64px;border:1px solid currentColor;border-radius:6px;background:transparent;cursor:pointer;font-weight:600;font-size:clamp(14px,1.3vw,17px);line-height:1.2;padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:background .3s,color .3s}
 .mx2 button small{font-weight:400;font-size:12px;opacity:.75}
 .mx2 button:hover{background:rgba(242,235,222,.14)}.mx2 button[aria-pressed=true]{background:var(--c);color:var(--m)}
 .mx2 .ax{font-weight:600;font-size:12px;opacity:.7;margin:0 0 8px}
-.vrd{margin-top:14px;padding-top:12px;border-top:1px solid currentColor;min-height:84px}.vrd h4{font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.015em}.vrd p{margin-top:4px;font-weight:400;font-size:15px;line-height:1.4;opacity:.9}
+.vrd{margin-top:14px;padding-top:12px;border-top:1px solid currentColor;min-height:56px}.vrd h4{font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.015em}.vrd p{margin-top:4px;font-weight:400;font-size:15px;line-height:1.4;opacity:.9}
 .pt{display:none}
 /* practise */
 .p3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,16px)}
@@ -212,24 +212,24 @@ nav.nv:has(.links.open){color:var(--c)}
   <div class="pt" role="tablist" aria-label="Plan or review"><button type="button" role="tab" id="pt0" aria-selected="true" aria-controls="pp0">Commit Sheet</button><button type="button" role="tab" id="pt1" aria-selected="false" aria-controls="pp1">Review</button></div>
   <div class="pr">
     <div id="pp0" role="tabpanel" aria-labelledby="pt0">
-      <p class="tg2">The Commit Sheet<small>Five lines, written before you trade. Example below.</small></p>
+      <p class="tg2">The Commit Sheet<small>Five lines, before you trade.</small></p>
       <dl class="sheet">
-        <div><dt>Idea</dt><dd>Price closes above its recent range, and many stocks rise with it.</dd></div>
-        <div><dt>Must be true</dt><dd>Most stocks agree. The policy news is as expected.</dd></div>
-        <div><dt>If wrong</dt><dd>The breakout fails and price falls back.</dd></div>
-        <div><dt>Confidence</dt><dd>Medium. Big news is due, so I keep the size small.</dd></div>
-        <div><dt>Exit point</dt><dd>The day closes back inside the range.</dd></div>
+        <div><dt>Idea</dt><dd>Price breaks out of its range.</dd></div>
+        <div><dt>Must be true</dt><dd>Most stocks agree.</dd></div>
+        <div><dt>If wrong</dt><dd>Price falls back.</dd></div>
+        <div><dt>Confidence</dt><dd>Medium. Small size.</dd></div>
+        <div><dt>Exit</dt><dd>Close back in range.</dd></div>
       </dl>
     </div>
     <div id="pp1" role="tabpanel" aria-labelledby="pt1" hidden>
-      <p class="tg2">The Review<small>Judge the plan, not just the result. Tap a box.</small></p>
+      <p class="tg2">The Review<small>Judge the plan, not the result.</small></p>
       <div class="mx2" id="mx2">
-        <button type="button" aria-pressed="true" data-t="Stay the course" data-x="Good plan, good result. Keep doing this.">Good plan<small>Good result</small></button>
-        <button type="button" aria-pressed="false" data-t="Stay the course" data-x="Good plan, bad result. That happens. Do not change a good plan.">Good plan<small>Bad result</small></button>
-        <button type="button" aria-pressed="false" data-t="Do not copy it" data-x="Weak plan, lucky result. Do not repeat it.">Weak plan<small>Good result</small></button>
-        <button type="button" aria-pressed="false" data-t="Fix your thinking" data-x="Weak plan, bad result. Find the gap in your idea.">Weak plan<small>Bad result</small></button>
+        <button type="button" aria-pressed="true" data-t="Stay the course" data-x="Keep doing this.">Good plan<small>Good result</small></button>
+        <button type="button" aria-pressed="false" data-t="Stay the course" data-x="Bad luck, not a bad plan.">Good plan<small>Bad result</small></button>
+        <button type="button" aria-pressed="false" data-t="Do not copy it" data-x="Luck. Do not repeat it.">Weak plan<small>Good result</small></button>
+        <button type="button" aria-pressed="false" data-t="Fix your thinking" data-x="Find the gap in your idea.">Weak plan<small>Bad result</small></button>
       </div>
-      <div class="vrd" aria-live="polite"><h4 id="vt">Stay the course</h4><p id="vx">Good plan, good result. Keep doing this.</p></div>
+      <div class="vrd" aria-live="polite"><h4 id="vt">Stay the course</h4><p id="vx">Keep doing this.</p></div>
     </div>
   </div>
 </section>

@@ -129,14 +129,9 @@ nav.nv.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav
 .gap h3{font-size:clamp(20px,2.3vw,34px)}.gap p{font-weight:400;font-size:clamp(14px,1.3vw,18px);opacity:.8}
 .mis__ins{grid-column:1/-1}
 /* choose: four tugs of war */
-.tug li{position:relative;display:grid;grid-template-columns:clamp(110px,16vw,240px) 1fr minmax(180px,30%);gap:clamp(14px,3vw,48px);align-items:center;padding:clamp(20px,2.6vw,36px) 0;border-top:1px solid rgba(242,235,222,.3)}.tug li:last-child{border-bottom:1px solid rgba(242,235,222,.3)}
+.tug li{position:relative;display:grid;grid-template-columns:clamp(110px,16vw,240px) 1fr;gap:clamp(14px,3vw,48px);align-items:center;padding:clamp(20px,2.6vw,36px) 0;border-top:1px solid rgba(242,235,222,.3)}.tug li:last-child{border-bottom:1px solid rgba(242,235,222,.3)}
 .tug .th{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--x)}.tug .th img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.7,0,.2,1)}.tug li:hover .th img{transform:scale(1.12)}
 .tug h3{font-size:clamp(22px,3vw,44px)}.tug h3 em{color:var(--gd)}.tug p{font-weight:400;font-size:clamp(14px,1.3vw,19px);margin-top:10px;max-width:34ch}
-.tug .sc{display:grid;gap:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.tug .sc .lb{display:flex;justify-content:space-between;gap:10px}.tug .sc .lb span{opacity:.5}
-.tug .sc .tr{--k:1;position:relative;height:2px;background:rgba(242,235,222,.3)}
-.tug .sc .tr:before{content:"";position:absolute;left:0;top:0;height:100%;width:calc(50% + (var(--w) - 50%)*var(--k));background:var(--c)}
-.tug .sc .tr:after{content:"";position:absolute;top:50%;left:calc(50% + (var(--w) - 50%)*var(--k));width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px rgba(242,235,222,.18)}
 /* become: an ascent drawn across four steps */
 .asc{--step:clamp(18px,4.2vw,66px);position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,18px);align-items:start;padding-top:calc(var(--step)*3 + 24px)}
 .asc__step{position:relative;display:flex;flex-direction:column;gap:clamp(14px,2vw,26px);justify-content:space-between;min-height:clamp(220px,22vw,300px);padding:clamp(16px,2.2vw,32px);border:1px solid var(--x);border-radius:10px;background:transparent;transition:background .6s,color .6s}
@@ -151,8 +146,11 @@ svg.ap .pt{fill:var(--c);stroke:var(--m);stroke-width:2}svg.ap .rn{fill:var(--m)
 /* closing */
 .end{--r:160;border-radius:50% 50% 0 0/calc(var(--r)*1px) calc(var(--r)*1px) 0 0;padding:clamp(90px,12vw,190px) var(--pad) clamp(60px,8vw,110px)}
 .end h2{font-size:clamp(27px,4.0vw,63px);margin-bottom:clamp(40px,5vw,70px)}.end .wel{font-weight:400;margin-bottom:24px}
-.cl a{display:grid;grid-template-columns:1fr 50px;gap:20px;align-items:center;padding:clamp(24px,3vw,42px) 0;border-top:1px solid rgba(242,235,222,.4);transition:padding .45s,background .45s,color .45s}.cl li:last-child a{border-bottom:1px solid rgba(242,235,222,.4)}
-.cl a:hover{padding-left:24px;padding-right:24px;background:var(--c);color:var(--m)}.cl span{font-weight:600;font-size:clamp(22px,3.2vw,46px);letter-spacing:-.015em;line-height:1.1}.cl svg{width:36px;height:36px;transition:transform .4s;justify-self:end}.cl a:hover svg{transform:rotate(-45deg)}
+.cl{display:flex;flex-wrap:wrap;gap:14px}
+.cl a{display:inline-flex;align-items:center;gap:14px;padding:18px 28px;min-height:56px;border:1.5px solid var(--c);border-radius:4px;transition:background .3s,color .3s,transform .3s}
+.cl li:first-child a{background:var(--c);color:var(--m)}
+.cl a:hover,.cl a:focus-visible{background:var(--g);color:var(--m);transform:translateY(-2px)}.cl a:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.cl span{font-weight:600;font-size:16px;letter-spacing:.01em;line-height:1.2}.cl svg{width:20px;height:20px;flex:none;transition:transform .3s}.cl a:hover svg{transform:translateX(4px)}
 .end .fo a{text-decoration:underline}
 .end .fo{margin-top:34px;font-weight:400;opacity:.85;max-width:60ch}
 footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
@@ -168,7 +166,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .pil{--H:300px;gap:6px}.pil li{padding:12px 8px 20px;gap:8px}.pil li:before{top:-10px;height:10px}.pil .vi-disc{width:34px;height:34px;padding:8px}.pil .n{top:10px;right:10px;font-size:12px}.pil h3{font-size:14px}.pil p{font-size:12px;line-height:1.3;padding-bottom:0}
 .mis{grid-template-columns:1fr}.mis__fig{position:relative;top:auto}
 .gap{grid-template-columns:repeat(2,minmax(0,1fr))}.gap li{grid-template-columns:1fr;padding:14px}.gap li.on,.gap li:hover{transform:none}.gap .n{grid-row:auto;font-size:26px}.gap h3{font-size:15px}.gap p{font-size:12px}
-.tug li{grid-template-columns:84px 1fr;gap:10px 14px}.tug .sc{grid-column:1/-1}.tug h3{font-size:18px}.tug p{font-size:12px;margin-top:6px}
+.cl{flex-direction:column}.cl a{width:100%;justify-content:space-between}.tug li{grid-template-columns:84px 1fr;gap:10px 14px}.tug h3{font-size:18px}.tug p{font-size:12px;margin-top:6px}
 .asc{--step:16px;gap:6px}.asc__step{min-height:190px;padding:10px;gap:10px}.asc__step .vi-disc{width:30px;height:30px;padding:7px}.asc__step h3{font-size:12px;line-height:1.15;margin-bottom:6px;overflow-wrap:anywhere}.asc__step p{font-size:12px;line-height:1.3}.asc__step:after{right:8px;top:6px;font-size:12px}
 .fg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -227,7 +225,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 
 <section class="sec dk" id="philosophy" aria-labelledby="philosophy-title">
   <div class="head"><h2 id="philosophy-title"><span class="m"><span>What we</span></span><span class="m"><span><em>pick first.</em></span></span></h2></div>
-  <ul class="tug" id="tug"><li style="--w:72%"><div class="th" aria-hidden="true"><img src="assets/img/art/choose1.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><div><h3>Simple <em>over</em> clever</h3><p>A simple plan you can follow beats a clever one you cannot.</p></div><div class="sc" aria-hidden="true"><div class="lb"><b>Simple</b><span>Clever</span></div><div class="tr"></div></div></li><li style="--w:72%"><div class="th" aria-hidden="true"><img src="assets/img/art/choose2.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><div><h3>Doing <em>over</em> guessing</h3><p>Acting well matters more than guessing right.</p></div><div class="sc" aria-hidden="true"><div class="lb"><b>Doing</b><span>Guessing</span></div><div class="tr"></div></div></li><li style="--w:72%"><div class="th" aria-hidden="true"><img src="assets/img/art/choose3.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><div><h3>A plan <em>over</em> a mood</h3><p>A plan holds when your confidence does not.</p></div><div class="sc" aria-hidden="true"><div class="lb"><b>Plan</b><span>Mood</span></div><div class="tr"></div></div></li><li style="--w:72%"><div class="th" aria-hidden="true"><img src="assets/img/art/choose4.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><div><h3>Your view <em>over</em> tips</h3><p>No signals, tips or gurus needed.</p></div><div class="sc" aria-hidden="true"><div class="lb"><b>Yours</b><span>Borrowed</span></div><div class="tr"></div></div></li></ul>
+  <ul class="tug" id="tug"><li style="--w:72%"><div class="th" aria-hidden="true"><img src="assets/img/art/choose1.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><div><h3>Simple <em>over</em> clever</h3><p>A simple plan you can follow beats a clever one you cannot.</p></div></li><li style="--w:72%"><div class="th" aria-hidden="true"><img src="assets/img/art/choose2.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><div><h3>Doing <em>over</em> guessing</h3><p>Acting well matters more than guessing right.</p></div></li><li style="--w:72%"><div class="th" aria-hidden="true"><img src="assets/img/art/choose3.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><div><h3>A plan <em>over</em> a mood</h3><p>A plan holds when your confidence does not.</p></div></li><li style="--w:72%"><div class="th" aria-hidden="true"><img src="assets/img/art/choose4.webp" width="1200" height="800" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div><div><h3>Your view <em>over</em> tips</h3><p>No signals, tips or gurus needed.</p></div></li></ul>
 </section>
 
 <section class="sec" id="operator" aria-labelledby="operator-title">
@@ -290,7 +288,7 @@ let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(buildAsc,20
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(buildAsc);buildAsc();
 
 if(!A){
- $$(".bel .w").forEach(w=>w.style.opacity=1);$(".end").style.setProperty("--r",0);$$(".tug .tr").forEach(t=>t.style.setProperty("--k",1));
+ $$(".bel .w").forEach(w=>w.style.opacity=1);$(".end").style.setProperty("--r",0);
 }
 if(G&&!RM){
  gsap.registerPlugin(ScrollTrigger);
@@ -337,8 +335,8 @@ if(G&&!RM){
  gaps.forEach((li,i)=>{gsap.from(li,{opacity:0,y:40,duration:.9,ease:"power3.out",scrollTrigger:{trigger:li,start:"top 92%"}});
   if(innerWidth>900)ScrollTrigger.create({trigger:li,start:"top 58%",end:"bottom 58%",onToggle:s=>li._on(s.isActive)})});
 
- /* choose: each knob slides toward the chosen side as the row arrives */
- $$("#tug li").forEach(li=>{const tr=li.querySelector(".tr");gsap.fromTo(tr,{"--k":0},{"--k":1,ease:"none",scrollTrigger:{trigger:li,start:"top 88%",end:"top 48%",scrub:true}});
+ /* choose: each row reveals as it arrives */
+ $$("#tug li").forEach(li=>{
   gsap.from(li.querySelector("h3"),{opacity:0,x:-40,duration:1,ease:"power3.out",scrollTrigger:{trigger:li,start:"top 85%"}});
   gsap.from(li.querySelector(".th"),{clipPath:"inset(0 100% 0 0 round 8px)",duration:1.1,ease:"power4.out",scrollTrigger:{trigger:li,start:"top 85%"}})});
 
