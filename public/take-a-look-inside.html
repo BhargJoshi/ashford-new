@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brand">
+<head>
+<meta charset="utf-8">
+<title>Take a Look Inside — Ashford Capital</title>
+<meta name="description" content="Fly through Ashford Capital: the Terminal, the three pathways, the Decision Room and the trader at work.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#680C20">
+<!--seo-->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://ashford-new.vercel.app/take-a-look-inside.html">
+<meta property="og:site_name" content="Ashford Capital">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Take a Look Inside — Ashford Capital">
+<meta property="og:description" content="Fly through Ashford Capital: the Terminal, the three pathways, the Decision Room and the trader at work.">
+<meta property="og:url" content="https://ashford-new.vercel.app/take-a-look-inside.html">
+<meta property="og:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashford Capital logo and the line: We turn what traders know into what they do.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Take a Look Inside — Ashford Capital">
+<meta name="twitter:description" content="Fly through Ashford Capital: the Terminal, the three pathways, the Decision Room and the trader at work.">
+<meta name="twitter:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<!--/seo-->
+<link rel="stylesheet" href="assets/inside/inside.css">
+<style>@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}</style>
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="scrim" aria-hidden="true"></div>
+
+<div id="loader" role="status">
+  <img src="assets/inside/stills/poster.webp" alt="">
+  <div class="inner">
+    <p class="eyebrow">Take a look inside</p>
+    <div id="loadbar"><i></i></div>
+    <p class="note">Opening the building</p>
+  </div>
+</div>
+
+<header id="top">
+  <a class="brand" data-site="index.html" href="index.html"><img src="assets/inside/tex/logo_mark.webp" alt=""><span>Ashford Capital</span></a>
+  <div class="actions">
+    <div id="theme" hidden role="group" aria-label="Colour theme"><button type="button" data-theme="navy">Navy</button><button type="button" data-theme="brand">Maroon</button></div>
+    <a class="join" data-site="begin.html#assessment" href="begin.html#assessment">Join Ashford</a>
+    <a class="close" data-site="index.html" href="index.html" aria-label="Close and go back to the website">&#215;</a>
+  </div>
+</header>
+
+<nav id="rail" aria-label="Scenes">
+  <button type="button" data-go="0.170" data-from="0.055"><span>Enter Ashford</span><b>01</b></button>
+  <button type="button" data-go="0.268" data-from="0.205"><span>Ashford’s tools</span><b>02</b></button>
+  <button type="button" data-go="0.380" data-from="0.340"><span>Pathways</span><b>03</b></button>
+  <button type="button" data-go="0.530" data-from="0.480"><span>Decision Room</span><b>04</b></button>
+  <button type="button" data-go="0.655" data-from="0.615"><span>Executional Clarity</span><b>05</b></button>
+  <button type="button" data-go="0.902" data-from="0.840"><span>Independent operator</span><b>06</b></button>
+  <button type="button" data-go="1" data-from="0.930"><span>Find your place</span><b>07</b></button>
+</nav>
+
+<main id="story">
+  <section class="cap hero" data-from="-1" data-to="0.045">
+    <p class="eyebrow">Take a look inside</p>
+    <h1>See how Ashford works.</h1>
+    <p class="lead">The tools, the pathways, the live room and the trader at work.</p>
+    <p class="hint">Scroll to fly in</p>
+  </section>
+
+  <section class="cap centre" data-from="0.142" data-to="0.198">
+    <h2>Welcome to Ashford Capital.</h2>
+    <p class="lead">For traders who know the basics and want to act on them.</p>
+  </section>
+
+  <section class="cap card" data-from="0.238" data-to="0.281">
+    <p class="eyebrow">02 · Ashford’s tools</p>
+    <h2>The Ashford Terminal.</h2>
+    <p>Session summary, market bias and today’s focus in one place, so you read first and then decide.</p>
+    <p class="note">The real product interface, showing sample data.</p>
+  </section>
+
+  <section class="cap pill" data-from="0.283" data-to="0.327">
+    <p>The real Ashford Terminal, showing sample data.</p>
+  </section>
+
+  <section class="cap card" data-from="0.352" data-to="0.470">
+    <p class="eyebrow">03 · Pathways</p>
+    <h2>Find the one that sounds like you.</h2>
+    <ul class="paths">
+      <li><b>Market Readers</b><span>Learn to see.</span></li>
+      <li><b>Market Operators</b><span>Learn to act.</span></li>
+      <li><b>Capital Thinkers</b><span>Learn to allocate.</span></li>
+    </ul>
+    <p class="note">Select a pathway to look closer.</p>
+  </section>
+
+  <section class="cap card" data-from="0.498" data-to="0.568">
+    <p class="eyebrow">04 · The Decision Room</p>
+    <h2>A live room where you make the call.</h2>
+    <p>A session opens on a real past trade: just the facts, no spoilers.</p>
+    <ol id="session" class="chips"><li>Cold Case</li><li>We explain</li><li>I solve one</li><li>You pick the end</li><li>You solve one</li></ol>
+  </section>
+
+  <section class="cap centre low" data-from="0.580" data-to="0.605">
+    <h2>Now you solve one.</h2>
+  </section>
+
+  <section class="cap card clarity" data-from="0.628" data-to="0.842">
+    <p class="eyebrow">05 · Executional Clarity</p>
+    <h2>Where knowing becomes doing.</h2>
+    <ol id="podsteps" class="chips"><li>Analyse</li><li>Wait</li><li>Decide</li><li>Execute</li><li>Manage risk</li><li>Review</li></ol>
+    <div id="podtext">
+      <p>Mark what matters first. Here, two weeks inside one range.</p>
+      <p hidden>It closed above the range. That is still not an entry.</p>
+      <p hidden>Thesis, trigger and risk are written down before anything happens.</p>
+      <p hidden>The trigger appears. The order and the stop go in together.</p>
+      <p hidden>The size comes from the stop, so the loss is known in advance.</p>
+      <p hidden>The stop was hit. A loss, and the plan was followed.</p>
+    </div>
+    <p class="note">One past case, gold in May 2025. An illustration, not a signal.</p>
+  </section>
+
+  <section class="cap card" data-from="0.868" data-to="0.928">
+    <p class="eyebrow">06 · The independent operator</p>
+    <h2>Your own read. Your own decision.</h2>
+    <p>The aim: work through the whole process without waiting for someone else’s opinion or signal.</p>
+  </section>
+
+  <section class="cap finale" data-from="0.962" data-to="2">
+    <h2>You’ve seen inside Ashford.<br>Now find your place.</h2>
+    <p class="cta"><a class="btn" data-site="begin.html#assessment" href="begin.html#assessment">Join Ashford</a><button type="button" class="ghost" data-goto="0">Fly through again</button></p>
+    <p class="note">Education and mentorship only. Markets carry risk and no result is promised.</p>
+  </section>
+</main>
+
+<div id="spots"></div>
+
+<aside id="panel" inert aria-label="Pathway details">
+  <button type="button" id="panel-close" aria-label="Close pathway details">&#215;</button>
+  <div data-path="readers">
+    <p class="eyebrow">Market Readers · Learn to see</p>
+    <h3>Learn to read the market on your own.</h3>
+    <p class="who"><b>Who it is for</b>You know the terms, but they do not join up when you open a chart.</p>
+    <h4>What you build</h4>
+    <ul><li>Knowledge in the right order</li><li>Knowing what matters most</li><li>Your own view of the chart</li></ul>
+    <h4>What is included</h4>
+    <p>Live learning, guided practice, simple notes, checks and feedback.</p>
+    <p class="aim"><b>What we aim for, never a promise</b>You read charts yourself, without waiting for other people’s opinions.</p>
+    <a class="btn" data-site="begin.html?pathway=readers#assessment" href="begin.html?pathway=readers#assessment">Check your fit</a>
+  </div>
+  <div data-path="operators" hidden>
+    <p class="eyebrow">Market Operators · Learn to act</p>
+    <h3>Learn to take the trade without freezing.</h3>
+    <p class="who"><b>Who it is for</b>You understand the market, but your hand stops when real money is at stake.</p>
+    <h4>What you build</h4>
+    <ul><li>Turning analysis into a decision</li><li>Risk fixed before you enter</li><li>Calm when you are unsure</li></ul>
+    <h4>What is included</h4>
+    <p>Daily live trading, real-time practice, risk guidance and trade reviews.</p>
+    <p class="aim"><b>What we aim for, never a promise</b>You follow your plan, with risk fixed before you enter.</p>
+    <a class="btn" data-site="begin.html?pathway=operators#assessment" href="begin.html?pathway=operators#assessment">Check your fit</a>
+  </div>
+  <div data-path="thinkers" hidden>
+    <p class="eyebrow">Capital Thinkers · Learn to allocate</p>
+    <h3>Learn to look after your money.</h3>
+    <p class="who"><b>Who it is for</b>You trade well enough, and now want to manage your whole money, not just single trades.</p>
+    <h4>What you build</h4>
+    <ul><li>When money flows in and out</li><li>Thinking about your whole portfolio</li><li>Never too much on one idea</li></ul>
+    <h4>What is included</h4>
+    <p>Group discussions, market mood reports, portfolio tools and money reviews.</p>
+    <p class="aim"><b>What we aim for, never a promise</b>You spread your money with care, so it lasts.</p>
+    <a class="btn" data-site="begin.html?pathway=thinkers#assessment" href="begin.html?pathway=thinkers#assessment">Check your fit</a>
+  </div>
+</aside>
+
+<div id="progress" aria-hidden="true"><i></i></div>
+<div id="track" aria-hidden="true"></div>
+
+<div id="stills">
+  <h1>See how Ashford works.</h1>
+  <p class="why">A still tour. <button type="button" id="go3d" class="ghost">Play the 3D flight</button></p>
+  <figure><img data-src="assets/inside/stills/aerial.webp" alt="The Ashford building seen from above at dusk"><figcaption><b>Take a look inside</b>The tools, the pathways, the live room and the trader at work.</figcaption></figure>
+  <figure><img data-src="assets/inside/stills/lobby.webp" alt="The entrance hall with the Ashford Capital wall"><figcaption><b>01 · Welcome to Ashford Capital</b>For traders who know the basics and want to act on them.</figcaption></figure>
+  <figure><img data-src="assets/inside/stills/desk.webp" alt="A desk with three monitors showing the Ashford Terminal"><figcaption><b>02 · The Ashford Terminal</b>The real product interface, showing sample data.</figcaption></figure>
+  <figure><img data-src="assets/inside/stills/gallery.webp" alt="Gallery wall for the three pathways"><figcaption><b>03 · Pathways</b>Market Readers learn to see. Market Operators learn to act. Capital Thinkers learn to allocate.</figcaption></figure>
+  <figure><img data-src="assets/inside/stills/decision.webp" alt="A mentor leading a live session in the Decision Room"><figcaption><b>04 · The Decision Room</b>Cold Case, We explain, I solve one, You pick the end, You solve one.</figcaption></figure>
+  <figure><img data-src="assets/inside/stills/pod.webp" alt="A trader writing a Commit Sheet before acting"><figcaption><b>05 · Executional Clarity</b>Analyse, wait, decide, execute, manage risk and review.</figcaption></figure>
+  <figure><img data-src="assets/inside/stills/corridor.webp" alt="Six traders each working in their own room"><figcaption><b>06 · The independent operator</b>Your own read. Your own decision.</figcaption></figure>
+  <p class="end">You’ve seen inside Ashford. Now find your place.</p>
+  <p><a class="btn" data-site="begin.html#assessment" href="begin.html#assessment">Join Ashford</a></p>
+  <p class="note">Education and mentorship only. Markets carry risk and no result is promised.</p>
+</div>
+
+<script type="module" src="assets/inside/inside.js"></script>
+</body>
+</html>

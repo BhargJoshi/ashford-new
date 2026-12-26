@@ -4,9 +4,9 @@ Usage: python3 tools/seo.py https://your-domain.example
 Safe to re-run. Change the domain here once a custom domain is live."""
 import re, sys, glob, os, html
 domain = (sys.argv[1] if len(sys.argv) > 1 else "https://ashford-new.vercel.app").rstrip("/")
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SKIP = {"ashford-logo-3d-transparent.html"}
-NOINDEX = {"404.html", "journey.html"}  # journey.html is an old duplicate of begin.html
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public"))
+SKIP = set()
+NOINDEX = {"404.html"}
 SOCIAL = ["https://www.instagram.com/ashfordcapital_/", "https://substack.com/@ashfordcapital"]
 IMG = domain + "/assets/img/og-share.png"
 ALT = "Ashford Capital logo and the line: We turn what traders know into what they do."
@@ -22,8 +22,8 @@ for f in sorted(glob.glob("*.html")):
     L = [
       '<!--seo-->',
       '<link rel="icon" href="favicon.ico" sizes="any">',
-      '<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">',
-      '<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">',
+      '<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">',
+      '<link rel="icon" href="assets/icons/favicon-192.png" sizes="192x192" type="image/png">',
       '<link rel="apple-touch-icon" href="apple-touch-icon.png">',
     ]
     if f in NOINDEX:
@@ -47,7 +47,7 @@ for f in sorted(glob.glob("*.html")):
         ]
         pages.append(f)
     if f == "index.html":
-        L.append('<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Ashford Capital","url":"%s/","logo":"%s/favicon-512.png","description":"We turn what traders know into what they do. Live trading education for traders who know the basics but freeze when a trade goes live.","sameAs":%s}</script>' % (domain, domain, str(SOCIAL).replace("'", '"')))
+        L.append('<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Ashford Capital","url":"%s/","logo":"%s/assets/icons/favicon-512.png","description":"We turn what traders know into what they do. Live trading education for traders who know the basics but freeze when a trade goes live.","sameAs":%s}</script>' % (domain, domain, str(SOCIAL).replace("'", '"')))
     L.append('<!--/seo-->')
     block = nl.join(L)
     # strip old block, old icon links and old og/twitter/canonical/robots tags
