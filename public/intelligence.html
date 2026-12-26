@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intelligence — Ashford Capital</title>
+<meta name="description" content="Explainers, written notes and one-minute tool guides from Ashford Capital. The first five of each are free. We show how we think. We do not predict markets.">
+<meta name="theme-color" content="#680C20">
+<!--seo-->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://ashford-new.vercel.app/intelligence.html">
+<meta property="og:site_name" content="Ashford Capital">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Intelligence — Ashford Capital">
+<meta property="og:description" content="Explainers, written notes and one-minute tool guides from Ashford Capital. The first five of each are free. We show how we think. We do not predict markets.">
+<meta property="og:url" content="https://ashford-new.vercel.app/intelligence.html">
+<meta property="og:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashford Capital logo and the line: We turn what traders know into what they do.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Intelligence — Ashford Capital">
+<meta name="twitter:description" content="Explainers, written notes and one-minute tool guides from Ashford Capital. The first five of each are free. We show how we think. We do not predict markets.">
+<meta name="twitter:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<!--/seo-->
+<style>
+/* brand tokens live in assets/css/site.css */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}ul,ol{list-style:none}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--m);outline-offset:3px}.dk :focus-visible,.hero :focus-visible{outline-color:var(--c)}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--c);padding:8px 12px;z-index:99}
+.m{display:block;overflow:hidden;padding-bottom:.08em}.m>span{display:block}
+h1,h2{font-weight:600;line-height:1.1;letter-spacing:-.015em}
+h2{font-size:clamp(27px,4.2vw,63px)}h2 em,h1 em{font-weight:400}
+.u{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sec{padding:clamp(80px,12vw,170px) var(--pad)}.dk{background:var(--m);color:var(--c)}
+.lead{font-weight:400;font-size:19px;max-width:36ch;line-height:1.4}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:8px 22px;border-radius:4px;background:var(--x);color:var(--c);font-weight:600;font-size:14px;border:1px solid var(--x);transition:background .3s,color .3s,border-color .3s;cursor:pointer;font-family:var(--f)}
+.btn:hover{background:var(--m);border-color:var(--m)}.btn.o{background:transparent;color:inherit;border-color:currentColor}.btn.o:hover{background:var(--c);color:var(--m)}
+.btn:disabled{opacity:.6;cursor:default}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gd);transform:scaleX(0);transform-origin:0 50%;z-index:95}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--c);transition:transform .5s,background .4s,color .4s}
+nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{transform:translateY(-140%)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.015em}.logo img{height:28px;width:auto}
+.links{display:flex;gap:30px;align-items:center;font-weight:600;font-size:14px}
+.links a:not(.btn){position:relative}.links a:not(.btn):after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}.links a:hover:after,.links a[aria-current]:after{transform:scaleX(1);transform-origin:left}
+.links .btn{height:38px;background:var(--c);color:var(--m);border-color:var(--c)}nav.s .links .btn{background:var(--m);color:var(--c);border-color:var(--m)}
+.menu{display:none;background:none;border:0;font:600 14px var(--f);color:inherit}
+.hero{position:relative;height:100svh;min-height:680px;background:var(--m);color:var(--c);display:flex;flex-direction:column;justify-content:flex-end;padding:116px var(--pad) var(--pad);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.1),rgba(18,6,10,.55));z-index:1}
+#logo3d{position:absolute;z-index:2;right:0;top:84px;height:calc(100% - 190px);width:min(60vw,860px);border:0;background:transparent;color-scheme:normal}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.55}
+.art{display:none;position:absolute;z-index:3;right:var(--pad);top:50%;width:min(44vw,560px);transform:translateY(-52%)}
+.art svg{width:100%;height:auto;overflow:visible}.art .ln{fill:none;stroke:var(--c);stroke-width:1.4;stroke-linecap:round}.art .fa{stroke-opacity:.22}.art .bd{stroke-width:2.6}
+.art .rg{fill:none;stroke:var(--c);stroke-width:2}.art text{fill:var(--c);font:600 11px var(--f);letter-spacing:.08em;text-transform:uppercase}
+.hero h1{position:relative;z-index:3;font-size:clamp(29px,5.2vw,80px);margin-left:-.03em;max-width:12.5em}
+.hero .row{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(242,235,222,.4)}
+.hero p{font-weight:400;font-size:clamp(18px,1.8vw,24px);max-width:34ch;line-height:1.25}
+
+/* jump bar */
+.sub{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:18px var(--pad);border-bottom:1px solid var(--g)}.sub .u{margin-right:10px;opacity:.72}
+.sub .btn{margin-left:auto;height:40px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips a{font:600 14px var(--f);padding:8px 16px;border:1px solid var(--x);border-radius:99px;background:transparent;color:inherit;transition:background .3s,color .3s}.chips a:hover{background:var(--m);color:var(--c);border-color:var(--m)}
+
+/* the three library sections: quiet intro on the left, clean list on the right */
+.lib{padding:clamp(64px,9vw,130px) var(--pad);border-bottom:1px solid var(--g)}
+.lib__in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,6vw,110px);align-items:start}
+.lib__h{position:sticky;top:110px}
+.lib__h .u{opacity:.72;margin-bottom:18px}
+.lib__h .lead{margin-top:20px;opacity:.85}
+.lib__h .cnt{margin-top:26px;opacity:.72}
+.lib__b .msg{font-weight:600}
+.rows{border-top:1px solid var(--gd)}.rows>li{border-bottom:1px solid var(--g)}
+.row{display:grid;grid-template-columns:36px 132px minmax(0,1fr) 28px;gap:clamp(12px,2vw,24px);align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:clamp(16px,2vw,24px) 0;transition:padding .4s cubic-bezier(.7,0,.2,1),background .4s}
+.rows--b .row{grid-template-columns:36px minmax(0,1fr) 28px}
+.row:is(button,a):hover,.it.open .row{padding-left:14px;padding-right:14px;background:var(--g)}
+.row.soon{cursor:default}
+.row .n{font-weight:600;font-size:14px;opacity:.72}
+.row .t{display:block;font-weight:600;font-size:clamp(17px,1.7vw,22px);line-height:1.2;letter-spacing:-.01em}
+.row .sm{display:block;margin-top:6px;font-weight:400;font-size:15px;line-height:1.4;opacity:.78}
+.row .mt{display:block;margin-top:8px;opacity:.72}
+.row .ic{justify-self:end;font-size:22px;line-height:1;transition:transform .4s}.it.open .row .ic{transform:rotate(45deg)}
+.row.is-lk .t,.row.is-lk .sm{opacity:.78}
+.th{position:relative;aspect-ratio:16/9;background:var(--m);color:var(--c);border-radius:4px;overflow:hidden;display:grid;place-items:center}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .pl,.tile .pl{position:relative;z-index:1;width:0;height:0;border-left:14px solid var(--c);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.th.lk{background:var(--x)}.lkic{display:block;width:20px;height:20px;position:relative;z-index:1}
+.pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.7,0,.2,1)}.it.open .pn{grid-template-rows:1fr}.pn>div{overflow:hidden}
+.bd2{padding:6px 0 30px 60px;max-width:calc(60px + 60ch);font-weight:400;font-size:17px}.bd2 p{margin-top:14px}.bd2 ul{margin-top:14px}.bd2 li{padding:10px 0;border-top:1px solid var(--gd);font-weight:600;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile{position:relative;aspect-ratio:9/16;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:12px;text-align:left;font:inherit;color:var(--c);background:var(--m);border:0;border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.tile:is(button):hover{transform:translateY(-4px)}.tile.soon{cursor:default}.tile.lk{background:var(--x)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:has(img):after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,6,10,.15),rgba(18,6,10,.75))}
+.tile .n,.tile .tx{position:relative;z-index:2}.tile .n{font-weight:600;font-size:13px;opacity:.85}
+.tile .pl{position:absolute;left:50%;top:50%;margin:-9px 0 0 -7px;opacity:.9}
+.tile .lkic{position:absolute;right:12px;top:12px;width:18px;height:18px}
+.tile .t{display:block;font-weight:600;font-size:clamp(13px,1.3vw,17px);line-height:1.15}.tile .mt{display:block;margin-top:6px;opacity:.78;font-size:12px}
+.gate{display:flex;align-items:center;gap:clamp(14px,2vw,24px);flex-wrap:wrap;margin-top:clamp(26px,3vw,40px);padding:clamp(18px,2.4vw,28px);border:1px solid var(--gd);border-radius:8px}
+.gate>svg{flex:none;width:22px;height:22px}.gate .gx{flex:1;min-width:200px}.gate .gt{font-weight:600;font-size:clamp(17px,1.6vw,20px);line-height:1.2}.gate .gs{margin-top:4px;font-size:15px;opacity:.78}
+.gate .ga{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ql{background:none;border:0;padding:0;font:600 14px var(--f);color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.lk-list{margin-top:clamp(22px,2.6vw,34px)}
+.ok{margin-top:clamp(22px,2.6vw,34px);opacity:.72}
+
+/* payment + closing, dark crimson */
+.end{--r:160;border-radius:50% 50% 0 0/calc(var(--r)*1px) calc(var(--r)*1px) 0 0;padding:clamp(90px,12vw,190px) var(--pad) clamp(60px,8vw,110px)}
+.pay__g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:end;margin-bottom:clamp(60px,8vw,110px)}
+.end h2{font-size:clamp(25px,4.0vw,59px)}
+.pay .u{opacity:.72;margin-bottom:18px}.pay .lead{margin-top:20px;opacity:.9}
+.pay .btn:not(.o){background:var(--c);color:var(--m);border-color:var(--c);height:56px;padding:8px 30px;font-size:16px}.pay .btn:not(.o):hover{background:var(--g);border-color:var(--g)}
+.pay .fn{margin-top:16px;font-size:14px;opacity:.82}.pay .fn a{text-decoration:underline}
+.rs{margin-top:30px;padding-top:22px;border-top:1px solid rgba(242,235,222,.4);display:flex;flex-direction:column;gap:10px}
+.rs label{font-weight:600;font-size:14px}
+.rs .r{display:flex;gap:10px;flex-wrap:wrap}
+.rs input{flex:1;min-width:200px;height:48px;padding:0 16px;font:400 16px var(--f);background:transparent;color:var(--c);border:1px solid var(--c);border-radius:4px}
+.rs input::placeholder{color:var(--g);opacity:.7}.rs .btn{height:48px;padding:6px 20px;font-size:14px}
+.so a{display:grid;grid-template-columns:1fr 1fr 50px;gap:20px;align-items:center;padding:clamp(24px,3vw,42px) 0;border-top:1px solid rgba(242,235,222,.35);transition:padding .45s,background .45s,color .45s}.so li:last-child a{border-bottom:1px solid rgba(242,235,222,.35)}
+.so a:hover{padding-left:24px;padding-right:24px;background:var(--c);color:var(--m)}.so h3{font-size:clamp(22px,3.0vw,42px);font-weight:600;letter-spacing:-.015em;line-height:1.1}.so span{font-weight:400;opacity:.85}.so span b{display:block;margin-top:8px}.so i{font-style:normal;font-size:28px;transition:transform .4s}.so a:hover i{transform:rotate(-45deg)}
+
+/* player */
+dialog{border:0;padding:0;background:var(--x);color:var(--c);width:min(92vw,980px);max-height:92svh;border-radius:8px;overflow:hidden;margin:auto}
+dialog.v{width:min(92vw,400px)}
+dialog::backdrop{background:rgba(18,6,10,.82)}
+.pv{position:relative;aspect-ratio:16/9;background:var(--x)}dialog.v .pv{aspect-ratio:9/16;max-height:80svh;margin:0 auto}
+.pv iframe,.pv video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pb{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px}.pb b{font-weight:600;font-size:15px}
+.pb button{background:none;border:1px solid var(--c);color:var(--c);border-radius:4px;font:600 14px var(--f);padding:6px 14px;cursor:pointer}.pb button:hover{background:var(--c);color:var(--m)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:90;max-width:min(92vw,520px);background:var(--x);color:var(--c);padding:14px 18px;border-radius:4px;font-weight:600;font-size:14px;line-height:1.4;box-shadow:0 8px 30px rgba(18,6,10,.35)}.toast:empty{display:none}
+
+footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h5{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
+.fb{display:flex;justify-content:space-between;align-items:center;margin:50px 0 0;padding-top:22px;border-top:1px solid rgba(179,167,151,.3);font-size:13px;flex-wrap:wrap;gap:10px}.fb a{font-weight:600}
+.fine{margin-top:20px;opacity:.72;font-size:13px}.fine a{text-decoration:underline}
+@media(max-width:900px){
+.menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px}
+.hero .row{flex-direction:column;align-items:flex-start}.art{display:none}.hero{height:100svh;min-height:540px;padding-bottom:calc(var(--pad) + 24px + env(safe-area-inset-bottom,0px))}.hero h1{font-size:clamp(34px,10vw,48px)}.hero .row{margin-top:18px;padding-top:14px}#logo3d{left:0;right:0;width:100%;top:60px;height:calc(100% - 235px)}
+.lib__in,.pay__g{grid-template-columns:1fr}.lib__h{position:static}
+.row{grid-template-columns:28px 96px minmax(0,1fr) 22px;gap:12px}.rows--b .row{grid-template-columns:28px minmax(0,1fr) 22px}
+.row .sm{font-size:14px}.bd2{padding-left:0}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{padding:9px;border-radius:6px}
+.so a{grid-template-columns:1fr 36px}.so span{grid-column:1}.so i{grid-row:1;grid-column:2}.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="page-intelligence">
+<a class="skip" href="#main">Skip to content</a><div id="bar"></div>
+<nav id="nav" aria-label="Primary">
+  <a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a>
+  <button class="menu" id="mb" type="button" aria-expanded="false" aria-controls="lk">Menu</button>
+  <div class="links" id="lk"><a href="index.html">Home</a><a href="about.html">About</a><a href="method.html">Method</a><a href="pathways.html">Pathways</a><a href="intelligence.html" aria-current="page">Intelligence</a><a class="btn" href="take-a-look-inside.html">Take a Look Inside</a></div>
+</nav>
+<main id="main" tabindex="-1">
+<header class="hero" id="top" aria-labelledby="intel-title">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <iframe id="logo3d" src="assets/embed/logo-3d.html?ui=0" title="Ashford logo, interactive 3D" loading="eager" allowtransparency="true" tabindex="-1"></iframe>
+  <div class="art" id="art"></div>
+  <h1 id="intel-title" aria-label="How we think."><span class="m"><span>How we</span></span><span class="m"><span><em>think.</em></span></span></h1>
+  <div class="row"><p class="rv">Explainers, notes and one-minute tool guides. The first five of each are free.</p></div>
+</header>
+
+<div class="sub" id="jump">
+  <span class="u">In the library</span>
+  <div class="chips"><a href="#explainers">Explainers</a><a href="#notes">Notes</a><a href="#shorts">Shorts</a></div>
+  <button class="btn o" type="button" data-unlock><span>Unlock all · <span data-price>₹499</span></span></button>
+</div>
+
+<section class="lib" id="explainers" data-sec="explainers" aria-labelledby="t-ex">
+  <div class="lib__in">
+    <div class="lib__h">
+      <h2 id="t-ex"><span class="m"><span>Five minutes,</span></span><span class="m"><span><em>one idea.</em></span></span></h2>
+      <p class="lead">Each explainer takes one idea and makes it clear enough to use.</p>
+      <p class="cnt u" aria-live="polite"></p>
+    </div>
+    <div class="lib__b"></div>
+  </div>
+</section>
+
+<section class="lib" id="notes" data-sec="notes" aria-labelledby="t-nt">
+  <div class="lib__in">
+    <div class="lib__h">
+      <h2 id="t-nt"><span class="m"><span>Notes on how</span></span><span class="m"><span><em>we decide.</em></span></span></h2>
+      <p class="lead">One decision at a time, in plain words. No predictions, no signals.</p>
+      <p class="cnt u" aria-live="polite"></p>
+    </div>
+    <div class="lib__b"></div>
+  </div>
+</section>
+
+<section class="lib" id="shorts" data-sec="shorts" aria-labelledby="t-sh">
+  <div class="lib__in">
+    <div class="lib__h">
+      <h2 id="t-sh"><span class="m"><span>One tool.</span></span><span class="m"><span><em>One minute.</em></span></span></h2>
+      <p class="lead">One market tool or strategy, made clear enough to act on.</p>
+      <p class="cnt u" aria-live="polite"></p>
+    </div>
+    <div class="lib__b"></div>
+  </div>
+</section>
+<noscript><p class="msg" style="padding:24px var(--pad)">Please turn on JavaScript to browse the library.</p></noscript>
+
+<section class="dk end pay" id="unlock" aria-labelledby="t-un">
+  <div class="pay__g">
+    <div>
+      <p class="u">Full library</p>
+      <h2 id="t-un"><span class="m"><span>Everything,</span></span><span class="m"><span><em>for <span data-price>₹499</span>.</em></span></span></h2>
+      <p class="lead" id="pay-sum">One payment opens every locked explainer, note and short.</p>
+    </div>
+    <div class="pay__c">
+      <button class="btn" type="button" data-unlock><span>Unlock all · <span data-price>₹499</span></span></button>
+      <p class="fn">Secure payment with Razorpay. By paying you agree to the <a href="terms.html">Terms of Use</a>.</p>
+      <form class="rs" id="rs" novalidate>
+        <label for="rs-id">Already paid? Enter your payment ID</label>
+        <div class="r"><input id="rs-id" name="pid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pay_XXXXXXXXXXXXXX" maxlength="40"><button class="btn o" type="submit">Restore access</button></div>
+      </form>
+    </div>
+  </div>
+  <ul class="so" id="so"></ul>
+</section>
+</main>
+
+<dialog id="pl" aria-label="Player">
+  <div class="pv" id="pv"></div>
+  <div class="pb"><b id="pt"></b><button type="button" data-close>Close</button></div>
+</dialog>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<footer>
+  <div class="fg">
+    <div><a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">We turn what traders know into what they do.</p><span class="bars" aria-hidden="true"></span></div>
+    <nav aria-label="Explore"><h5>Explore</h5><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="fit.html">Is Ashford for you?</a></li><li><a href="take-a-look-inside.html">Take a Look Inside</a></li></ul></nav>
+    <nav aria-label="Legal and support"><h5>Legal &amp; support</h5><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="risk.html">Risk Disclosure</a></li><li><a href="disclaimer.html">Educational Disclaimer</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  </div>
+  <div class="fb u"><span>&copy; 2026 Ashford Capital. All rights reserved.</span><a href="#top">Back to top</a></div>
+  <p class="fine">Ashford Capital provides market education and mentorship. We do not issue trading signals, tips or personal investment advice, and we do not guarantee any outcome. Trading in financial markets carries risk, including the loss of capital. <a href="risk.html">Read the Risk Disclosure.</a></p>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=(a,f)=>a.map(f).join("");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,G=!!window.gsap;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const KEY="ashford_library_token",NOUN={explainers:"explainers",notes:"notes",shorts:"shorts"};
+const LOCK='<svg class="lkic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+let D=null,UNL=null,TOKEN=LS.get(KEY),busy=false,tt;
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+function toast(m,ms){const t=$("#toast");t.textContent=m;clearTimeout(tt);if(m)tt=setTimeout(()=>t.textContent="",ms||7000)}
+async function api(path,body,token){
+ const r=await fetch(path,{method:body===undefined?"GET":"POST",headers:Object.assign({},body===undefined?{}:{"Content-Type":"application/json"},token?{Authorization:"Bearer "+token}:{}),body:body===undefined?undefined:JSON.stringify(body)});
+ let j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok||!j||j.ok===false){const e=new Error("api");e.status=r.status;throw e}
+ return j}
+
+/* ---- what an item looks like once we know whether it is open ---- */
+const isFree=(s,i)=>i<s.free;
+const full=(s,it,i)=>isFree(s,i)?it:Object.assign({},it,(UNL&&UNL[it.id])||{});
+const locked=(s,i)=>!isFree(s,i)&&!UNL;
+const num=i=>String(i+1).padStart(2,"0");
+const bodyHTML=b=>H(b,x=>Array.isArray(x)?`<ul>${H(x,l=>`<li>${esc(l)}</li>`)}</ul>`:`<p>${esc(x)}</p>`);
+
+function item(s,si,it,i){
+ const d=full(s,it,i),lk=locked(s,i),n=num(i),a=`data-s="${si}" data-i="${i}"`;
+ const ready=s.kind==="blog"?!!(d.body||d.href):!!d.url;
+ if(s.kind==="short"){
+  if(lk)return `<li><button class="tile lk" type="button" ${a} aria-label="${esc(it.title)}, locked. Unlock the library to watch."><span class="n">${n}</span>${LOCK}<span class="tx"><b class="t">${esc(it.title)}</b>${it.duration?`<span class="mt">${esc(it.duration)}</span>`:""}</span></button></li>`;
+  const inner=`<span class="n">${n}</span>${d.thumb?`<img src="${esc(d.thumb)}" alt="" loading="lazy">`:""}${ready?'<i class="pl" aria-hidden="true"></i>':""}<span class="tx"><b class="t">${esc(d.title)}</b><span class="mt">${ready?esc(d.duration||"Short"):"Coming soon"}</span></span>`;
+  return ready?`<li><button class="tile" type="button" ${a} aria-label="Play: ${esc(d.title)}">${inner}</button></li>`:`<li><div class="tile soon">${inner}</div></li>`}
+ if(s.kind==="blog"){
+  const meta=[d.tag,d.read].filter(Boolean).join(" · ");
+  const tx=`<span class="tx"><b class="t">${esc(it.title)}</b>${it.summary?`<span class="sm">${esc(it.summary)}</span>`:""}<span class="mt u">${esc(meta)}</span></span>`;
+  if(lk)return `<li><button class="row is-lk" type="button" ${a} aria-label="${esc(it.title)}, locked. Unlock the library to read."><span class="n">${n}</span>${tx}${LOCK}</button></li>`;
+  if(d.href)return `<li><a class="row" href="${esc(d.href)}"><span class="n">${n}</span>${tx}<span class="ic" aria-hidden="true">→</span></a></li>`;
+  if(d.body)return `<li class="it"><h3 style="font:inherit"><button class="row" type="button" ${a} aria-expanded="false" aria-controls="pn-${s.id}-${i}"><span class="n">${n}</span>${tx}<span class="ic" aria-hidden="true">+</span></button></h3><div class="pn" id="pn-${s.id}-${i}" role="region"><div><div class="bd2">${bodyHTML(d.body)}</div></div></div></li>`;
+  return `<li><div class="row soon"><span class="n">${n}</span>${tx.replace(esc(meta),"Coming soon")}</div></li>`}
+ /* video */
+ const th=x=>`<span class="th${x?" lk":""}">${x?LOCK:(d.thumb?`<img src="${esc(d.thumb)}" alt="" loading="lazy">`:"")}${!x&&ready?'<i class="pl" aria-hidden="true"></i>':""}</span>`;
+ const tx=(m)=>`<span class="tx"><b class="t">${esc(it.title)}</b>${it.summary?`<span class="sm">${esc(it.summary)}</span>`:""}<span class="mt u">${esc(m)}</span></span>`;
+ if(lk)return `<li><button class="row is-lk" type="button" ${a} aria-label="${esc(it.title)}, locked. Unlock the library to watch."><span class="n">${n}</span>${th(true)}${tx(it.duration||"Explainer")}${LOCK}</button></li>`;
+ return ready?`<li><button class="row" type="button" ${a} aria-label="Play: ${esc(d.title)}"><span class="n">${n}</span>${th(false)}${tx(d.duration||"Explainer")}<span class="ic" aria-hidden="true">→</span></button></li>`
+  :`<li><div class="row soon"><span class="n">${n}</span>${th(false)}${tx("Coming soon")}</div></li>`}
+
+const list=(s,si,from,to)=>{const k=s.kind==="short"?"tiles":"rows"+(s.kind==="blog"?" rows--b":"");return `<ol class="${k}">${H(s.items.slice(from,to),(it,j)=>item(s,si,it,from+j))}</ol>`};
+
+function renderSection(s,si){
+ const box=$(`#${s.id} .lib__b`),cnt=$(`#${s.id} .cnt`),more=s.items.length-s.free;
+ if(UNL){box.innerHTML=list(s,si,0,s.items.length)+`<p class="ok u">Full library unlocked</p>`;cnt.textContent=`${s.items.length} pieces · all open`;return}
+ cnt.textContent=`${s.free} free · ${more} more`;
+ box.innerHTML=list(s,si,0,s.free)+(more>0?`<div class="gate">${LOCK}<div class="gx"><p class="gt">${more} more ${NOUN[s.id]}</p><p class="gs">They open when you unlock the full library.</p></div><div class="ga"><button class="btn" type="button" data-unlock><span>Unlock all · <span data-price>${money(D.price)}</span></span></button><button class="ql" type="button" aria-expanded="false" aria-controls="lk-${s.id}">See the titles</button></div></div><div class="lk-list" id="lk-${s.id}" hidden>${list(s,si,s.free,s.items.length)}</div>`:"")}
+
+function renderAll(){
+ D.sections.forEach(renderSection);
+ $$("[data-price]").forEach(e=>e.textContent=money(D.price));
+ const more=D.sections.map(s=>s.items.length-s.free);
+ $("#pay-sum").textContent=UNL?"Your full library is open. Thank you.":`One payment opens ${more[0]} more explainers, ${more[1]} more notes and ${more[2]} more shorts.`}
+
+/* ---- opening things ---- */
+function embed(u){try{const x=new URL(u,location.href);if(!/^https?:$/.test(x.protocol))return null;const h=x.hostname.replace(/^www\./,"");let id;
+ if(h==="youtu.be")id=x.pathname.slice(1);else if(/(^|\.)youtube\.com$/.test(h))id=x.searchParams.get("v")||(/^\/(shorts|embed)\/([\w-]{6,})/.exec(x.pathname)||[])[2];
+ if(id&&/^[\w-]{6,}$/.test(id))return{t:"f",src:`https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`};
+ if(h==="vimeo.com"){const m=/\/(\d+)/.exec(x.pathname);if(m)return{t:"f",src:`https://player.vimeo.com/video/${m[1]}?autoplay=1`}}
+ if(/\.(mp4|webm|mov)$/i.test(x.pathname))return{t:"v",src:x.href};
+ return{t:"a",src:x.href}}catch(e){return null}}
+function play(s,d){const e=embed(d.url);if(!e)return toast("This link could not be opened.");
+ if(e.t==="a"){window.open(e.src,"_blank","noopener");return}
+ const dg=$("#pl");dg.classList.toggle("v",s.kind==="short");$("#pt").textContent=d.title;
+ $("#pv").innerHTML=e.t==="f"?`<iframe src="${esc(e.src)}" title="${esc(d.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<video src="${esc(e.src)}" controls autoplay playsinline></video>`;
+ dg.showModal()}
+const dlg=$("#pl");
+function closePlayer(){dlg.close()}
+dlg.addEventListener("close",()=>{$("#pv").innerHTML=""});
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))closePlayer()});
+
+let rt;const rf=()=>{clearTimeout(rt);rt=setTimeout(()=>G&&ScrollTrigger.refresh(),650)};
+document.addEventListener("click",e=>{
+ if(e.target.closest("[data-unlock]")){startPayment();return}
+ const q=e.target.closest(".ql");
+ if(q){const l=$("#"+q.getAttribute("aria-controls")),o=l.hidden;l.hidden=!o;q.setAttribute("aria-expanded",o);q.textContent=o?"Hide the titles":"See the titles";rf();return}
+ const b=e.target.closest("button.row[data-s],button.tile[data-s]");if(!b)return;
+ const si=+b.dataset.s,i=+b.dataset.i,s=D.sections[si];
+ if(locked(s,i)){startPayment();return}
+ const d=full(s,s.items[i],i);
+ if(s.kind==="blog"){const li=b.closest(".it"),o=li.classList.toggle("open");b.setAttribute("aria-expanded",o);rf();return}
+ play(s,d)});
+
+/* ---- payment ---- */
+function loadRzp(){return new Promise((ok,no)=>{if(window.Razorpay)return ok();const sc=document.createElement("script");sc.src="https://checkout.razorpay.com/v1/checkout.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function accept(token,fresh){
+ try{const r=await api("/api/library",undefined,token);UNL=r.items||{};TOKEN=token;LS.set(KEY,token);renderAll();animateLists();
+  if(fresh)toast("The full library is open. Thank you.")}
+ catch(e){if(e.status===401){LS.del(KEY);TOKEN=null;UNL=null}else if(fresh)toast("Your payment is done, but the library is not loading right now. Please refresh in a minute.")}}
+async function startPayment(){
+ if(busy)return;busy=true;
+ try{
+  const o=await api("/api/order",{});
+  await loadRzp();
+  const rz=new Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.orderId,name:"Ashford Capital",description:"Full library access",
+   theme:{color:getComputedStyle(document.documentElement).getPropertyValue("--m").trim()},
+   handler:async r=>{try{const u=await api("/api/unlock",{order_id:r.razorpay_order_id,payment_id:r.razorpay_payment_id,signature:r.razorpay_signature});await accept(u.token,true)}
+    catch(e){toast("Your payment went through, but we could not open the library yet. Keep this payment ID: "+r.razorpay_payment_id+". Use “Already paid?” below, or contact us.",20000)}finally{busy=false}},
+   modal:{ondismiss(){busy=false}}});
+  rz.open()
+ }catch(e){busy=false;toast(e.status===503?"Payments open soon. Please check back shortly.":"We could not start the payment. Please try again.")}}
+$("#rs").addEventListener("submit",async e=>{e.preventDefault();const id=$("#rs-id").value.trim();
+ if(!/^pay_[A-Za-z0-9]{8,32}$/.test(id))return toast("Please enter the payment ID from your receipt. It starts with pay_");
+ try{const u=await api("/api/unlock",{payment_id:id});await accept(u.token,true);$("#rs-id").value=""}
+ catch(e){toast(e.status===503?"Payments open soon. Please check back shortly.":e.status===404?"We could not find a completed library payment with that ID.":"We could not check that just now. Please try again.")}});
+
+/* ---- closing links, hero art, chrome ---- */
+$("#so").innerHTML=H([["Pathways","Pick the one that fits you.","View Pathways","pathways.html"],["A few questions","Find your best next step.","Find your pathway","begin.html"]],s=>`<li><a href="${s[3]}"><h3>${s[0]}</h3><span>${s[1]}<b class="u">${s[2]}</b></span><i aria-hidden="true">→</i></a></li>`);
+/* hero art: layers of information, one lens brings the relevant layer into focus */
+{const Y=[80,115,155,195,229,275,312,355,385],P=(i,b)=>Array.from({length:14},(_,k)=>(k?"L":"M")+(16+k*40)+" "+(b+Math.sin(k*.55+i*1.3)*(b>220&&b<240?7:15)).toFixed(1)).join(" ");
+$("#art").innerHTML=`<svg viewBox="0 0 560 440" role="img" aria-label="Layers of market information with one lens bringing the relevant layer into focus."><defs><clipPath id="lc"><circle cx="330" cy="214" r="96"/></clipPath></defs><g>${H(Y,(b,i)=>`<path class="ln fa" pathLength="1" d="${P(i,b)}"/>`)}</g><g clip-path="url(#lc)">${H(Y,(b,i)=>`<path class="ln${i==4?" bd":""}" pathLength="1" d="${P(i,b)}"/>`)}</g><circle class="rg" cx="330" cy="214" r="96"/><circle class="rg fa" cx="330" cy="214" r="110"/><path class="ln bd" d="M399.1 283.1l60 60"/><text x="12" y="418">Noise</text><text x="262" y="344">What matters</text></svg>`}
+$("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
+$$('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>$("#lk").classList.remove("open")));
+let animateLists=()=>{};
+if(G){
+gsap.registerPlugin(ScrollTrigger);
+const nav=$("#nav");let ly=0;
+ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>innerHeight*.8);if(Math.abs(y-ly)>6){nav.classList.toggle("h",y>ly&&y>500);ly=y};gsap.set("#bar",{scaleX:s.progress})}});
+/* 3D ring of points, reacts to pointer */
+if(window.THREE){const cv=$("#gl"),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.z=8;
+const N=2600,pa=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,r=2.4+(Math.random()-.5)*.9,z=(Math.random()-.5)*.9;pa[i*3]=Math.cos(a)*r;pa[i*3+1]=Math.sin(a)*r;pa[i*3+2]=z}
+const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pa,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xefeae3,size:.028,transparent:true,opacity:.85})),nd=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),new THREE.MeshBasicMaterial({color:0xefeae3}));
+const grp=new THREE.Group();grp.add(pts,nd);const tilt=new THREE.Group();tilt.add(grp);tilt.rotation.x=.9;sc.add(tilt);
+let on=true,mx=0,my=0;
+const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=innerWidth>900;tilt.position.set(d?w/h*1.5:0,d?.2:2.4,0);tilt.scale.setScalar(d?1:.6)};fit();addEventListener("resize",fit);
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ScrollTrigger.create({trigger:"#top",start:"top top",end:"bottom top",onToggle:s=>on=s.isActive});
+let scrolled=0;addEventListener("scroll",()=>scrolled=performance.now(),{passive:true});
+gsap.ticker.add(t=>{if(!on||performance.now()-scrolled<140)return;grp.rotation.z=t*.12;tilt.rotation.x+=((.9+my*.5)-tilt.rotation.x)*.05;tilt.rotation.y+=((mx*.7)-tilt.rotation.y)*.05;nd.position.set(Math.cos(-t*.7)*2.4,Math.sin(-t*.7)*2.4,0);R.render(sc,cam)})}
+if(!RM){
+ $$(".lib h2,.end h2").forEach(h=>Ashford.from(h.querySelectorAll(".m>span"),{yPercent:110,duration:1.1,stagger:.12,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 85%"}}));
+ $$(".lib__h .lead,.lib__h .cnt").forEach(p=>Ashford.from(p,{opacity:0,y:20,duration:1,scrollTrigger:{trigger:p,start:"top 92%"}}));
+ Ashford.from("#so li",{opacity:0,y:30,stagger:.1,duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#so",start:"top 85%"}});
+ gsap.fromTo(".end",{"--r":160},{"--r":0,ease:"none",scrollTrigger:{trigger:".end",start:"top bottom",end:"top 25%",scrub:true}});
+ animateLists=()=>{ScrollTrigger.batch(".lib__b .rows>li:not(.seen),.lib__b .tiles>li:not(.seen)",{start:"top 94%",once:true,onEnter:b=>{b.forEach(x=>x.classList.add("seen"));Ashford.from(b,{opacity:0,y:24,stagger:.06,duration:.8,ease:"power3.out",overwrite:true})}});rf()};
+ $$(".btn").forEach(b=>{const x=gsap.quickTo(b,"x",{duration:.5,ease:"power3"}),y=gsap.quickTo(b,"y",{duration:.5,ease:"power3"});b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.32)});b.addEventListener("mouseleave",()=>{x(0);y(0)})});
+}else{gsap.set(".end",{"--r":0})}}
+
+/* ---- start: load the catalogue, then (if this browser already paid) open the rest ---- */
+(async()=>{
+ try{const r=await fetch("assets/data/library.json",{cache:"no-cache"});if(!r.ok)throw 0;D=await r.json()}
+ catch(e){$$(".lib__b").forEach(b=>b.innerHTML='<p class="msg">The library could not load. Please refresh the page.</p>');return}
+ renderAll();animateLists();
+ if(TOKEN)accept(TOKEN,false)})();
+</script>
+</body>
+</html>

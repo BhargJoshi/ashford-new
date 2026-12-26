@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Method — Ashford Capital</title>
+<meta name="description" content="How Ashford teaches you to trade: read the chart, make a plan, act on it, and learn from every trade.">
+<meta name="theme-color" content="#680C20">
+<!--seo-->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://ashford-new.vercel.app/method.html">
+<meta property="og:site_name" content="Ashford Capital">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Method — Ashford Capital">
+<meta property="og:description" content="How Ashford teaches you to trade: read the chart, make a plan, act on it, and learn from every trade.">
+<meta property="og:url" content="https://ashford-new.vercel.app/method.html">
+<meta property="og:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ashford Capital logo and the line: We turn what traders know into what they do.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Method — Ashford Capital">
+<meta name="twitter:description" content="How Ashford teaches you to trade: read the chart, make a plan, act on it, and learn from every trade.">
+<meta name="twitter:image" content="https://ashford-new.vercel.app/assets/img/og-share.png">
+<!--/seo-->
+<style>
+/* brand tokens live in assets/css/site.css */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}ul,ol{list-style:none}img{display:block;max-width:100%}button{font-family:var(--f);color:inherit}
+:focus-visible{outline:2px solid var(--m);outline-offset:3px}.dk :focus-visible,.xx :focus-visible{outline-color:var(--c)}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--c);padding:8px 12px;z-index:99}
+.m{display:block;overflow:hidden;padding-bottom:.08em}.m>span{display:block}
+h1,h2{font-weight:600;line-height:1.1;letter-spacing:-.015em}
+h2{font-size:clamp(25px,3.3vw,50px)}h2 em,h1 em{font-weight:400}
+h3{font-weight:600;font-size:clamp(22px,2.4vw,33px);line-height:1.1;letter-spacing:-.015em}
+.u{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sec{padding:clamp(80px,11vw,160px) var(--pad)}.dk{background:var(--m);color:var(--c)}.xx{background:var(--m);color:var(--c)}.gg{background:var(--g)}
+.lead{font-weight:400;font-size:19px;max-width:36ch;line-height:1.4}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:8px 22px;border-radius:4px;background:var(--x);color:var(--c);font-weight:600;font-size:14px;border:1px solid var(--x);transition:background .3s,color .3s,border-color .3s;cursor:pointer;font-family:var(--f)}
+.btn:hover{background:var(--m);border-color:var(--m)}.btn.o{background:transparent;color:inherit;border-color:currentColor}.btn.o:hover{background:var(--c);color:var(--m)}
+.dk .btn:not(.o){background:var(--c);color:var(--m);border-color:var(--c)}.dk .btn:not(.o):hover{background:var(--g)}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--m);transform:scaleX(0);transform-origin:0 50%;z-index:95}
+.vi{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.vi .a{stroke:var(--gd)}.vi .af{fill:currentColor}
+.vi-disc{display:inline-grid;place-items:center;width:58px;height:58px;padding:14px;border:1px solid currentColor;border-radius:50%;flex:0 0 auto;transition:background .4s,color .4s,transform .6s cubic-bezier(.7,0,.2,1)}
+.vi-disc.lg{width:84px;height:84px;padding:20px}
+/* top bar + nav */
+.top{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;padding:8px var(--pad);background:var(--m);color:var(--c)}.top span{opacity:.75}
+nav.nv{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:var(--x);transition:transform .5s,background .4s,color .4s}
+nav.nv.s{background:var(--c);border-bottom:1px solid var(--g)}nav.nv.h{transform:translateY(-140%)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.015em}.logo img{height:28px;width:auto}
+.links{display:flex;gap:30px;align-items:center;font-weight:600;font-size:14px}
+.links a:not(.btn){position:relative}.links a:not(.btn):after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}.links a:hover:after,.links a[aria-current]:after{transform:scaleX(1);transform-origin:left}
+.links .btn{height:38px;background:var(--m);color:var(--c);border-color:var(--m)}.links .btn:hover{background:var(--x);border-color:var(--x)}
+.menu{display:none;background:none;border:0;font:600 14px var(--f);color:inherit;cursor:pointer}
+/* side index */
+.ix{position:fixed;right:clamp(10px,1.6vw,24px);top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .4s}.ix.on{opacity:1;pointer-events:auto}
+.ix a{display:flex;align-items:center;gap:10px;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;mix-blend-mode:difference;color:#fff}
+.ix a span{opacity:0;transform:translateX(8px);transition:opacity .3s,transform .3s}.ix a:hover span{opacity:1;transform:none}
+.ix a i{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s,transform .3s}.ix a.on i{background:currentColor;transform:scale(1.3)}
+/* hero (light) */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,70px);align-items:end;padding:126px var(--pad) var(--pad);overflow:hidden}
+.hero h1{font-size:clamp(32px,4.6vw,71px);margin-left:-.03em}.hero h1 em{color:var(--m)}
+.hero .lead{margin-top:30px;padding-top:18px;border-top:1px solid var(--x);font-size:clamp(18px,1.8vw,24px);line-height:1.25;max-width:30ch}
+.art{position:relative;align-self:center;width:100%;aspect-ratio:560/440}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.art .ln{fill:none;stroke:var(--x);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.art .soft{opacity:.35}.art .dash{stroke-dasharray:4 7}
+.art .ring{fill:none;stroke:var(--m);stroke-width:2}.art .faint{opacity:.3}.art .dot{fill:var(--m)}
+.art .orbit{fill:none;stroke:var(--x);stroke-width:1;opacity:.12;stroke-dasharray:2 6}.art .arw{stroke:var(--x)}.art .orb{fill:var(--m)}
+.art .dsc{fill:var(--c);stroke:var(--x);stroke-width:2;transition:fill .5s,stroke .5s}.art .ic{fill:none;stroke:var(--x);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.art .nd2.on .dsc{fill:var(--m);stroke:var(--m)}.art .nd2.on .ic{stroke:var(--c)}
+.art .ring.faint{animation:brth 4.2s ease-in-out infinite;transform-origin:280px 225px;transform-box:view-box}.art .ring.faint+.ring.faint{animation-delay:-2.1s}
+@keyframes brth{0%,100%{opacity:.18;transform:scale(1)}50%{opacity:.4;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.art .ring.faint{animation:none}}
+@media(max-width:700px){.art .lbl{font-size:12px;padding:4px 8px}}
+.art .lbl{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border:1px solid var(--x);border-radius:99px;background:var(--c);white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
+.art .lbl.on{background:var(--m);color:var(--c);border-color:var(--m)}
+.sd{position:absolute;left:var(--pad);bottom:var(--pad);display:none}
+/* marquee */
+.mq{background:var(--m);color:var(--c);overflow:hidden;padding:clamp(24px,4vw,56px) 0}
+.mq div{display:flex;width:max-content;font-weight:600;font-size:clamp(27px,3.7vw,50px);letter-spacing:-.015em;line-height:1;white-space:nowrap}
+.mq span{padding-right:.5em}.mq em{font-weight:400;color:var(--gd)}.mq b{color:var(--m);-webkit-text-stroke:0;margin:0 .35em}
+/* steps */
+.sec{padding:clamp(56px,9vw,130px) var(--pad)}
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,3.4vw,44px)}
+.sh2 .lead{max-width:34ch;opacity:.85}
+.s4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,16px)}
+.s4 li{display:flex;flex-direction:column;gap:10px;padding:clamp(16px,2vw,26px);border:1px solid currentColor;border-radius:8px;transition:background .45s,color .45s,border-color .45s}
+.s4 li:hover{background:var(--c);color:var(--m);border-color:var(--c)}
+.s4 .n{font-weight:600;font-size:13px;opacity:.7}
+.s4 h3{font-size:clamp(24px,2.6vw,38px)}
+.s4 p{font-weight:400;opacity:.9;font-size:clamp(14px,1.2vw,17px);line-height:1.35}
+.s4 .g{margin-top:auto;padding-top:10px;border-top:1px solid currentColor;font-size:clamp(12px,1vw,14px);opacity:.75;line-height:1.3}.s4 .g b{font-weight:600}
+/* session flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--x);border-radius:8px;overflow:hidden}
+.flow li{position:relative;display:flex;flex-direction:column;gap:8px;padding:clamp(18px,2vw,28px);border-left:1px solid var(--x);transition:background .45s,color .45s}
+.flow li:first-child{border-left:0}
+.flow li:hover{background:var(--m);color:var(--c)}
+.flow .n{font-weight:600;font-size:13px;opacity:.6}
+.flow h3{font-size:clamp(20px,1.9vw,28px)}.flow h3 em{color:var(--m);font-style:normal;transition:color .45s}.flow li:hover h3 em{color:var(--c)}
+.flow p{font-weight:400;font-size:clamp(14px,1.2vw,17px);line-height:1.35;opacity:.85}
+.flow li.you{background:var(--x);color:var(--c)}.flow li.you h3 em{color:var(--c)}
+.note2{margin-top:clamp(14px,2vw,22px);font-weight:400;opacity:.8;max-width:52ch}
+/* plan + review */
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,32px);align-items:stretch}
+.pr>div{border:1px solid currentColor;border-radius:8px;padding:clamp(18px,2.4vw,32px);display:flex;flex-direction:column}
+.pr .tg2{font-weight:600;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.015em;margin-bottom:12px}
+.pr .tg2 small{display:block;font-weight:400;font-size:14px;opacity:.7;margin-top:2px;letter-spacing:0}
+.sheet>div{display:grid;grid-template-columns:clamp(88px,26%,130px) 1fr;gap:12px;padding:9px 0;border-top:1px solid rgba(242,235,222,.3)}
+.sheet dt{font-weight:600;font-size:13px;opacity:.7;padding-top:2px}.sheet dd{font-weight:400;font-size:clamp(14px,1.2vw,16px);line-height:1.35}
+.mx2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mx2 button{min-height:64px;border:1px solid currentColor;border-radius:6px;background:transparent;cursor:pointer;font-weight:600;font-size:clamp(14px,1.3vw,17px);line-height:1.2;padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:background .3s,color .3s}
+.mx2 button small{font-weight:400;font-size:12px;opacity:.75}
+.mx2 button:hover{background:rgba(242,235,222,.14)}.mx2 button[aria-pressed=true]{background:var(--c);color:var(--m)}
+.mx2 .ax{font-weight:600;font-size:12px;opacity:.7;margin:0 0 8px}
+.vrd{margin-top:14px;padding-top:12px;border-top:1px solid currentColor;min-height:56px}.vrd h4{font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.015em}.vrd p{margin-top:4px;font-weight:400;font-size:15px;line-height:1.4;opacity:.9}
+.pt{display:none}
+/* practise */
+.p3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,16px)}
+.p3 li{display:flex;flex-direction:column;gap:8px;padding:clamp(14px,2vw,28px);border:1px solid var(--x);border-radius:8px;transition:background .45s,color .45s}
+.p3 li:hover{background:var(--m);color:var(--c);border-color:var(--m)}
+.p3 .n{font-weight:600;font-size:13px;opacity:.72}.p3 h3{font-size:clamp(18px,2.2vw,32px)}.p3 p{font-weight:400;font-size:clamp(13px,1.2vw,17px);line-height:1.35;opacity:.85}
+/* cta: circle reveal */
+.end{--cr:0;clip-path:circle(calc(var(--cr)*1%) at 50% 100%);background:var(--m);color:var(--c);padding:clamp(100px,13vw,200px) var(--pad) clamp(70px,9vw,120px);text-align:center}
+.end h2{font-size:clamp(30px,5.0vw,76px);margin:0 auto clamp(36px,5vw,64px);max-width:11em}
+.end .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.end .btn{height:56px;padding:8px 30px;font-size:16px}
+footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}.fg h2{font:600 12px var(--f);letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-bottom:12px}.fg li{padding:3px 0}.fg a{opacity:.85}.fg a:hover{opacity:1}
+.fb{display:flex;justify-content:space-between;align-items:center;margin:50px 0 0;padding-top:22px;border-top:1px solid rgba(179,167,151,.3);font-size:13px;flex-wrap:wrap;gap:10px}.fb a{font-weight:600}
+.fine{margin-top:20px;opacity:.72;font-size:13px}.fine a{text-decoration:underline}
+@media(max-width:1100px){.ix{display:none}}
+@media(max-width:900px){
+.menu{display:block}.links{position:fixed;inset:0;background:var(--m);color:var(--c);flex-direction:column;justify-content:center;font-size:30px;font-weight:600;letter-spacing:-.015em;transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}.links.open{transform:none}.links .btn{font-size:16px;background:var(--c);color:var(--m)}
+nav.nv:has(.links.open){color:var(--c)}
+.hero{grid-template-columns:1fr;padding-top:130px;align-items:start;align-content:start;min-height:auto;padding-bottom:clamp(40px,8vw,80px)}.art{order:2;margin-top:12px}
+.fg{grid-template-columns:1fr}
+.hero{padding-top:96px;padding-bottom:28px;gap:8px}.hero .lead{margin-top:16px;padding-top:12px}.art{margin-top:0;max-width:340px;margin-inline:auto}
+.s4{grid-template-columns:1fr 1fr}.s4 .g{display:none}
+.flow{grid-template-columns:1fr}.flow li{display:grid;grid-template-columns:34px 1fr;gap:2px 8px;padding:13px 16px;border-left:0;border-top:1px solid var(--x)}.flow li:first-child{border-top:0}.flow .n{grid-row:1/3}.flow p{grid-column:2}
+.pr{grid-template-columns:1fr}.pr>div[hidden]{display:none}.pt{display:flex;gap:6px;margin-bottom:10px}
+.pt button{flex:1;font:600 14px var(--f);padding:10px 8px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}.pt button[aria-selected=true]{background:var(--c);color:var(--m)}
+.p3{gap:6px}.p3 li{padding:12px 10px}.p3 h3{font-size:16px}.p3 p{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="preload" href="assets/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="page-method">
+<a class="skip" href="#main">Skip to content</a><div id="bar"></div>
+<nav class="nv" id="nav" aria-label="Primary">
+  <a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a>
+  <button class="menu" id="mb" type="button" aria-expanded="false" aria-controls="lk">Menu</button>
+  <div class="links" id="lk"><a href="index.html">Home</a><a href="about.html">About</a><a href="method.html" aria-current="page">Method</a><a href="pathways.html">Pathways</a><a href="intelligence.html">Intelligence</a><a class="btn" href="take-a-look-inside.html">Take a Look Inside</a></div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<header class="hero" id="top" aria-labelledby="method-page-title">
+  <div>
+    <h1 id="method-page-title"><span class="m"><span>How we</span></span><span class="m"><span><em>trade.</em></span></span></h1>
+    <p class="lead rv">How we decide, step by step, before we know if we will win.</p>
+  </div>
+  <div class="art rv" id="art">
+    <svg viewBox="0 0 560 440" role="img" aria-label="The Ashford Method as a loop: Read, Decide, Act, Review, and back to Read." focusable="false">
+      <circle class="ring faint" cx="280" cy="225" r="58"/><circle class="ring faint" cx="280" cy="225" r="30"/><circle class="dot" cx="280" cy="225" r="7" id="adot"/>
+      <circle class="orbit" cx="280" cy="225" r="130"/>
+      <path class="ln draw" pathLength="1" d="M337.0 108.2A130 130 0 0 1 396.8 168.0"/><path class="ln arw" d="M398.8 156.0L396.8 168.0L386.2 162.1"/>
+      <path class="ln draw" pathLength="1" d="M396.8 282.0A130 130 0 0 1 337.0 341.8"/><path class="ln arw" d="M349.0 343.8L337.0 341.8L342.9 331.2"/>
+      <path class="ln draw" pathLength="1" d="M223.0 341.8A130 130 0 0 1 163.2 282.0"/><path class="ln arw" d="M161.2 294.0L163.2 282.0L173.8 287.9"/>
+      <path class="ln draw" pathLength="1" d="M163.2 168.0A130 130 0 0 1 223.0 108.2"/><path class="ln arw" d="M211.0 106.2L223.0 108.2L217.1 118.8"/>
+      <g id="orb"><circle class="orb" cx="280" cy="95" r="6"/></g>
+      <g class="nd2" data-i="0"><circle class="dsc" cx="280.0" cy="95.0" r="44"/><g class="ic" transform="translate(251.0 66.0) scale(1.21)"><path d="M24 8 42 17 24 26 6 17z"/><path d="m6 24 18 9 18-9"/><path d="m6 31 18 9 18-9"/></g></g>
+      <g class="nd2" data-i="1"><circle class="dsc" cx="410.0" cy="225.0" r="44"/><g class="ic" transform="translate(381.0 196.0) scale(1.21)"><circle cx="24" cy="26" r="15"/><circle cx="24" cy="26" r="8"/><path d="M42 6 25.5 22.5M35 6h7v7"/></g></g>
+      <g class="nd2" data-i="2"><circle class="dsc" cx="280.0" cy="355.0" r="44"/><g class="ic" transform="translate(251.0 326.0) scale(1.21)"><path d="M5 24h26m-9-9 9 9-9 9"/><circle cx="39" cy="24" r="4"/></g></g>
+      <g class="nd2" data-i="3"><circle class="dsc" cx="150.0" cy="225.0" r="44"/><g class="ic" transform="translate(121.0 196.0) scale(1.21)"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11"/><path d="m16 21 4 4 6-7"/></g></g>
+    </svg>
+    <span class="lbl" style="left:50.0%;top:5.9%">Read</span><span class="lbl" style="left:91.8%;top:51.1%">Decide</span><span class="lbl" style="left:50.0%;top:95.5%">Act</span><span class="lbl" style="left:8.2%;top:51.1%">Review</span>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div id="m1"></div></div>
+
+<section class="sec dk" id="steps" aria-labelledby="st-t">
+  <div class="sh2"><h2 id="st-t"><span class="m"><span>Four steps.</span></span><span class="m"><span><em>Every trade.</em></span></span></h2></div>
+  <ol class="s4">
+    <li><span class="n">01</span><h3>Read</h3><p>Look at the chart. Keep only what matters right now.</p></li>
+    <li><span class="n">02</span><h3>Decide</h3><p>Pick your entry, and your exit if you are wrong.</p></li>
+    <li><span class="n">03</span><h3>Act</h3><p>Stick to the plan, not your mood.</p></li>
+    <li><span class="n">04</span><h3>Review</h3><p>Check how you decided, not just if you won.</p></li>
+  </ol>
+</section>
+
+<section class="sec" id="session" aria-labelledby="se-t">
+  <div class="sh2"><h2 id="se-t"><span class="m"><span>How a session</span></span><span class="m"><span><em>runs.</em></span></span></h2></div>
+  <ol class="flow">
+    <li><span class="n">01</span><h3>Cold <em>Case</em></h3><p>A real past trade. Just the facts, no spoilers.</p></li>
+    <li><span class="n">02</span><h3>We <em>explain</em></h3><p>Why each move made sense, and what to look for.</p></li>
+    <li><span class="n">03</span><h3>I solve <em>one</em></h3><p>A fresh case. I solve it live, start to finish.</p></li>
+    <li><span class="n">04</span><h3>You pick <em>the end</em></h3><p>I solve it. You decide the last step.</p></li>
+    <li class="you"><span class="n">05</span><h3>You solve <em>one</em></h3><p>A full case, on your own Commit Sheet.</p></li>
+  </ol>
+  <p class="note2">We start with the case, not the lecture. So you see why a topic matters before you hear about it.</p>
+</section>
+
+<section class="sec xx" id="plan" aria-labelledby="pl-t">
+  <div class="sh2"><h2 id="pl-t"><span class="m"><span>Plan first.</span></span><span class="m"><span><em>Review after.</em></span></span></h2></div>
+  <div class="pt" role="tablist" aria-label="Plan or review"><button type="button" role="tab" id="pt0" aria-selected="true" aria-controls="pp0">Commit Sheet</button><button type="button" role="tab" id="pt1" aria-selected="false" aria-controls="pp1">Review</button></div>
+  <div class="pr">
+    <div id="pp0" role="tabpanel" aria-labelledby="pt0">
+      <p class="tg2">The Commit Sheet<small>Five lines, before you trade.</small></p>
+      <dl class="sheet">
+        <div><dt>Idea</dt><dd>Price breaks out of its range.</dd></div>
+        <div><dt>Must be true</dt><dd>Most stocks agree.</dd></div>
+        <div><dt>If wrong</dt><dd>Price falls back.</dd></div>
+        <div><dt>Confidence</dt><dd>Medium. Small size.</dd></div>
+        <div><dt>Exit</dt><dd>Close back in range.</dd></div>
+      </dl>
+    </div>
+    <div id="pp1" role="tabpanel" aria-labelledby="pt1" hidden>
+      <p class="tg2">The Review<small>Judge the plan, not the result.</small></p>
+      <div class="mx2" id="mx2">
+        <button type="button" aria-pressed="true" data-t="Stay the course" data-x="Keep doing this.">Good plan<small>Good result</small></button>
+        <button type="button" aria-pressed="false" data-t="Stay the course" data-x="Bad luck, not a bad plan.">Good plan<small>Bad result</small></button>
+        <button type="button" aria-pressed="false" data-t="Do not copy it" data-x="Luck. Do not repeat it.">Weak plan<small>Good result</small></button>
+        <button type="button" aria-pressed="false" data-t="Fix your thinking" data-x="Find the gap in your idea.">Weak plan<small>Bad result</small></button>
+      </div>
+      <div class="vrd" aria-live="polite"><h4 id="vt">Stay the course</h4><p id="vx">Keep doing this.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="practice" aria-labelledby="pr-t">
+  <div class="sh2"><h2 id="pr-t"><span class="m"><span>Where you</span></span><span class="m"><span><em>practise it.</em></span></span></h2></div>
+  <ul class="p3">
+    <li><span class="n">01</span><h3>Live sessions</h3><p>Daily classes on Zoom, with cases you solve.</p></li>
+    <li><span class="n">02</span><h3>Weekend practice</h3><p>Practice only. No theory.</p></li>
+    <li><span class="n">03</span><h3>Written review</h3><p>Every plan checked, in writing.</p></li>
+  </ul>
+</section>
+
+<section class="end" id="next" aria-labelledby="next-title">
+  <h2 id="next-title"><span class="m"><span>Find</span></span><span class="m"><span><em>your pathway.</em></span></span></h2>
+  <div class="row"><a class="btn" href="pathways.html">Explore Pathways →</a><a class="btn o" href="take-a-look-inside.html">Take a Look Inside</a></div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="fg">
+    <div><a class="logo" href="index.html" aria-label="Ashford Capital — home"><img src="assets/img/ashford-logo.png" alt="" width="171" height="171" onerror="this.remove()">Ashford Capital</a><p style="margin-top:14px;opacity:.75;max-width:34ch">We turn what traders know into what they do.</p><span class="bars" aria-hidden="true"></span></div>
+    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="method.html">Method</a></li><li><a href="pathways.html">Pathways</a></li><li><a href="intelligence.html">Intelligence</a></li><li><a href="fit.html">Is Ashford for you?</a></li><li><a href="take-a-look-inside.html">Take a Look Inside</a></li></ul></nav>
+    <nav aria-label="Legal and support"><h2>Legal &amp; support</h2><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="risk.html">Risk Disclosure</a></li><li><a href="disclaimer.html">Educational Disclaimer</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  </div>
+  <div class="fb u"><span>&copy; 2026 Ashford Capital. All rights reserved.</span><a href="#top" id="btt">Back to top</a></div>
+  <p class="fine">Ashford Capital provides market education and mentorship. We do not issue trading signals, tips or personal investment advice, and we do not guarantee any outcome. Trading in financial markets carries risk, including the loss of capital. <a href="risk.html">Read the Risk Disclosure.</a></p>
+</footer>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,G=!!window.gsap&&!!window.ScrollTrigger;
+const NS="http://www.w3.org/2000/svg";
+/* generic fade helper that works without gsap */
+const swap=(el)=>{if(G&&!RM)gsap.fromTo(el,{opacity:0,y:14},{opacity:1,y:0,duration:.6,ease:"power3.out"})};
+
+$("#m1").innerHTML='<span>Read<b>·</b>Decide<b>·</b><em>Act<b>·</b>Review</em><b>·</b></span>'.repeat(8);
+$("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
+$$("#lk a").forEach(a=>a.addEventListener("click",()=>{$("#lk").classList.remove("open");$("#mb").textContent="Menu";$("#mb").setAttribute("aria-expanded",false)}));
+
+/* hero diagram: the four-stage loop, one stage lit at a time */
+const lbls=$$(".art .lbl"),hnd=$$(".art .nd2");let li=0,turn=0;
+const cyc=()=>{lbls.forEach((l,i)=>l.classList.toggle("on",i===li));hnd.forEach((n,i)=>n.classList.toggle("on",i===li));
+ const a=turn*90;if(G&&!RM)gsap.to("#orb",{rotation:a,svgOrigin:"280 225",duration:1.1,ease:"power2.inOut"});else $("#orb").setAttribute("transform","rotate("+a+" 280 225)");
+ li=(li+1)%lbls.length;turn++};cyc();setInterval(cyc,2200);
+
+/* plan / review tabs (phone) */
+const ptabs=$$(".pt button"),ppan=[$("#pp0"),$("#pp1")];
+const pset=i=>{ptabs.forEach((t,k)=>t.setAttribute("aria-selected",k===i));ppan.forEach((p,k)=>p.hidden=k!==i);swap(ppan[i])};
+ptabs.forEach((t,i)=>t.addEventListener("click",()=>pset(i)));
+const pmq=matchMedia("(min-width:901px)");const pfit=()=>{if(pmq.matches)ppan.forEach(p=>p.hidden=false);else{const on=ptabs.findIndex(t=>t.getAttribute("aria-selected")==="true");ppan.forEach((p,k)=>p.hidden=k!==on)}};
+pmq.addEventListener("change",pfit);pfit();
+/* review boxes */
+$$("#mx2 button").forEach(c=>c.addEventListener("click",()=>{$$("#mx2 button").forEach(x=>x.setAttribute("aria-pressed",x===c));$("#vt").textContent=c.dataset.t;$("#vx").textContent=c.dataset.x;swap(".vrd")}));
+
+if(!G||RM){
+ $(".end").style.setProperty("--cr",150);$$(".art .draw").forEach(p=>p.style.strokeDasharray="none");
+}else{
+ gsap.registerPlugin(ScrollTrigger);
+ const nav=$("#nav");let ly=0;
+ ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>innerHeight*.6);if(Math.abs(y-ly)>6){nav.classList.toggle("h",y>ly&&y>500);ly=y};gsap.set("#bar",{scaleX:s.progress})}});
+
+ /* the page entrance is plain CSS: see assets/css/site.css */
+ gsap.to(".art",{yPercent:-8,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+ /* marquee runs right-to-left-reversed, speeds with scroll */
+ const loopX=gsap.fromTo("#m1",{xPercent:-50},{xPercent:0,duration:36,ease:"none",repeat:-1});
+ ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const v=s.getVelocity()/400;gsap.to(loopX,{timeScale:1+Math.abs(v),duration:.3,overwrite:true});gsap.to(loopX,{timeScale:1,duration:1,delay:.3})}});
+
+ /* headings */
+ $$("h2").forEach(h=>{if(h.closest(".hero"))return;Ashford.from(h.querySelectorAll(".m>span"),{yPercent:110,duration:1.1,stagger:.12,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 88%"}})});
+ $$(".s4 li,.flow li,.p3 li,.pr>div").forEach((e,i)=>Ashford.from(e,{opacity:0,y:30,duration:.8,delay:(i%5)*.06,ease:"power3.out",scrollTrigger:{trigger:e,start:"top 92%"}}));
+
+ /* closing: circle opens from the bottom centre */
+ gsap.fromTo(".end",{"--cr":0},{"--cr":150,ease:"none",scrollTrigger:{trigger:".end",start:"top 95%",end:"top 20%",scrub:true}});
+ Ashford.from(".end h2 .m>span,.end .row,.end .u",{yPercent:30,opacity:0,stagger:.1,duration:1,scrollTrigger:{trigger:".end",start:"top 40%"}});
+
+ /* magnetic buttons */
+ $$(".btn").forEach(b=>{const x=gsap.quickTo(b,"x",{duration:.5,ease:"power3"}),y=gsap.quickTo(b,"y",{duration:.5,ease:"power3"});b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.32)});b.addEventListener("mouseleave",()=>{x(0);y(0)})});
+}
+</script>
+</body>
+</html>

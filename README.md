@@ -1,3 +1,16 @@
+# Repository layout
+
+| Folder or file | What is in it |
+|---|---|
+| `public/` | The website. Every page, plus `assets/`, favicons, `robots.txt` and `sitemap.xml`. Vercel serves this folder |
+| `api/` | Vercel serverless functions (questions form, Intelligence Library payment and unlock). Must stay at the top level |
+| `tools/` | Build scripts: `seo.py` (SEO tags and sitemap) and `tour/` (source of the 3D "Take a look inside" tour) |
+| `vercel.json` | Tells Vercel to serve `public/` and redirects a few old page addresses |
+
+Add new pages and images inside `public/`. File paths in the notes below, such as `assets/css/site.css`, are inside `public/`.
+
+---
+
 # Ashford Capital: one-page visual brand guideline (Dec 2026)
 
 Status: draft for your sign-off (B8). Visual identity stays frozen for 12 months from sign-off. Where this page and the live site differ, the site wins until we edit one of them.
