@@ -29,6 +29,7 @@
 <style>
 /* brand tokens live in assets/css/site.css */
 *{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}ul,ol{list-style:none}
 :focus-visible{outline:2px solid var(--m);outline-offset:3px}.dk :focus-visible,.sp :focus-visible{outline-color:var(--c)}
@@ -185,6 +186,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 <script src="assets/js/config.js" defer></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script defer>
 addEventListener("DOMContentLoaded",()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],H=(a,f)=>a.map(f).join("");
@@ -215,6 +217,7 @@ fm.addEventListener("submit",async e=>{e.preventDefault();let ok=true;
 $("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
 if(!G){return}
 gsap.registerPlugin(ScrollTrigger);
+if(!RM){window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 const nav=$("#nav");let ly=0;
 ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>innerHeight*.7);if(Math.abs(y-ly)>6){nav.classList.toggle("h",y>ly&&y>500);ly=y};gsap.set("#bar",{scaleX:s.progress})}});
 if(RM){return}

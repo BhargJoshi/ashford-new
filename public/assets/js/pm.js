@@ -28,16 +28,16 @@ A.VS=[["Where you start","Same lessons for everyone.","A few questions put you o
 A.vsHTML=function(){return '<section class="vsc" aria-label="Why Ashford versus a course"><h3>Why Ashford, not a course</h3><div class="vsc__h" aria-hidden="true"><span></span><span>A typical course</span><span>Ashford</span></div><ul>'+A.VS.map(r=>'<li><b>'+r[0]+'</b><span><i class="vsc__l">A course</i>'+r[1]+'</span><span class="a"><i class="vsc__l">Ashford</i>'+r[2]+'</span></li>').join('')+'</ul></section>'};
 const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
 let pm,body,vis,from=null;
-function build(){if(pm)return;pm=document.createElement("dialog");pm.className="pmx";pm.id="pmx";pm.setAttribute("aria-labelledby","pmx-t");
- pm.innerHTML='<button class="pmx__x" type="button" aria-label="Close">×</button><div class="pmx__in"><aside class="pmx__vis" aria-hidden="true"></aside><div class="pmx__body"></div></div>';
+function build(){if(pm)return;pm=document.createElement("dialog");pm.className="pmx";pm.id="pmx";pm.setAttribute("aria-labelledby","pmx-t");pm.setAttribute("data-lenis-prevent","");
+ pm.innerHTML='<button class="pmx__x" type="button" aria-label="Close">×</button><div class="pmx__in" data-lenis-prevent><aside class="pmx__vis" aria-hidden="true"></aside><div class="pmx__body"></div></div>';
  document.body.appendChild(pm);body=pm.querySelector(".pmx__body");vis=pm.querySelector(".pmx__vis");
  pm.querySelector(".pmx__x").addEventListener("click",close);pm.addEventListener("click",e=>{if(e.target===pm)close()});
- pm.addEventListener("close",()=>{document.documentElement.classList.remove("pm-open");w.gsap&&gsap.killTweensOf(vis.querySelectorAll("*"));if(from)from.focus({preventScroll:true})})}
+ pm.addEventListener("close",()=>{document.documentElement.classList.remove("pm-open");if(w.lenis)w.lenis.start();w.gsap&&gsap.killTweensOf(vis.querySelectorAll("*"));if(from)from.focus({preventScroll:true})})}
 function close(){if(pm&&pm.open)pm.close()}
 A.openPathway=function(i,src){build();const d=A.PMD[i];if(!d||!pm.showModal)return false;from=src||null;
  vis.innerHTML=A.PMV[i].svg+'<p class="ins">'+d.ins+'</p>';
  body.innerHTML='<h2 id="pmx-t">'+d.name+'</h2><p class="pmx__tg">'+d.tag+'</p><p class="pmx__who"><b>Who it is for</b>'+d.who+'</p><div class="pmx__cols"><div><h3>Problems</h3><ul>'+li(d.problems)+'</ul></div><div class="b"><h3>Builds</h3><ul>'+li(d.builds)+'</ul></div></div><div class="pmx__inc"><h3>Included</h3><ul class="pmx__tags">'+li(d.incl)+'</ul></div>'+A.vsHTML()+'<div class="pmx__cta"><a class="btn" href="take-a-look-inside.html?pathway='+d.k+'">Take a look inside →</a><a class="btn o" href="pathways.html">All pathways</a></div>';
- body.scrollTop=0;pm.querySelector(".pmx__in").scrollTop=0;pm.showModal();document.documentElement.classList.add("pm-open");
+ body.scrollTop=0;pm.querySelector(".pmx__in").scrollTop=0;pm.showModal();document.documentElement.classList.add("pm-open");if(w.lenis)w.lenis.stop();
  if(w.gsap&&!matchMedia("(prefers-reduced-motion:reduce)").matches){gsap.from(body.children,{y:24,opacity:0,stagger:.06,duration:.6,delay:.12,ease:"power3.out",clearProps:"transform,opacity"});A.PMV[i].play(vis)}
  return true};
 })(window);

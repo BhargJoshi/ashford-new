@@ -34,7 +34,8 @@
         st.tl.fromTo(li,{opacity:0,y:28},{opacity:1,y:0,duration:1,ease:"power2.out"},i*1.5);
         if(ps[i])st.tl.to(ps[i],{strokeDashoffset:0,duration:1,ease:"none"},i*1.5+.6).to(hs[i],{opacity:.85,duration:.15},i*1.5+1.5)});
     };
-    st.build();jobs.push(st);return st;
+    st.sig=function(){return [list.offsetWidth,list.offsetHeight].concat([].map.call(list.querySelectorAll(":scope>li "+(o.end||"h3")),function(el){return Math.round(textBox(el).width)})).join()};
+    st.build();st.last=st.sig();jobs.push(st);return st;
   }
 
   /* ---- figures (flat pictograms, feet on the baseline at x,y) ------------------------- */
@@ -68,7 +69,8 @@
       st.tl=gsap.timeline({scrollTrigger:{trigger:box,start:"top 75%",end:"bottom 55%",scrub:.6}});
       st.tl.to(mp,{strokeDashoffset:0,duration:1,ease:"none"},0).to(run,{opacity:1,duration:.12},.88);
     };
-    st.build();jobs.push(st);return st;
+    st.sig=function(){var l=typeof items==="function"?items():[].slice.call(box.querySelectorAll(items));return [box.offsetWidth,box.offsetHeight].concat(l.map(function(el){return el.offsetLeft+":"+el.offsetTop+":"+el.offsetWidth})).join()};
+    st.build();st.last=st.sig();jobs.push(st);return st;
   }
 
   /* reveal on scroll, but never hide something the visitor can already see (that reads as a flash) */
@@ -77,7 +79,7 @@
     return gsap.from(target,vars)}
   if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true})}
 
-  var t;function all(){jobs.forEach(function(j){j.build()});if(window.ScrollTrigger)ScrollTrigger.refresh()}
+  var t;function all(){jobs.forEach(function(j){var k=j.sig();if(k!==j.last){j.build();j.last=k}});if(window.ScrollTrigger)ScrollTrigger.refresh(true)}
   var lw=innerWidth;addEventListener("resize",function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(t);t=setTimeout(all,200)});
   addEventListener("load",all);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
   window.Ashford=window.Ashford||{};window.Ashford.chain=chain;window.Ashford.hops=hops;window.Ashford.from=from;window.Ashford.rebuild=all;

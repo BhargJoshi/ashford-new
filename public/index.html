@@ -30,6 +30,7 @@
 <style>
 /* brand tokens live in assets/css/site.css */
 *{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}ul,ol{list-style:none}img,video{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--m);outline-offset:3px}
@@ -141,7 +142,7 @@ nav.s{background:var(--c);color:var(--x);border-bottom:1px solid var(--g)}nav.h{
 .note{margin-top:34px;font-weight:400}.note a{text-decoration:underline}
 /* proof */
 .stack{position:relative}
-.q{position:sticky;top:calc(110px + var(--i)*26px);background:var(--c);color:var(--x);border-radius:8px;padding:clamp(26px,4vw,56px);margin-bottom:16vh;display:grid;grid-template-columns:120px 1fr;gap:34px;align-items:center;transform-origin:50% 0}
+.q{position:sticky;top:calc(110px + var(--i)*26px);background:var(--c);color:var(--x);border-radius:8px;padding:clamp(26px,4vw,56px);margin-bottom:34vh;display:grid;grid-template-columns:120px 1fr;gap:34px;align-items:center;transform-origin:50% 0}
 .q:nth-child(2n){background:var(--g)}.q img{width:120px;height:120px;object-fit:cover;border-radius:4px;background:var(--m)}
 .q blockquote{font-weight:600;font-size:clamp(22px,1.9vw,24px);line-height:1;letter-spacing:-.015em}.q cite{display:block;margin-top:18px;font-style:normal;font-weight:400;font-size:15px}.q cite b{display:block}
 .q .u{position:absolute;right:20px;top:18px;opacity:.5}
@@ -195,7 +196,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .ht .sc2{position:absolute;left:var(--pad);bottom:clamp(20px,4vw,48px);display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--m)}
 .ht .sc2 i{width:2px;height:44px;background:var(--m);transform-origin:top;animation:htl 1.8s ease-in-out infinite}
 @keyframes htl{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-.hw{position:relative;height:calc(100svh*2.6)}
+.hw{position:relative;height:calc(100svh*3.6)}
 .hs{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,90px);align-items:center;padding:0 var(--pad);overflow:hidden}
 .hs__bar{position:absolute;left:0;top:0;height:4px;width:calc(var(--p,0)*100%);background:var(--m)}
 .hs__rail{position:absolute;left:var(--pad);top:clamp(70px,9vh,100px);display:flex;gap:10px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
@@ -221,10 +222,10 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 .hd{display:flex;gap:12px;flex-wrap:wrap;padding:clamp(20px,3vw,40px) var(--pad) clamp(56px,8vw,110px)}.hd .btn{height:44px}
 @media(max-width:900px){.hs{grid-template-columns:1fr;align-content:center;gap:clamp(26px,6vh,50px)}.hs__n{font-size:clamp(70px,22vw,120px)}.hs h3{font-size:clamp(34px,10vw,52px)}.hs p.l{max-width:none}.tl i{width:clamp(56px,17vw,80px)}.hs__v:before{top:clamp(28px,8.5vw,40px)}.hs__rail{top:76px}.ht h2{font-size:clamp(46px,15vw,92px)}
  .ht{min-height:0;padding:clamp(24px,7vw,40px) var(--pad) clamp(8px,3vw,18px)}#pathways{padding-bottom:clamp(36px,10vw,56px)}
- .hw{height:calc(100svh*2.1)}
+ .hw{height:calc(100svh*2.5)}
  .hs{height:min(100svh,540px);top:calc((100svh - min(100svh,540px))/2)}
  .hd{padding-top:10px;padding-bottom:clamp(36px,10vw,64px)}
- .q{margin-bottom:6vh;padding-top:38px!important}.q:last-child{margin-bottom:4vh}
+ .q{margin-bottom:9vh;padding-top:38px!important}.q:last-child{margin-bottom:4vh}
  .fd{grid-template-columns:96px 1fr}}
 @media(prefers-reduced-motion:reduce){.hs .anim>*,.ht .sc2 i,.tl[data-st=ask] i{animation:none}.tl i,.tl i:after{transition:none}}
 /* founder */
@@ -357,6 +358,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/pm.js"></script>
 <script>
@@ -382,9 +384,11 @@ $("#so").innerHTML=H(SO,(s,i)=>`<li><a href="${s[2]}" target="_blank" rel="noope
 $("#pv").innerHTML=H(SO,s=>`<img src="${s[3]}" alt="">`);
 const sm=$("#stm");sm.innerHTML=sm.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
 $("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
+$$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));if(t&&window.lenis){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));
 
 gsap.registerPlugin(ScrollTrigger);
 if(window.ScrollTrigger)ScrollTrigger.config({ignoreMobileResize:true});
+if(!RM){window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 const nav=$("#nav");let ly=0;
 ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>window.innerHeight*.8);if(Math.abs(y-ly)>6){nav.classList.toggle("h",y>ly&&y>500);ly=y};gsap.set("#bar",{scaleX:s.progress})}});
 
@@ -449,7 +453,7 @@ const placeAct=()=>{const w=$$(".st .w"),l=w[w.length-1].getBoundingClientRect()
  const clash=w.some(x=>{const r=x.getBoundingClientRect();return r.right>L-4&&r.left<R&&r.bottom>T-4&&r.top<B});
  if(clash)return;
  act.classList.add("in");act.style.left=(l.right-b.left+10)+"px";act.style.width=room+"px";act.style.top=(l.bottom-b.top-room*.2+3)+"px"};
-const relayout=()=>{placeAct();ScrollTrigger.refresh()};
+const relayout=()=>{placeAct();ScrollTrigger.refresh(true)};
 let rzt,rw=innerWidth;addEventListener("resize",()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rzt);rzt=setTimeout(relayout,200)});
 placeAct();Ashford.chain($("#lp"),{end:"h3 b"});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);addEventListener("load",relayout);
 
@@ -488,7 +492,7 @@ if(!RM){
  gsap.set(pv,{opacity:0,scale:.92});
  addEventListener("mousemove",e=>{px=e.clientX;py=e.clientY;qx(px+30);qy(py-60);sync()},{passive:true});
  document.addEventListener("mouseleave",()=>{px=-1;hideP()});addEventListener("blur",()=>{px=-1;hideP()});
- addEventListener("scroll",sync,{passive:true});
+ addEventListener("scroll",sync,{passive:true});if(window.lenis)lenis.on("scroll",sync);
  /* magnetic buttons */
  $$(".btn").forEach(b=>{const x=gsap.quickTo(b,"x",{duration:.5,ease:"power3"}),y=gsap.quickTo(b,"y",{duration:.5,ease:"power3"});b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.22);y((e.clientY-r.top-r.height/2)*.32)});b.addEventListener("mouseleave",()=>{x(0);y(0)})});
 }else{gsap.set(".st .w",{opacity:1});gsap.set(".end",{"--r":0})}

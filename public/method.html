@@ -29,6 +29,8 @@
 <style>
 /* brand tokens live in assets/css/site.css */
 *{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{scroll-behavior:smooth}html.lenis{scroll-behavior:auto}
 body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}ul,ol{list-style:none}img{display:block;max-width:100%}button{font-family:var(--f);color:inherit}
 :focus-visible{outline:2px solid var(--m);outline-offset:3px}.dk :focus-visible,.xx :focus-visible{outline-color:var(--c)}
@@ -260,6 +262,7 @@ nav.nv:has(.links.open){color:var(--c)}
 <script src="assets/js/config.js" defer></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -291,6 +294,8 @@ if(!G||RM){
  $(".end").style.setProperty("--cr",150);$$(".art .draw").forEach(p=>p.style.strokeDasharray="none");
 }else{
  gsap.registerPlugin(ScrollTrigger);
+ window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href"),t=id.length>1&&$(id);if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}else if(id==="#top"){e.preventDefault();lenis.scrollTo(0,{duration:1.6})}}));
  const nav=$("#nav");let ly=0;
  ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>innerHeight*.6);if(Math.abs(y-ly)>6){nav.classList.toggle("h",y>ly&&y>500);ly=y};gsap.set("#bar",{scaleX:s.progress})}});
 

@@ -29,6 +29,7 @@
 <style>
 /* brand tokens live in assets/css/site.css */
 *{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}ul,ol{list-style:none}img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--m);outline-offset:3px}.dk :focus-visible,.hero :focus-visible{outline-color:var(--c)}
@@ -243,6 +244,7 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
 
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/vendor/three.min.js"></script>
 <script>
@@ -314,13 +316,13 @@ function play(s,d){const e=embed(d.url);if(!e)return toast("This link could not 
  if(e.t==="a"){window.open(e.src,"_blank","noopener");return}
  const dg=$("#pl");dg.classList.toggle("v",s.kind==="short");$("#pt").textContent=d.title;
  $("#pv").innerHTML=e.t==="f"?`<iframe src="${esc(e.src)}" title="${esc(d.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<video src="${esc(e.src)}" controls autoplay playsinline></video>`;
- dg.showModal()}
+ if(window.lenis)lenis.stop();dg.showModal()}
 const dlg=$("#pl");
 function closePlayer(){dlg.close()}
-dlg.addEventListener("close",()=>{$("#pv").innerHTML=""});
+dlg.addEventListener("close",()=>{$("#pv").innerHTML="";if(window.lenis)lenis.start()});
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))closePlayer()});
 
-let rt;const rf=()=>{clearTimeout(rt);rt=setTimeout(()=>G&&ScrollTrigger.refresh(),650)};
+let rt;const rf=()=>{clearTimeout(rt);rt=setTimeout(()=>G&&ScrollTrigger.refresh(true),650)};
 document.addEventListener("click",e=>{
  if(e.target.closest("[data-unlock]")){startPayment();return}
  const q=e.target.closest(".ql");
@@ -361,10 +363,11 @@ $("#so").innerHTML=H([["Pathways","Pick the one that fits you.","View Pathways",
 {const Y=[80,115,155,195,229,275,312,355,385],P=(i,b)=>Array.from({length:14},(_,k)=>(k?"L":"M")+(16+k*40)+" "+(b+Math.sin(k*.55+i*1.3)*(b>220&&b<240?7:15)).toFixed(1)).join(" ");
 $("#art").innerHTML=`<svg viewBox="0 0 560 440" role="img" aria-label="Layers of market information with one lens bringing the relevant layer into focus."><defs><clipPath id="lc"><circle cx="330" cy="214" r="96"/></clipPath></defs><g>${H(Y,(b,i)=>`<path class="ln fa" pathLength="1" d="${P(i,b)}"/>`)}</g><g clip-path="url(#lc)">${H(Y,(b,i)=>`<path class="ln${i==4?" bd":""}" pathLength="1" d="${P(i,b)}"/>`)}</g><circle class="rg" cx="330" cy="214" r="96"/><circle class="rg fa" cx="330" cy="214" r="110"/><path class="ln bd" d="M399.1 283.1l60 60"/><text x="12" y="418">Noise</text><text x="262" y="344">What matters</text></svg>`}
 $("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o);$("#mb").textContent=o?"Close":"Menu"};
-$$('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>$("#lk").classList.remove("open")));
+$$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=$(a.getAttribute("href"));$("#lk").classList.remove("open");if(t&&window.lenis){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}));
 let animateLists=()=>{};
 if(G){
 gsap.registerPlugin(ScrollTrigger);
+if(!RM){window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 const nav=$("#nav");let ly=0;
 ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>innerHeight*.8);if(Math.abs(y-ly)>6){nav.classList.toggle("h",y>ly&&y>500);ly=y};gsap.set("#bar",{scaleX:s.progress})}});
 /* 3D ring of points, reacts to pointer */
@@ -378,8 +381,8 @@ let on=true,mx=0,my=0;
 const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=innerWidth>900;tilt.position.set(d?w/h*1.5:0,d?.2:2.4,0);tilt.scale.setScalar(d?1:.6)};fit();addEventListener("resize",fit);
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 ScrollTrigger.create({trigger:"#top",start:"top top",end:"bottom top",onToggle:s=>on=s.isActive});
-let scrolled=0;addEventListener("scroll",()=>scrolled=performance.now(),{passive:true});
-gsap.ticker.add(t=>{if(!on||performance.now()-scrolled<140)return;grp.rotation.z=t*.12;tilt.rotation.x+=((.9+my*.5)-tilt.rotation.x)*.05;tilt.rotation.y+=((mx*.7)-tilt.rotation.y)*.05;nd.position.set(Math.cos(-t*.7)*2.4,Math.sin(-t*.7)*2.4,0);R.render(sc,cam)})}
+let scrolled=0,odd=false;addEventListener("scroll",()=>scrolled=performance.now(),{passive:true});
+gsap.ticker.add(t=>{if(!on||(performance.now()-scrolled<140&&(odd=!odd)))return;grp.rotation.z=t*.12;tilt.rotation.x+=((.9+my*.5)-tilt.rotation.x)*.05;tilt.rotation.y+=((mx*.7)-tilt.rotation.y)*.05;nd.position.set(Math.cos(-t*.7)*2.4,Math.sin(-t*.7)*2.4,0);R.render(sc,cam)})}
 if(!RM){
  $$(".lib h2,.end h2").forEach(h=>Ashford.from(h.querySelectorAll(".m>span"),{yPercent:110,duration:1.1,stagger:.12,ease:"power4.out",scrollTrigger:{trigger:h,start:"top 85%"}}));
  $$(".lib__h .lead,.lib__h .cnt").forEach(p=>Ashford.from(p,{opacity:0,y:20,duration:1,scrollTrigger:{trigger:p,start:"top 92%"}}));
