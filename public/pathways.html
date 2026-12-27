@@ -29,6 +29,8 @@
 <style>
 /* brand tokens live in assets/css/site.css */
 *{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{scroll-behavior:smooth}html.lenis{scroll-behavior:auto}
 body{font:400 17px/1.5 var(--f);background:var(--c);color:var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}ul,ol{list-style:none}img{display:block;max-width:100%}button{font-family:var(--f);color:inherit}
 :focus-visible{outline:2px solid var(--m);outline-offset:3px}.dk :focus-visible,.xx :focus-visible{outline-color:var(--c)}
@@ -284,14 +286,15 @@ footer{background:var(--m);color:var(--c);padding:70px var(--pad) 30px}
   <p class="fine">Ashford Capital provides market education and mentorship. We do not issue trading signals, tips or personal investment advice, and we do not guarantee any outcome. Trading in financial markets carries risk, including the loss of capital. <a href="risk.html">Read the Risk Disclosure.</a></p>
 </footer>
 
-<dialog class="pm" id="pm" aria-labelledby="pm-t">
+<dialog class="pm" id="pm" aria-labelledby="pm-t" data-lenis-prevent>
   <button class="pm__x" type="button" id="pm-x" aria-label="Close">×</button>
-  <div class="pm__in"><aside class="pm__vis" id="pm-vis" aria-hidden="true"></aside><div class="pm__body" id="pm-body"></div></div>
+  <div class="pm__in" data-lenis-prevent><aside class="pm__vis" id="pm-vis" aria-hidden="true"></aside><div class="pm__body" id="pm-body"></div></div>
 </dialog>
 
 <script src="assets/js/config.js" defer></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/pm.js"></script>
 <script>
@@ -355,9 +358,9 @@ function openPM(i,from){const p=$$(".pathway")[i],k=["readers","operators","thin
  const pf=p.querySelector(".pf").cloneNode(true);pf.querySelector(".ins").remove();pmBody.appendChild(pf);if(window.Ashford&&Ashford.vsHTML){const v=document.createElement('div');v.innerHTML=Ashford.vsHTML();pmBody.appendChild(v.firstChild)}
  const cta=document.createElement("div");cta.className="pm__cta";cta.innerHTML='<a class="btn" href="take-a-look-inside.html?pathway='+k+'">Take a look inside →</a><a class="btn o" href="begin.html">Take the assessment</a>';pmBody.appendChild(cta);
  pmBody.scrollTop=0;pm.scrollTop=0;$(".pm__in").scrollTop=0;
- pm.showModal();document.documentElement.classList.add("pm-open"); if(A){Ashford.from(pmBody.children,{y:26,opacity:0,stagger:.07,duration:.7,delay:.15,ease:"power3.out",clearProps:"transform,opacity"});PV[i].play(pmVis)}}
+ pm.showModal();document.documentElement.classList.add("pm-open");if(window.lenis)lenis.stop(); if(A){Ashford.from(pmBody.children,{y:26,opacity:0,stagger:.07,duration:.7,delay:.15,ease:"power3.out",clearProps:"transform,opacity"});PV[i].play(pmVis)}}
 function closePM(){if(pm.open)pm.close()}
-pm.addEventListener("close",()=>{document.documentElement.classList.remove("pm-open");window.gsap&&gsap.killTweensOf(pmVis.querySelectorAll("*"));if(pmFrom)pmFrom.focus({preventScroll:true})});
+pm.addEventListener("close",()=>{document.documentElement.classList.remove("pm-open");if(window.lenis)lenis.start();window.gsap&&gsap.killTweensOf(pmVis.querySelectorAll("*"));if(pmFrom)pmFrom.focus({preventScroll:true})});
 pm.addEventListener("click",e=>{if(e.target===pm)closePM()});
 $("#pm-x").addEventListener("click",closePM);
 $$(".po").forEach(b=>b.addEventListener("click",()=>openPM(+b.dataset.open,b)));
@@ -369,6 +372,8 @@ const hi=IDS.indexOf(location.hash.slice(1));if(hi>=0)setTimeout(()=>openPM(hi),
 
 if(!G||RM){}else{
  gsap.registerPlugin(ScrollTrigger);
+ window.lenis=new Lenis({lerp:.09});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ $$('a[href^="#"]:not([data-pathlink]):not(.tab)').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href"),t=id.length>1&&$(id);if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}else if(id==="#top"){e.preventDefault();lenis.scrollTo(0,{duration:1.6})}}));
  const nav=$("#nav");let ly=0;
  ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{const y=s.scroll();nav.classList.toggle("s",y>innerHeight*.8);if(Math.abs(y-ly)>6){nav.classList.toggle("h",y>ly&&y>500);ly=y};gsap.set("#bar",{scaleX:s.progress})}});
 
