@@ -440,7 +440,7 @@ if(!RM){const rand=(()=>{let sd=7;return()=>(sd=(sd*16807)%2147483647)/214748364
 (()=>{const im=document.getElementById("fph");if(!im)return;
  const C=[];["assets/img/","./"].forEach(d=>["jpg","jpeg","png","webp","avif"].forEach(e=>C.push(d+"founder_photo."+e)));
  try{const k=sessionStorage.getItem("fph");if(k){im.src=k;return}}catch(e){}
- (function t(i){if(i>=C.length){try{sessionStorage.setItem("fph","assets/img/founder.svg")}catch(e){}return}const p=new Image();p.onload=()=>{im.src=C[i];try{sessionStorage.setItem("fph",C[i])}catch(e){}};p.onerror=()=>t(i+1);p.src=C[i]})(0)})();
+ (function t(i){if(i>=C.length){try{sessionStorage.setItem("fph","assets/img/founder.jpg")}catch(e){}return}const p=new Image();p.onload=()=>{im.src=C[i];try{sessionStorage.setItem("fph",C[i])}catch(e){}};p.onerror=()=>t(i+1);p.src=C[i]})(0)})();
 
 /* statement figure: the "knowing" figure sits at the end of the sentence, the path hops across, the "acting" figure arrives */
 const act=$("#act"),stw=$(".stw");
