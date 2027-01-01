@@ -13,6 +13,7 @@ Add new pages and images inside `public/`. File paths in the notes below, such a
 
 - Live domain: `https://www.ashfordcapital.org.in`. It is set once, at the top of `tools/seo.py`.
 - After you change a page title or description, add a page, or edit the free notes, run `python3 tools/seo.py`.
+- Pages aimed at particular searches: `executional-clarity.html` (the promise), `commit-sheet.html` (free tool; what people type stays in their browser), `bharg-joshi.html` (founder name) and `why-do-i-freeze-before-a-trade.html` (the problem traders search for). A new written piece also goes into `ARTICLES` and `NAMES` in `tools/seo.py`.
 - After the change is live, run `python3 tools/indexnow.py`.
 - Keep important text in the HTML itself. Many AI crawlers do not run JavaScript.
 - Use the same name and line everywhere: **Ashford Capital**, and **Executional Clarity**.
