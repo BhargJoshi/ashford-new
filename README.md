@@ -4,10 +4,18 @@
 |---|---|
 | `public/` | The website. Every page, plus `assets/`, favicons, `robots.txt` and `sitemap.xml`. Vercel serves this folder |
 | `api/` | Vercel serverless functions (questions form, Intelligence Library payment and unlock). Must stay at the top level |
-| `tools/` | Build scripts: `seo.py` (SEO tags and sitemap) and `tour/` (source of the 3D "Take a look inside" tour) |
+| `tools/` | Build scripts: `seo.py` (SEO tags, structured data, sitemap), `indexnow.py` (tells Bing what changed) and `tour/` (source of the 3D "Take a look inside" tour) |
 | `vercel.json` | Tells Vercel to serve `public/` and redirects a few old page addresses |
 
 Add new pages and images inside `public/`. File paths in the notes below, such as `assets/css/site.css`, are inside `public/`.
+
+## Search (SEO, answer engines, AI search)
+
+- Live domain: `https://www.ashfordcapital.org.in`. It is set once, at the top of `tools/seo.py`.
+- After you change a page title or description, add a page, or edit the free notes, run `python3 tools/seo.py`.
+- After the change is live, run `python3 tools/indexnow.py`.
+- Keep important text in the HTML itself. Many AI crawlers do not run JavaScript.
+- Use the same name and line everywhere: **Ashford Capital**, and **Executional Clarity**.
 
 ---
 
@@ -17,7 +25,7 @@ Status: draft for your sign-off (B8). Visual identity stays frozen for 12 months
 
 ## 1. Promise and voice
 - Public line (everywhere): **We turn what traders know into what they do.**
-- "Executional Clarity" is our internal name for the promise. It is not shown publicly.
+- "Executional Clarity" is the name of the promise. From 1 January 2027 it is shown publicly, so people and search engines can find us by it. Its main page is `executional-clarity.html`.
 - Voice: calm, plain Indian English, short sentences. No signals, no guarantees, no profit screenshots, no hype.
 - Retired words: "institution" (as a brand word) and "Elite". Do not bring them back.
 - Never use invented or placeholder testimonials. Examples are labelled "example" or "hypothetical".
@@ -78,7 +86,7 @@ Companion to `website-objectives-dec-2026.md` (the objectives and their Done-whe
 - A13: the Commit Sheet PDF already uses maroon, cream and the Ashford name. It has no logo mark or link back yet, and no infographic template has been made.
 
 **Decisions taken (change if you disagree):**
-- Domain: `ashford-new.vercel.app` for canonical, sitemap and share tags. If you adopt a custom domain, run `python3 tools/seo.py https://your-domain`.
+- Domain: `www.ashfordcapital.org.in` for canonical, sitemap and share tags (since 1 January 2027).
 - Public tagline: "We turn what traders know into what they do." "Executional Clarity" is not shown publicly.
 - Newsletter: Home links to the Substack profile (`substack.com/@ashfordcapital`). The publication address is unknown.
 - Buttons were already 4px-radius rectangles. The gap list wrongly called them pills; only chips are pills.

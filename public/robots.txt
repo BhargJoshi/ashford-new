@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ashford-new.vercel.app/sitemap.xml
+Sitemap: https://www.ashfordcapital.org.in/sitemap.xml

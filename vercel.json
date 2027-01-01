@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "ashford-new.vercel.app" }], "destination": "https://www.ashfordcapital.org.in/:path*", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/take%20a%20look%20inside.html", "destination": "/take-a-look-inside.html", "permanent": false },
     { "source": "/journey.html", "destination": "/begin.html", "permanent": false },
     { "source": "/ashford-logo-3d-transparent.html", "destination": "/assets/embed/logo-3d.html", "permanent": false }
