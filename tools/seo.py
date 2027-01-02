@@ -13,7 +13,8 @@ domain = (sys.argv[1] if len(sys.argv) > 1 else DOMAIN).rstrip("/")
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public"))
 
 NOINDEX = {"404.html"}
-SOCIAL = ["https://www.instagram.com/ashfordcapital_/", "https://substack.com/@ashfordcapital"]
+SOCIAL = ["https://www.instagram.com/ashfordcapital_/", "https://substack.com/@ashfordcapital",
+          "https://www.linkedin.com/company/ashfordcapital/"]
 IMG = domain + "/assets/img/og-share.png"
 ALT = "Ashford Capital logo and the line: We turn what traders know into what they do."
 NAMES = {"about.html": "About", "begin.html": "Find your pathway", "bharg-joshi.html": "Bharg Joshi",
@@ -134,6 +135,8 @@ def lastmod(f):
 
 pages = []
 for f in sorted(glob.glob("*.html")):
+    if re.fullmatch(r"google[0-9a-f]+\.html", f):  # Search Console ownership file, not a page
+        continue
     s = open(f, newline="", encoding="utf-8").read()
     nl = "\r\n" if "\r\n" in s else "\n"
     t = re.search(r"<title>(.*?)</title>", s, re.S).group(1).strip()
