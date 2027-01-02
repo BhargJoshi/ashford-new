@@ -413,7 +413,7 @@ $$(".pc").forEach((c,i)=>c.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey|
 
 /* how we teach: scroll moves through the five steps, one at a time */
 (()=>{const wr=document.getElementById("hw");if(!wr)return;
-const ST=[["Real <em>Case</em>","A Real Trade Scenario To Understand The Problem.","fact"],["We <em>explain</em>","We Then Explain The Concept So You Understand It Practically","ash"],["We solve <em>one</em>","We Solve The Previously Provided Case Together To Check Learning","ash"],["You Answer","I solve it. You Notice The Process And Answer The Last Step.","ash"],["You Solve A New Case","A New Real Scenario, You Solve It On Your Own","you"]];
+const ST=[["Real <em>Case</em>","A Real Trade Scenario To Understand The Problem.","fact"],["We <em>explain</em>","We Then Explain The Concept So You Understand It Practically","ash"],["We Execute <em>one</em>","We Execute The Previously Provided Case Together To Check Learning","ash"],["You Answer","I solve it. You Notice The Process And Answer The Last Step.","ash"],["You Execute A New One","A New Real Market Scenario, You Execute It On Your Own","you"]];
 const T=document.getElementById("hsT"),R=document.getElementById("hsR"),B=document.getElementById("hsB"),hs=document.getElementById("hs"),tl=[...document.querySelectorAll("#hsV .tl")],dots=[...hs.querySelectorAll(".hs__rail i")];
 let cur=-1,tick=0;
 function set(i){if(i===cur)return;cur=i;const d=ST[i];
