@@ -14,6 +14,6 @@ window.ASHFORD_CONFIG = {
   social: {
     instagram: "https://www.instagram.com/ashfordcapital_/",
     substack: "https://substack.com/@ashfordcapital",
-    linkedin: ""
+    linkedin: "https://www.linkedin.com/company/ashfordcapital/"
   }
 };
