@@ -16,18 +16,21 @@ NOINDEX = {"404.html"}
 SOCIAL = ["https://www.instagram.com/ashfordcapital_/", "https://substack.com/@ashfordcapital"]
 IMG = domain + "/assets/img/og-share.png"
 ALT = "Ashford Capital logo and the line: We turn what traders know into what they do."
-NAMES = {"about.html": "About", "begin.html": "Find your pathway", "contact.html": "Contact",
+NAMES = {"about.html": "About", "begin.html": "Find your pathway", "bharg-joshi.html": "Bharg Joshi",
+         "commit-sheet.html": "Commit Sheet", "contact.html": "Contact",
          "disclaimer.html": "Educational Disclaimer", "executional-clarity.html": "Executional Clarity",
          "fit.html": "Is Ashford right for you?", "intelligence.html": "Intelligence",
          "method.html": "Method", "paper.html": "Ashford Paper 01", "pathways.html": "Pathways",
          "privacy.html": "Privacy Policy", "risk.html": "Risk Disclosure",
-         "take-a-look-inside.html": "Take a Look Inside", "terms.html": "Terms of Use"}
-PAGE_TYPE = {"about.html": "AboutPage", "contact.html": "ContactPage", "intelligence.html": "CollectionPage"}
+         "take-a-look-inside.html": "Take a Look Inside", "terms.html": "Terms of Use",
+         "why-do-i-freeze-before-a-trade.html": "Why do I freeze before a trade?"}
+PAGE_TYPE = {"about.html": "AboutPage", "bharg-joshi.html": "ProfilePage", "contact.html": "ContactPage", "intelligence.html": "CollectionPage"}
 # Written pieces. Change the second date when the text changes in a real way.
 ARTICLES = {"executional-clarity.html": {"published": "2027-01-01", "modified": "2027-01-01", "author": "founder"},
-            "paper.html": {"published": "2026-12-16", "modified": "2027-01-01", "author": "org"}}
+            "paper.html": {"published": "2026-12-16", "modified": "2027-01-01", "author": "org"},
+            "why-do-i-freeze-before-a-trade.html": {"published": "2027-01-02", "modified": "2027-01-02", "author": "founder"}}
 
-ORG_ID, SITE_ID, FOUNDER_ID = domain + "/#org", domain + "/#website", domain + "/about.html#bharg-joshi"
+ORG_ID, SITE_ID, FOUNDER_ID = domain + "/#org", domain + "/#website", domain + "/bharg-joshi.html#bharg-joshi"
 
 
 def plain(s):
@@ -45,12 +48,15 @@ def structured_data(f, page, url, title, desc):
            "logo": {"@type": "ImageObject", "url": domain + "/assets/icons/favicon-512.png", "width": 512, "height": 512},
            "image": IMG, "slogan": "We turn what traders know into what they do.",
            "description": "Ashford Capital is a trading education and mentorship brand in India for traders who know the basics but freeze when a trade goes live. Its promise is Executional Clarity.",
-           "disambiguatingDescription": "A trading education brand. It does not manage money, sell investments or give investment advice.",
+           "disambiguatingDescription": "A trading education brand. It is not a broker, and it does not manage money, sell investments or give investment advice.",
            "founder": {"@id": FOUNDER_ID}, "areaServed": {"@type": "Country", "name": "India"},
            "knowsAbout": ["Executional Clarity", "Trade execution", "Decision review", "Trading psychology", "Risk management", "Market analysis"],
            "sameAs": SOCIAL}
     founder = {"@type": "Person", "@id": FOUNDER_ID, "name": "Bharg Joshi", "jobTitle": "Founder",
-               "worksFor": {"@id": ORG_ID}, "url": domain + "/about.html"}
+               "worksFor": {"@id": ORG_ID}, "url": domain + "/bharg-joshi.html",
+               "image": domain + "/assets/img/founder.jpg",
+               "description": "Founder of Ashford Capital, a trading education brand in India, and builder of the method it teaches.",
+               "knowsAbout": ["Executional Clarity", "Commit Sheet", "Decision Review", "Trade execution"]}
     site = {"@type": "WebSite", "@id": SITE_ID, "url": domain + "/", "name": "Ashford Capital",
             "alternateName": "Ashford", "inLanguage": "en-IN", "publisher": {"@id": ORG_ID}}
     webpage = {"@type": PAGE_TYPE.get(f, "WebPage"), "@id": url + "#webpage", "url": url, "name": title,
@@ -58,6 +64,13 @@ def structured_data(f, page, url, title, desc):
     graph = [org, founder, site, webpage]
     if f in ("index.html", "about.html"):
         webpage["about"] = {"@id": ORG_ID}
+    if f == "bharg-joshi.html":
+        webpage["mainEntity"] = {"@id": FOUNDER_ID}
+    if f == "commit-sheet.html":
+        graph.append({"@type": "WebApplication", "@id": url + "#app", "name": "Ashford Commit Sheet", "url": url,
+                      "description": desc, "applicationCategory": "FinanceApplication", "operatingSystem": "Any",
+                      "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+                      "publisher": {"@id": ORG_ID}})
     if f != "index.html":
         webpage["breadcrumb"] = {"@id": url + "#breadcrumb"}
         graph.append({"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
